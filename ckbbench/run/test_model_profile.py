@@ -389,6 +389,12 @@ def test_a_missing_key_fails():
         parse_model_profile(doc, sha256="a" * 64)
 
 
+def test_request_extensions_cannot_make_tool_calls_optional():
+    with pytest.raises(ModelProfileError, match="request-owned"):
+        parse_model_profile({**VALID, "request_body_extensions": {"tool_choice": "auto"}},
+                            sha256="a" * 64)
+
+
 def test_a_missing_provider_timeout_fails():
     doc = {k: v for k, v in VALID.items() if k != "provider_request_timeout_seconds"}
     with pytest.raises(ModelProfileError, match="needs exactly"):
@@ -568,6 +574,19 @@ def test_model_kwargs_carry_the_reviewed_settings_and_no_credential():
     assert "sk-" not in json.dumps(
         {f.name: getattr(profile, f.name) for f in ModelProfile.__dataclass_fields__.values()}
     )
+
+
+def test_omitted_storage_is_explicit_and_absent_from_the_request():
+    profile = parse_model_profile({**VALID, "store": "omitted"}, sha256="c" * 64)
+    assert "store" not in profile.model_kwargs()
+    assert "store=omitted" in "\n".join(profile.summary_lines())
+
+
+@pytest.mark.parametrize("value", [True, None, 0, 0.0, "false", "", CANARIES[0]])
+def test_storage_cannot_enable_retention_or_accept_an_ambiguous_value(value):
+    with pytest.raises(ModelProfileError) as exc:
+        parse_model_profile({**VALID, "store": value}, sha256="c" * 64)
+    assert CANARIES[0] not in str(exc.value)
 
 
 def test_the_summary_names_provenance_without_a_credential():

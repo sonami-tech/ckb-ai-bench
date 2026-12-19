@@ -3,6 +3,7 @@ from __future__ import annotations
 import io
 import json
 from dataclasses import replace
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -1051,6 +1052,12 @@ def test_current_release_cli_discovers_and_forwards_qualification_inputs(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ):
+    class QualificationClock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 9, 1, 12, tzinfo=tz)
+
+    monkeypatch.setattr("ckbbench.run.campaign_operator.datetime", QualificationClock)
     release = _release(tmp_path, semver="5.0.0")
     control = _surface("B")
     treatment = _surface("C")

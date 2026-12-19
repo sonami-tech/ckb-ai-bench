@@ -700,7 +700,10 @@ def _docker_json(root: Path, *argv: str) -> Any:
         raise CampaignRuntimeError("Docker inspection returned non-JSON output") from None
 
 
-def _verify_image(root: Path, image: str, *, role: str) -> None:
+def _verify_image(
+    root: Path, image: str, *, role: str,
+    platform: tuple[str, str] = EXPECTED_IMAGE_PLATFORM,
+) -> None:
     rows = _docker_json(root, "image", "inspect", image)
     if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
         raise CampaignRuntimeError("pinned image inspection is malformed")
@@ -709,7 +712,7 @@ def _verify_image(root: Path, image: str, *, role: str) -> None:
     labels = config.get("Labels") if isinstance(config, dict) else None
     if (
         row.get("Id") != image
-        or (row.get("Os"), row.get("Architecture")) != EXPECTED_IMAGE_PLATFORM
+        or (row.get("Os"), row.get("Architecture")) != platform
         or not isinstance(labels, dict)
         or labels.get("org.ckbbench.role") != role
         or labels.get("org.ckbbench.release-family") != RELEASE_FAMILY
@@ -825,8 +828,9 @@ class ProductionSourceObserver:
             or verifier_image != self.source.verifier_image_digest
         ):
             raise CampaignRuntimeError("an image override differs from the frozen role pin")
-        _verify_image(self.root, agent_image, role="agent")
-        _verify_image(self.root, verifier_image, role="verifier")
+        platform = self.suite.pins.resolved_image_platform
+        _verify_image(self.root, agent_image, role="agent", platform=platform)
+        _verify_image(self.root, verifier_image, role="verifier", platform=platform)
         _verify_network(self.root, resolve_agent_network())
         if not all(
             _resource_absent(self.root, kind, name)
@@ -2024,7 +2028,29 @@ class ProductionTaskBackend(SingleTaskBackend):
         _require_time(timeout_seconds)
         if agent is not self._agent:
             raise CampaignRuntimeError("attempt cannot stop a foreign agent")
+        self.export_agent_outputs(agent)
         stop_agent_checked(agent)
+
+    def export_agent_outputs(self, agent: object) -> None:
+        env = getattr(agent, "env", None)
+        container_id = getattr(env, "container_id", None)
+        if not isinstance(container_id, str) or not container_id:
+            raise CampaignRuntimeError("attempt cannot export outputs from an unowned agent")
+        workspace = self.material.workspace.resolve()
+        for name in ("build", "target"):
+            destination = workspace / name
+            destination.mkdir(mode=0o755, parents=True, exist_ok=True)
+            try:
+                result = subprocess.run(
+                    ["docker", "cp", f"{container_id}:{workspace}/{name}/.", str(destination)],
+                    capture_output=True,
+                    timeout=120,
+                    check=False,
+                )
+            except (OSError, subprocess.TimeoutExpired):
+                raise CampaignRuntimeError("agent artifact export could not complete") from None
+            if result.returncode != 0:
+                raise CampaignRuntimeError("agent artifact export failed")
 
     def grade(
         self,

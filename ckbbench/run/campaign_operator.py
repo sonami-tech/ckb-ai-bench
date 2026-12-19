@@ -556,7 +556,10 @@ class CampaignOperator:
                 execution_contract=execution_contract,
             )
 
-    def run_batch(self, batch_id: str) -> tuple[AttemptEnvelope, ...]:
+    def run_batch(self, batch_id: str, *, max_pairs: int | None = None,
+                  before_pair: Callable[[], bool] | None = None) -> tuple[AttemptEnvelope, ...]:
+        if max_pairs is not None and (type(max_pairs) is not int or max_pairs < 1):
+            raise CampaignOperatorError("maximum pairs must be a positive integer")
         with _campaign_lock(self.coordination_root):
             batch = next(
                 (batch for batch in self.manifest.batches if batch.batch_id == batch_id),
@@ -565,6 +568,7 @@ class CampaignOperator:
             if batch is None:
                 raise CampaignOperatorError("batch is not declared by the campaign")
             executed: list[AttemptEnvelope] = []
+            selected_trials: set[str] = set()
             while True:
                 progress = inspect_campaign(self.manifest, self.store)
                 current = progress.current
@@ -579,6 +583,12 @@ class CampaignOperator:
                     raise CampaignOperatorError("an earlier campaign batch is not complete")
                 if current.status in {"active", "cleanup-incomplete"}:
                     raise CampaignOperatorError("current slot must be recovered before batch execution")
+                if current.slot.trial_id not in selected_trials:
+                    if max_pairs is not None and len(selected_trials) >= max_pairs:
+                        return tuple(executed)
+                    if before_pair is not None and not before_pair():
+                        return tuple(executed)
+                    selected_trials.add(current.slot.trial_id)
                 try:
                     if current.status == "pending":
                         envelope = _prepare_and_execute(

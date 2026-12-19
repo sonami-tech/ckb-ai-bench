@@ -77,6 +77,8 @@ def hash_task_dir(task_dir: Path) -> str:
 
 def _pins_to_dict(pins: SuitePins) -> dict[str, Any]:
     out: dict[str, Any] = {}
+    if pins.image_platform is not None:
+        out["image_platform"] = pins.image_platform
     if pins.agent_image_digest is not None:
         out["agent_image_digest"] = pins.agent_image_digest
     if pins.verifier_image_digest is not None:

@@ -77,6 +77,33 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def test_pair_limit_rotates_inside_a_model_batch_without_repeating_work(tmp_path):
+    manifest, store, runtime, operator = _operator(tmp_path)
+    first = operator.run_batch("batch-a", max_pairs=1)
+    assert [row.intent.identity.trial_id for row in first] == ["trial-1", "trial-1"]
+    assert inspect_campaign(manifest, store).current.slot.slot_id == "slot-3"
+    second = operator.run_batch("batch-a", max_pairs=1)
+    assert [row.intent.identity.trial_id for row in second] == ["trial-2", "trial-2"]
+    assert inspect_campaign(manifest, store).complete
+    assert runtime.prepared == [("slot-1", 0), ("slot-2", 0), ("slot-3", 0), ("slot-4", 0)]
+
+
+def test_pair_budget_gate_runs_once_per_pair_and_reserves_nothing_when_blocked(tmp_path):
+    manifest, store, runtime, operator = _operator(tmp_path)
+    checks = []
+
+    def gate():
+        checks.append(True)
+        return len(checks) == 1
+
+    first = operator.run_batch("batch-a", before_pair=gate)
+    assert len(first) == 2 and len(checks) == 2
+    assert len(runtime.prepared) == 2
+    assert inspect_campaign(manifest, store).current.slot.slot_id == "slot-3"
+    assert operator.run_batch("batch-a", before_pair=lambda: False) == ()
+    assert len(runtime.prepared) == 2
+
+
 class Probe:
     def __init__(
         self,

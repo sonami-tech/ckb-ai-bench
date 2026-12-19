@@ -74,6 +74,25 @@ def test_key_holder_script_compares_lock_fields_instead_of_json_key_order():
     assert "tx_hash: signed.hash()" in _KEY_HOLDER_SCRIPT
 
 
+def test_agent_outputs_are_exported_from_owned_build_volumes_before_teardown(tmp_path, monkeypatch):
+    runtime = object.__new__(ProductionTaskBackend)
+    runtime.material = SimpleNamespace(workspace=tmp_path / "workspace")
+    calls = []
+
+    def run(argv, **kwargs):
+        calls.append(argv)
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr("ckbbench.run.campaign_runtime.subprocess.run", run)
+    runtime.export_agent_outputs(SimpleNamespace(env=SimpleNamespace(container_id="owned")))
+    assert calls == [
+        ["docker", "cp", f"owned:{(tmp_path / 'workspace').resolve()}/build/.",
+         str((tmp_path / 'workspace').resolve() / "build")],
+        ["docker", "cp", f"owned:{(tmp_path / 'workspace').resolve()}/target/.",
+         str((tmp_path / 'workspace').resolve() / "target")],
+    ]
+
+
 def _runtime(tmp_path: Path):
     release = _release(tmp_path)
     control = _surface("B")
@@ -1070,10 +1089,12 @@ def test_source_observer_recomputes_revision_tree_and_execution_input_drift(
         "ckbbench.run.campaign_runtime.resolve_agent_network",
         lambda: "ckbbench-net-internal",
     )
-    monkeypatch.setattr(
-        "ckbbench.run.campaign_runtime._verify_image",
-        lambda _root, image, *, role: verified.append((role, image)),
-    )
+
+    def verify_image(_root, image, *, role, platform):
+        assert platform == binding.release.suite.pins.resolved_image_platform
+        verified.append((role, image))
+
+    monkeypatch.setattr("ckbbench.run.campaign_runtime._verify_image", verify_image)
     monkeypatch.setattr(
         "ckbbench.run.campaign_runtime._verify_network",
         lambda _root, network: verified.append(("network", network)),

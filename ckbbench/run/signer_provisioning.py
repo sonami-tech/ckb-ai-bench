@@ -101,6 +101,7 @@ class SignerProvisioningPlan:
     chain: ChainProfile
     treatment_surface: TreatmentSurfaceProfile
     agent_image: str
+    image_platform: tuple[str, str]
     secp_dep_tx_hash: str
     secp_dep_index: int
     targets: tuple[SignerLeaseTarget, ...]
@@ -363,6 +364,7 @@ def build_signer_provisioning_plan(
         chain=chains[0],
         treatment_surface=surfaces[0],
         agent_image=manifest.execution_source.agent_image_digest,
+        image_platform=release_binding.release.suite.pins.resolved_image_platform,
         secp_dep_tx_hash=dependency[0],
         secp_dep_index=dependency[1],
         targets=tuple(targets),
@@ -1074,7 +1076,8 @@ class LiveSignerProvisioningBackend:
 
     def observe_environment(self) -> tuple[str, str]:
         if not self._image_checked:
-            _verify_image(self.repository_root, self.plan.agent_image, role="agent")
+            _verify_image(self.repository_root, self.plan.agent_image, role="agent",
+                          platform=self.plan.image_platform)
             self._image_checked = True
         chain = DirectChainProbe(self.rpc).observe()
         client = self._mcp(8)

@@ -225,8 +225,22 @@ def external_directory(raw: str | Path, label: str) -> Path:
         raise CandidateValidationError(f"{label} must not be a symlink")
     path = unresolved.resolve()
     root = ROOT.resolve()
-    if path == Path(path.anchor) or path == root or path in root.parents or root in path.parents:
-        raise CandidateValidationError(f"{label} must be outside the repository")
+    if path == Path(path.anchor) or path == root or path in root.parents:
+        raise CandidateValidationError(f"{label} must not contain the repository")
+    if root in path.parents:
+        relative = path.relative_to(root)
+        if relative.parts[0] not in {".private", "benchmark-output"}:
+            raise CandidateValidationError(f"{label} must use an ignored private directory")
+        ignored = subprocess.run(
+            ["git", "check-ignore", "--no-index", "--", str(relative)],
+            cwd=root, capture_output=True, check=False,
+        )
+        tracked = subprocess.run(
+            ["git", "ls-files", "-z", "--", str(relative)],
+            cwd=root, capture_output=True, check=False,
+        )
+        if ignored.returncode != 0 or tracked.returncode != 0 or tracked.stdout:
+            raise CandidateValidationError(f"{label} must be ignored and contain no tracked files")
     return path
 
 
@@ -580,6 +594,13 @@ def validate_suite_candidates(
                     candidate_scratch,
                 )
                 _assert_verdict(candidate, verdict)
+                print(
+                    f"qualification pass={repetition + 1}/{repetitions} "
+                    f"candidate={index + 1}/{len(plan)} task={candidate.task.id} "
+                    f"expected={'pass' if candidate.expected_pass else 'reject'} "
+                    f"observed={'pass' if verdict.passed else 'reject'}",
+                    flush=True,
+                )
                 if candidate.expected_pass:
                     passed += 1
                 else:

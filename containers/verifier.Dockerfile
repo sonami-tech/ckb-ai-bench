@@ -81,12 +81,12 @@ RUN set -eux; \
     test "$(wc -l < /tmp/hidden-manifests)" -eq 10; \
     while IFS= read -r manifest; do \
       cargo fetch --locked --manifest-path "$manifest"; \
-      CARGO_NET_OFFLINE=true cargo test --release --locked --offline --no-run --manifest-path "$manifest"; \
-    done < /tmp/hidden-manifests
+      CARGO_NET_OFFLINE=true CARGO_TARGET_DIR=/tmp/ckbbench-verifier-target cargo test --release --locked --offline --no-run --manifest-path "$manifest"; \
+    done < /tmp/hidden-manifests; \
+    chmod -R a+rwX /opt/ckbbench-cargo; \
+    rm -rf /tmp/verifier-bake-suite /tmp/hidden-manifests /tmp/ckbbench-verifier-target
 USER root
 # World rwx so host --user (any non-root uid) can read/write image-local cargo offline.
-RUN rm -rf /tmp/verifier-bake-suite /tmp/hidden-manifests \
- && chmod -R a+rwX /opt/ckbbench-cargo
 
 # Candidate JavaScript bytecode is executed with the same pinned CKB runtime package used to
 # compile it in the agent image.

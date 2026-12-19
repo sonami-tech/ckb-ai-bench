@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -41,6 +42,7 @@ from ckbbench.run.task_attempt import (
     TaskAttemptIntent,
     TaskBudget,
     artifact_sha256,
+    canonical_json_bytes,
 )
 from ckbbench.run.task_preflight import FundingRequirement, TaskPreflightRequirements
 from ckbbench.run.treatment_surface import TreatmentSurfaceError, TreatmentSurfaceProfile
@@ -279,6 +281,42 @@ def _validate_release_tree(root: Path) -> None:
         raise SuiteReleaseError("suite release tree is unreadable") from exc
 
 
+def _validate_qualification_evidence(root: Path, suite: Suite) -> None:
+    expected = suite.pins.extra.get("qualification_evidence_sha256")
+    if expected is None:
+        return
+    _sha(expected, "qualification evidence digest")
+    path = root / "qualification.receipt.json"
+    document = _read_json_object(path, "qualification evidence")
+    payload = path.read_bytes()
+    if payload != canonical_json_bytes(document) or hashlib.sha256(payload).hexdigest() != expected:
+        raise SuiteReleaseError("qualification evidence differs from its pinned digest")
+    fields = {
+        "schema_version", "suite_semver", "source_suite_semver", "source_freeze_sha256",
+        "image_platform", "agent_image_digest", "verifier_image_digest",
+        "qualification_bundle_sha256", "repetitions", "candidate_count", "correct_passes",
+        "mutants_rejected",
+    }
+    if set(document) != fields or document["schema_version"] != "ckbbench-native-release-qualification-v1":
+        raise SuiteReleaseError("qualification evidence has an unsupported shape")
+    for key, value in (
+        ("suite_semver", suite.suite_semver),
+        ("image_platform", "/".join(suite.pins.resolved_image_platform)),
+        ("agent_image_digest", suite.pins.agent_image_digest),
+        ("verifier_image_digest", suite.pins.verifier_image_digest),
+        ("qualification_bundle_sha256", suite.pins.qualification_bundle_sha256),
+    ):
+        if document[key] != value:
+            raise SuiteReleaseError("qualification evidence differs from its release identity")
+    _sha(document["source_freeze_sha256"], "qualification source freeze")
+    if not isinstance(document["source_suite_semver"], str) or re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", document["source_suite_semver"]) is None:
+        raise SuiteReleaseError("qualification source version is invalid")
+    if document["repetitions"] != 3 or any(type(document[key]) is not int or document[key] < 0 for key in ("candidate_count", "correct_passes", "mutants_rejected")):
+        raise SuiteReleaseError("qualification evidence has invalid repeated outcomes")
+    if document["candidate_count"] == 0 or document["correct_passes"] == 0 or document["correct_passes"] + document["mutants_rejected"] != 3 * document["candidate_count"]:
+        raise SuiteReleaseError("qualification evidence has incomplete repeated outcomes")
+
+
 def load_suite_release(registry_root: Path | str) -> SuiteRelease:
     root = Path(registry_root)
     _validate_release_tree(root)
@@ -304,6 +342,7 @@ def load_suite_release(registry_root: Path | str) -> SuiteRelease:
     expected_payload = (json.dumps(expected, indent=2, sort_keys=True) + "\n").encode("ascii")
     if payload != expected_payload:
         raise SuiteReleaseError("tracked suite freeze bytes are not canonical")
+    _validate_qualification_evidence(root, suite)
     budget_basis = tuple((task.id, _load_budget_basis(root, task)) for task in suite.tasks)
     return SuiteRelease(root, suite, expected, freeze_sha256(expected), budget_basis)
 

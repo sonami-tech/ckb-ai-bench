@@ -19,6 +19,7 @@ from typing import Any, TextIO
 
 from ckbbench.run.suite_release import SuiteReleaseError, load_suite_release
 from ckbbench.run.task_attempt import canonical_json_bytes
+from ckbbench.suite.model import SUPPORTED_IMAGE_PLATFORMS
 
 BUNDLE_SCHEMA_VERSION = "ckbbench-image-bundle-v1"
 ARCHIVE_FILENAME = "images.tar"
@@ -77,8 +78,10 @@ class ImageBundleManifest:
             raise ImageBundleError("image bundle contains an invalid suite version")
         if tuple(image.role for image in self.images) != ("agent", "verifier"):
             raise ImageBundleError("image bundle must contain agent and verifier in role order")
-        if any((image.os, image.architecture) != EXPECTED_PLATFORM for image in self.images):
+        if any(f"{image.os}/{image.architecture}" not in SUPPORTED_IMAGE_PLATFORMS for image in self.images):
             raise ImageBundleError("image bundle contains an unsupported image platform")
+        if len({(image.os, image.architecture) for image in self.images}) != 1:
+            raise ImageBundleError("image bundle mixes role platforms")
         if any(not _is_image_id(image.image_id) for image in self.images):
             raise ImageBundleError("image bundle contains an invalid image ID")
         if len({image.image_id for image in self.images}) != len(self.images):
@@ -138,6 +141,21 @@ def _run_docker(
     return completed
 
 
+def inspect_daemon_platform(*, run: Run = subprocess.run) -> tuple[str, str]:
+    completed = _run_docker(("docker", "info", "--format", "{{json .}}"), run=run, timeout=INSPECT_TIMEOUT_SECONDS)
+    try:
+        info = json.loads(completed.stdout)
+    except (TypeError, json.JSONDecodeError):
+        raise ImageBundleError("Docker daemon platform inspection returned malformed JSON") from None
+    if not isinstance(info, dict):
+        raise ImageBundleError("Docker daemon platform inspection returned an invalid record")
+    architecture = info.get("Architecture")
+    aliases = {"x86_64": "amd64", "amd64": "amd64", "aarch64": "arm64", "arm64": "arm64"}
+    if not isinstance(architecture, str) or architecture not in aliases or info.get("OSType") != "linux":
+        raise ImageBundleError("Docker daemon uses an unsupported platform")
+    return "linux", aliases[architecture]
+
+
 def _inspect_image(image: FrozenImage, *, run: Run) -> None:
     completed = _run_docker(
         ("docker", "image", "inspect", image.image_id),
@@ -172,10 +190,11 @@ def _release_images(suite_root: Path | str) -> tuple[str, str, tuple[FrozenImage
     verifier = release.suite.pins.verifier_image_digest
     if not _is_image_id(agent) or not _is_image_id(verifier):
         raise ImageBundleError("suite release does not pin both image IDs")
+    os_name, architecture = release.suite.pins.resolved_image_platform
     return (
         release.suite.suite_semver,
         release.freeze_sha256,
-        (FrozenImage("agent", agent), FrozenImage("verifier", verifier)),
+        (FrozenImage("agent", agent, os_name, architecture), FrozenImage("verifier", verifier, os_name, architecture)),
     )
 
 

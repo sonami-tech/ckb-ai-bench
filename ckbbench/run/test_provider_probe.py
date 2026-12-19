@@ -1172,6 +1172,20 @@ def test_the_payload_builds_without_the_agent_fork_on_pythonpath():
     assert json.loads(proc.stdout.strip().splitlines()[-1]) == {"tool": "bash", "n": 1}
 
 
+def test_storage_omission_matches_production_and_refuses_reinsertion():
+    from ckbbench.run.model_profile import parse_model_profile
+    from ckbbench.run.provider_probe import completion_payload, validate_completion_payload
+
+    profile = parse_model_profile({**PROFILE_DOC, "store": "omitted"}, sha256="c" * 64)
+    payload = completion_payload(profile)
+    assert "store" not in payload
+    assert "store" not in profile.model_kwargs()
+    assert validate_completion_payload(payload, profile=profile) is payload
+    payload["store"] = False
+    with pytest.raises(ProbeError, match="omit unsupported store"):
+        validate_completion_payload(payload, profile=profile)
+
+
 def test_the_reviewed_payload_validates():
     from ckbbench.run.provider_probe import completion_payload, validate_completion_payload
 
@@ -1297,7 +1311,8 @@ def _sends_nothing(mutate):
 @pytest.mark.parametrize("mutate,reason", [
     (lambda p: p.update(stream_options={"include_usage": True}), "reviewed top-level keys"),
     (lambda p: p.update(user="ckbbench"), "reviewed top-level keys"),
-    (lambda p: p.update(tool_choice="required"), "reviewed top-level keys"),
+    (lambda p: p.update(tool_choice="auto"), "tool_choice"),
+    (lambda p: p.pop("tool_choice"), "tool_choice"),
     (lambda p: p.pop("max_output_tokens"), "max_output_tokens"),
 ])
 def test_a_payload_with_the_wrong_top_level_keys_reaches_no_send(mutate, reason):

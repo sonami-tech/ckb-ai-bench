@@ -91,11 +91,11 @@ RUN cargo fetch --locked \
  && CARGO_NET_OFFLINE=true cargo metadata --locked --features template-cache --format-version 1 >/dev/null \
  && CARGO_NET_OFFLINE=true cargo check --locked \
  && CARGO_NET_OFFLINE=true TARGET_CC=clang TARGET_AR=llvm-ar \
-      cargo check --locked --target riscv64imac-unknown-none-elf
+      cargo check --locked --target riscv64imac-unknown-none-elf \
+ && chmod -R a+rwX /opt/ckbbench-cargo \
+ && rm -rf /tmp/agent-bake
 USER root
 # World rwx so host --user UID:GID (any non-root) can use image-local cargo offline.
-RUN rm -rf /tmp/agent-bake \
- && chmod -R a+rwX /opt/ckbbench-cargo
 
 # Pinned CKB transaction SDK, installed from a lockfile so a graded run never needs the network.
 # The /node_modules symlink is load-bearing: Node's ESM resolver walks parent directories only, so

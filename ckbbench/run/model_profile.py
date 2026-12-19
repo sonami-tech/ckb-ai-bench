@@ -69,10 +69,6 @@ OBSERVATION_MAX_BYTES = 32 * 1024
 # The harness owns context reduction. Profiles may explicitly disable provider truncation or omit
 # the field for compatible endpoints that do not support it.
 TRUNCATION_MODES = frozenset({"disabled", "omitted"})
-# The benchmark replays every Responses output item itself. Explicitly disabling provider-side
-# storage makes that stateless contract unambiguous and avoids mixing manual history with an
-# endpoint-managed conversation.
-STORE_RESPONSES = False
 # Production sends NO per-turn output ceiling. A cap would silently truncate a real coding turn and
 # bias the five-task result; its absence is the phase-one behavior, not an oversight.
 STABILITIES: frozenset[str] = frozenset({"dated_snapshot", "moving_alias", "unknown"})
@@ -136,7 +132,7 @@ class ModelProfile:
     replay_max_bytes: int
     observation_max_bytes: int
     truncation: str
-    store: bool
+    store: bool | str
     _request_body_extensions_json: str
     usage_contract: str
     evidence_utc: str
@@ -155,10 +151,12 @@ class ModelProfile:
             "num_retries": self.litellm_num_retries,
             "timeout": self.provider_request_timeout_seconds,
             "stream": False,
-            "store": self.store,
+            "tool_choice": "required",
             # Deliberately NO max_output_tokens: a per-turn ceiling would truncate a real coding
             # turn. The controlled probe carries one because it is a single compatibility request.
         }
+        if self.store is False:
+            settings["store"] = False
         reasoning = self.reasoning()
         if reasoning is not None:
             settings["reasoning"] = reasoning
@@ -302,7 +300,7 @@ THINKING_LEVELS = REASONING_EFFORTS | frozenset({
 _EXTENSION_KEY = re.compile(r"^[A-Za-z][A-Za-z0-9_.-]*$")
 _REQUEST_OWNED_KEYS = frozenset({
     "api_key", "extra_body", "input", "max_output_tokens", "model", "reasoning", "store",
-    "stream", "temperature", "tools", "truncation",
+    "stream", "temperature", "tool_choice", "tools", "truncation",
 })
 MAX_EXTENSION_BYTES = 4096
 MAX_EXTENSION_DEPTH = 4
@@ -584,6 +582,13 @@ def _reject_credential_key(key: str) -> None:
         )
 
 
+def _store(raw: dict[str, Any]) -> bool | str:
+    value = raw["store"]
+    if value is False or (isinstance(value, str) and value == "omitted"):
+        return value
+    raise ModelProfileError("store must be false or omitted")
+
+
 def _evidence_utc(raw: dict[str, Any]) -> str:
     value = _text(raw, "evidence_utc")
     if not value.endswith("Z"):
@@ -668,7 +673,7 @@ def parse_model_profile(raw: Any, *, sha256: str) -> ModelProfile:
             raw, "observation_max_bytes", OBSERVATION_MAX_BYTES
         ),
         truncation=truncation,
-        store=_exact(raw, "store", STORE_RESPONSES),
+        store=_store(raw),
         _request_body_extensions_json=_request_body_extensions(raw),
         usage_contract=_exact(raw, "usage_contract", USAGE_CONTRACT),
         evidence_utc=_evidence_utc(raw),

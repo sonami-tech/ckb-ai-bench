@@ -259,10 +259,16 @@ def test_retained_task_prompts_and_hashlock_match_the_legacy_suite():
 
 
 def test_checkout_contains_only_supported_suite_registries():
+    materialized = ROOT / "suites" / "ckb-core-amd64"
+    if materialized.exists():
+        record = ROOT / "releases" / "ckb-core-amd64-7.0.0"
+        for name in ("manifest.json", "suite.freeze.json", "qualification.receipt.json"):
+            assert (materialized / name).read_bytes() == (record / name).read_bytes()
+        load_suite_release(materialized)
     actual = {
         path.name
         for path in (ROOT / "suites").iterdir()
-        if path.is_dir()
+        if path.is_dir() and path != materialized
     }
     assert actual == {"ckb-core-v2", "ckb-core-v3", "ckb-v1"}
 

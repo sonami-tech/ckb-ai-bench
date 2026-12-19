@@ -323,6 +323,8 @@ def test_render_mcp_tool_list_exposes_all_when_max_tools_zero():
 def _capture_docker_env(monkeypatch, **factory_kwargs) -> dict:
     """Run the factory in docker mode and return the DockerEnvironment kwargs it built."""
     captured: dict = {}
+    monkeypatch.setattr(agent_factory_module, "prepare_build_mounts",
+                        lambda env, workspace: captured.update(prepared_workspace=str(workspace)))
 
     class _FakeDockerEnvironment:
         def __init__(self, **kwargs):
@@ -364,6 +366,7 @@ def test_parent_supervised_agent_isolates_both_cargo_output_roots(monkeypatch):
     captured = _capture_docker_env(monkeypatch, auto_cleanup=False)
     mount = str(Path("/tmp/mount").resolve())
     assert captured["auto_cleanup"] is False
+    assert captured["prepared_workspace"] == mount
     assert captured["run_args"] == [
         "--user",
         f"{agent_factory_module.os.getuid()}:{agent_factory_module.os.getgid()}",
@@ -382,6 +385,30 @@ def test_parent_supervised_agent_isolates_both_cargo_output_roots(monkeypatch):
         "--mount",
         f"type=volume,destination={mount}/build,volume-nocopy",
     ]
+
+
+def test_build_volume_initialization_is_scoped_to_the_owned_container(monkeypatch):
+    from types import SimpleNamespace
+
+    calls = []
+
+    def run(argv, **kwargs):
+        calls.append(argv)
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(agent_factory_module.subprocess, "run", run)
+    agent_factory_module.prepare_build_mounts(SimpleNamespace(container_id="owned-container"), Path("/work"))
+    assert calls == [["docker", "exec", "--user", "0:0", "owned-container", "chmod", "1777",
+                      "/work/target", "/work/build"]]
+
+
+def test_unwritable_build_volumes_fail_before_agent_generation(monkeypatch):
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(agent_factory_module.subprocess, "run",
+                        lambda *args, **kwargs: SimpleNamespace(returncode=1))
+    with pytest.raises(RuntimeError, match="could not be made writable"):
+        agent_factory_module.prepare_build_mounts(SimpleNamespace(container_id="owned-container"), Path("/work"))
 
 
 def test_docker_mode_uses_docker_environment_with_proxy_env(monkeypatch):

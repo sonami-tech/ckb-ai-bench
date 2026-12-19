@@ -106,3 +106,9 @@ agent workspace.
 - Production runs delete agent containers, `ckbbench-work` (per cell), and
   `ckbbench-cargo-cache` (after matrix) by default; pass `--keep` / `CKBBENCH_KEEP=1`
   to retain them. Compose stack (proxy/devnet) stays up unless you `compose down`.
+
+## Native architecture releases
+
+See [Native benchmark releases](../docs/NATIVE_RELEASES.md) for AMD64 and ARM64 image pins,
+private qualification and the `./bench release prepare` workflow. Existing ARM64 releases remain
+immutable; a newly built native image requires its own qualified release.

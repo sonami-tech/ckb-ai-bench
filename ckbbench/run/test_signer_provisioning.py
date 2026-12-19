@@ -28,6 +28,31 @@ from ckbbench.run.testnet_integration import (
 from ckbbench.run.task_attempt import canonical_json_bytes
 
 
+@pytest.mark.parametrize("architecture", ["arm64", "amd64"])
+def test_live_provisioning_checks_the_released_image_platform(tmp_path, monkeypatch, architecture):
+    manifest, runtime = _signed_runtime(tmp_path)
+    plan = build_signer_provisioning_plan(manifest, runtime.release_binding)
+    assert plan.image_platform == runtime.release_binding.release.suite.pins.resolved_image_platform
+    plan = replace(plan, image_platform=("linux", architecture))
+    backend = object.__new__(LiveSignerProvisioningBackend)
+    backend.plan = plan
+    backend.repository_root = tmp_path
+    backend._image_checked = False
+    observed = []
+
+    class Checked(RuntimeError):
+        pass
+
+    def verify(root, image, *, role, platform):
+        observed.append((root, image, role, platform))
+        raise Checked()
+
+    monkeypatch.setattr("ckbbench.run.signer_provisioning._verify_image", verify)
+    with pytest.raises(Checked):
+        backend.observe_environment()
+    assert observed == [(tmp_path, plan.agent_image, "agent", ("linux", architecture))]
+
+
 class FakeBackend:
     def __init__(self, chain: tuple[str, str]) -> None:
         self.chain = chain

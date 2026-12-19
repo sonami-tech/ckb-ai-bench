@@ -11,6 +11,9 @@ from typing import Any, Literal
 
 from ckbbench.suite.execution_contract import TaskExecutionContract
 
+SUPPORTED_IMAGE_PLATFORMS = frozenset({"linux/arm64", "linux/amd64"})
+LEGACY_IMAGE_PLATFORM = "linux/arm64"
+
 TaskKind = Literal["onchain", "code", "project"]
 PROJECT_VERIFIER_CASE_LIMITS = {
     "address_codec": 23,
@@ -127,8 +130,17 @@ class SuitePins:
     retry_policy_id: str | None = None
     retry_policy_sha256: str | None = None
     qualification_bundle_sha256: str | None = None
+    image_platform: str | None = None
     toolchain_versions: dict[str, str] = field(default_factory=dict)
     extra: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def resolved_image_platform(self) -> tuple[str, str]:
+        value = LEGACY_IMAGE_PLATFORM if self.image_platform is None else self.image_platform
+        if not isinstance(value, str) or value not in SUPPORTED_IMAGE_PLATFORMS:
+            raise ValueError("unsupported suite image platform")
+        os_name, architecture = value.split("/")
+        return os_name, architecture
 
 
 @dataclass(frozen=True)

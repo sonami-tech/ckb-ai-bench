@@ -981,8 +981,9 @@ def test_the_production_timeout_reaches_litellm_responses(monkeypatch):
     model._query([{"role": "user", "content": "x"}])
 
     assert seen["timeout"] == 300
+    assert seen["tool_choice"] == "required"
     assert seen["model"] == profile.litellm_model_name == "openai/gpt-5.6-luna"
-    assert model._response_client is None and "client" not in seen
+    assert seen["client"] is model._response_client
     assert seen["temperature"] == model.config.model_kwargs["temperature"] == 0
     assert "extra_body" not in seen and "extra_body" not in model.config.model_kwargs
     assert "truncation" not in seen and "truncation" not in model.config.model_kwargs
@@ -2122,3 +2123,44 @@ def test_a_canary_failure_reaches_the_report_only_as_its_category(tmp_path, monk
     assert "OSError" not in published
     for canary in PROVIDER_CANARIES:
         assert canary not in published
+
+
+def test_minimal_gateway_response_decodes_without_inventing_core_evidence():
+    from litellm.types.llms.openai import ResponsesAPIResponse
+
+    payload = {
+        "id": "response-test", "created_at": 1.0, "object": "response", "model": "claude-test",
+        "status": "completed", "output": [],
+        "usage": {"input_tokens": 4, "output_tokens": 2, "total_tokens": 6},
+    }
+    raw = httpx.Client(transport=httpx.MockTransport(
+        lambda request: httpx.Response(200, json=payload)
+    ))
+    adapter = _profiled_responses_client(
+        expected_url="http://127.0.0.1:18321/v1/responses",
+        expected_model="claude-test", expected_extra_body={}, client=raw,
+    )
+    response = adapter.post(
+        "http://127.0.0.1:18321/v1/responses",
+        json={"model": "claude-test", "input": [], "tools": [], "parallel_tool_calls": False},
+    )
+    normalized = response.json()
+    decoded = ResponsesAPIResponse(**normalized)
+    assert decoded.model == payload["model"]
+    assert decoded.usage.total_tokens == 6
+    assert normalized["parallel_tool_calls"] is False
+    for name in payload:
+        assert normalized[name] == payload[name]
+
+
+def test_gateway_normalization_does_not_create_missing_usage_or_identity():
+    payload = {"object": "response", "status": "completed", "output": []}
+    raw = httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(200, json=payload)))
+    adapter = _profiled_responses_client(
+        expected_url="https://proxy.example/v1/responses", expected_model="model",
+        expected_extra_body={}, client=raw,
+    )
+    normalized = adapter.post(
+        "https://proxy.example/v1/responses", json={"model": "model", "input": []},
+    ).json()
+    assert "usage" not in normalized and "model" not in normalized and "id" not in normalized

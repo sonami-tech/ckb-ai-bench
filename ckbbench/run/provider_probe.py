@@ -77,7 +77,7 @@ EXPECTED_TOOL = "bash"
 # The protocol owns these request fields. Profile extensions are checked separately, and changing
 # an API key or base URL cannot alter them.
 BASE_PAYLOAD_KEYS: tuple[str, ...] = (
-    "model", "input", "tools", "stream", "store", "max_output_tokens",
+    "model", "input", "tools", "stream", "max_output_tokens", "tool_choice",
 )
 # Responses reports usage under its own names. Local evidence keeps them so the wire shape is not
 # obscured; the harness's public prompt/completion names are mapped once, in the usage ledger.
@@ -437,9 +437,11 @@ def completion_payload(profile: ModelProfile) -> dict[str, Any]:
         "input": [{"role": "user", "content": PROBE_INSTRUCTION}],
         "tools": [canonical_bash_tool()],
         "stream": False,
-        "store": profile.store,
+        "tool_choice": "required",
         "max_output_tokens": MAX_COMPLETION_TOKENS,
     }
+    if profile.store is False:
+        payload["store"] = False
     reasoning = profile.reasoning()
     if reasoning is not None:
         payload["reasoning"] = reasoning
@@ -468,12 +470,16 @@ def validate_completion_payload(payload: Any, *, profile: ModelProfile) -> dict[
         raise ProbeError(
             f"the completion payload must set temperature to {profile.temperature!r}"
         )
-    for field_name, expected in (("stream", False), ("store", profile.store),
+    for field_name, expected in (("stream", False), ("tool_choice", "required"),
                                  *extension_fields.items(),
                                  ("max_output_tokens", MAX_COMPLETION_TOKENS)):
         value = payload.get(field_name)
         if isinstance(value, bool) != isinstance(expected, bool) or value != expected:
             raise ProbeError(f"the completion payload must set {field_name} to {expected!r}")
+    if profile.store is False and payload.get("store") is not False:
+        raise ProbeError("the completion payload must set store to False")
+    if profile.store == "omitted" and "store" in payload:
+        raise ProbeError("the completion payload must omit unsupported store")
     reasoning = profile.reasoning()
     if reasoning is None and "reasoning" in payload:
         raise ProbeError("the completion payload must omit an unavailable reasoning setting")
@@ -497,6 +503,8 @@ def validate_completion_payload(payload: Any, *, profile: ModelProfile) -> dict[
         raise ProbeError("the completion payload's tool is not the production bash schema")
     # Only the model varies. Any other top-level key changes what was authorized.
     expected_keys = set(BASE_PAYLOAD_KEYS) | set(extension_fields)
+    if profile.store is False:
+        expected_keys.add("store")
     if reasoning is not None:
         expected_keys.add("reasoning")
     if profile.temperature is not None:

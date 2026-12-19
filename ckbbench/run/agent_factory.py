@@ -14,6 +14,7 @@ from types import SimpleNamespace
 from typing import Any
 
 import os
+import subprocess
 
 from ckbbench.config import (
     CHAIN_PROFILES,
@@ -73,6 +74,22 @@ DEFAULT_WALL_TIME_LIMIT_SECONDS = 1200
 # the frozen hashlock task deliberately writes its proof beneath build/. Both can contain internal
 # hard links that the host scrub must refuse because it cannot exclude an alias outside its tree.
 _DIAGNOSTIC_ANONYMOUS_WORKSPACE_DIRS = ("target", "build")
+
+
+def prepare_build_mounts(env: Any, workspace: Path) -> None:
+    container = getattr(env, "container_id", None)
+    if not isinstance(container, str) or not container:
+        raise RuntimeError("build volume preparation requires the owned container")
+    try:
+        result = subprocess.run(
+            ["docker", "exec", "--user", "0:0", container, "chmod", "1777",
+             *(str(workspace / name) for name in _DIAGNOSTIC_ANONYMOUS_WORKSPACE_DIRS)],
+            capture_output=True, timeout=30, check=False,
+        )
+        if result.returncode != 0:
+            raise RuntimeError("build volumes could not be made writable")
+    except (OSError, subprocess.TimeoutExpired):
+        raise RuntimeError("build volume preparation could not complete") from None
 
 
 def agent_rpc_url(chain: str) -> str:
@@ -401,6 +418,12 @@ def make_agent_factory(
                 forward_env=testnet_forward_env(chain, broker_bound=signer is not None),
                 timeout=command_timeout,
             )
+            if not auto_cleanup:
+                try:
+                    prepare_build_mounts(env, mount_dir.resolve())
+                except Exception:
+                    cleanup_agent(SimpleNamespace(env=env))
+                    raise
         else:
             from minisweagent.environments.local import LocalEnvironment
 

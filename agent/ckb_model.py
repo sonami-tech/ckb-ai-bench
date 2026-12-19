@@ -568,8 +568,9 @@ def _profiled_responses_client(
     class _ProfiledResponse:
         """Normalize one omission required by pinned LiteLLM's response model."""
 
-        def __init__(self, response: Any) -> None:
+        def __init__(self, response: Any, request: dict[str, Any]) -> None:
             self._response = response
+            self._request = request
 
         def json(self, *args: Any, **kwargs: Any) -> Any:
             document = self._response.json(*args, **kwargs)
@@ -579,7 +580,18 @@ def _profiled_responses_client(
                 raise ProfiledProviderError(category)
             if (isinstance(document, dict) and document.get("object") == "response"
                     and "user" not in document):
-                return {**document, "user": None}
+                document = {**document, "user": None}
+            core = {"id", "created_at", "model", "object", "output", "status", "usage"}
+            if isinstance(document, dict) and document.get("object") == "response" and core <= document.keys():
+                document = dict(document)
+                for name in (
+                    "error", "incomplete_details", "instructions", "metadata", "temperature",
+                    "top_p", "max_output_tokens", "previous_response_id", "reasoning", "text",
+                    "truncation", "user",
+                ):
+                    document.setdefault(name, None)
+                for name, default in (("parallel_tool_calls", True), ("tool_choice", "auto"), ("tools", [])):
+                    document.setdefault(name, copy.deepcopy(self._request.get(name, default)))
             return document
 
         def __getattr__(self, name: str) -> Any:
@@ -602,7 +614,7 @@ def _profiled_responses_client(
                 category = _response_error_category(exc.response)
             if category is not None:
                 raise ProfiledProviderError(category)
-            return _ProfiledResponse(response)
+            return _ProfiledResponse(response, body)
 
     return _ProfiledResponsesHTTPHandler(client=client)
 
@@ -1073,16 +1085,16 @@ class CkbLitellmResponseModel(_SanitizedProviderCalls, LitellmResponseModel):
         super().__init__(config_class=config_class, **kwargs)
         route = self.config.model_kwargs.get("extra_body")
         response_client = None
-        if route is not None:
-            api_base = self.config.model_kwargs.get("api_base")
-            internal_model = self.config.model_name
-            if not isinstance(api_base, str) or not internal_model.startswith("openai/"):
-                raise ValueError("profiled Responses extensions need an API root and model")
+        api_base = self.config.model_kwargs.get("api_base")
+        internal_model = self.config.model_name
+        if isinstance(api_base, str) and internal_model.startswith("openai/"):
             response_client = _profiled_responses_client(
                 expected_url=f"{api_base.rstrip('/')}/responses",
                 expected_model=internal_model.removeprefix("openai/"),
-                expected_extra_body=route,
+                expected_extra_body=route if route is not None else {},
             )
+        elif route is not None:
+            raise ValueError("profiled Responses extensions need an API root and model")
         self._install_ledger(api_key, response_client=response_client)
 
     def _turn_message(self, response: Any, actions: list[dict]) -> dict:

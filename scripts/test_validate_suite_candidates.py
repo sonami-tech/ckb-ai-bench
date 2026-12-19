@@ -1,5 +1,6 @@
 import json
 import os
+import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -213,6 +214,22 @@ def test_external_scratch_path_rejects_repository_relatives(tmp_path: Path):
         with pytest.raises(CandidateValidationError):
             external_directory(path, "scratch")
     assert external_directory(tmp_path, "scratch") == tmp_path.resolve()
+
+
+def test_checkout_private_candidates_must_be_ignored_and_untracked(monkeypatch, tmp_path):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    monkeypatch.setattr(candidate_validation, "ROOT", tmp_path)
+    private = tmp_path / ".private" / "qualification"
+    private.mkdir(parents=True)
+    answer = private / "answer"
+    answer.write_text("private solution")
+    with pytest.raises(CandidateValidationError, match="ignored"):
+        external_directory(private, "qualification")
+    (tmp_path / ".git/info/exclude").write_text("/.private/\n")
+    assert external_directory(private, "qualification") == private
+    subprocess.run(["git", "add", "-f", str(answer)], cwd=tmp_path, check=True)
+    with pytest.raises(CandidateValidationError, match="tracked"):
+        external_directory(private, "qualification")
 
 
 def test_spore_probe_binds_the_pinned_sdk_deployment_and_encoding():

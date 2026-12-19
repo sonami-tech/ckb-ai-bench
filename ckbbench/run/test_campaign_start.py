@@ -133,9 +133,11 @@ def test_fresh_campaign_can_freeze_one_selected_task(tmp_path: Path, monkeypatch
     binding.validate_manifest(manifest)
 
 
+@pytest.mark.parametrize("budget_available", [True, False])
 def test_start_composes_fresh_campaign_provisioning_and_every_frozen_batch(
     tmp_path: Path,
     monkeypatch,
+    budget_available,
 ):
     repository = tmp_path / "repository"
     repository.mkdir()
@@ -211,15 +213,16 @@ def test_start_composes_fresh_campaign_provisioning_and_every_frozen_batch(
         runtime_factory=lambda *_args, **_kwargs: Runtime(),
         clock=lambda: "2026-09-01T12:00:00Z",
         token_hex=token_hex,
+        before_batch=lambda: budget_available,
     )
 
-    assert result.complete is True
+    assert result.complete is budget_available
     assert lifecycle == [
         ("runtime", repository.resolve()),
         "qualification",
         "provisioning",
     ]
-    assert batches == [batch.batch_id for batch in result.manifest.batches]
+    assert batches == ([batch.batch_id for batch in result.manifest.batches] if budget_available else [])
     assert len(provisioned) == 1
     assert {slot.task_id for slot in result.manifest.slots} == {"task-01-tip"}
     assert provisioned[0][2]["authorized_by_user"] is True

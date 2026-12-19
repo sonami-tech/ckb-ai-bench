@@ -24,6 +24,7 @@ from ckbbench.suite.model import (
     ProjectVerifierSpec,
     Suite,
     SuitePins,
+    SUPPORTED_IMAGE_PLATFORMS,
     Task,
     TaskReportMetadata,
 )
@@ -37,6 +38,7 @@ from ckbbench.suite.execution_contract import (
 _MANIFEST_REQUIRED = ("suite_semver", "chain_profile", "mcp_server_version", "tasks")
 _META_REQUIRED = ("id", "proof_file", "score", "kind")
 _PIN_KEYS = frozenset({
+    "image_platform",
     "agent_image_digest",
     "verifier_image_digest",
     "mcp_tools_digest",
@@ -503,6 +505,9 @@ def _role_pin(manifest: dict[str, Any], key: str) -> str | None:
 
 
 def _parse_pins(manifest: dict[str, Any]) -> SuitePins:
+    platform = manifest.get("image_platform")
+    if "image_platform" in manifest and (not isinstance(platform, str) or platform not in SUPPORTED_IMAGE_PLATFORMS):
+        raise RegistryError("manifest image_platform must be linux/arm64 or linux/amd64")
     toolchain = manifest.get("toolchain_versions", {})
     if toolchain is not None and not isinstance(toolchain, dict):
         raise RegistryError("manifest toolchain_versions must be an object")
@@ -557,6 +562,7 @@ def _parse_pins(manifest: dict[str, Any]) -> SuitePins:
                 "are different images and one value cannot identify both"
             )
     return SuitePins(
+        image_platform=platform,
         agent_image_digest=agent_pin,
         verifier_image_digest=verifier_pin,
         mcp_tools_digest=manifest.get("mcp_tools_digest"),

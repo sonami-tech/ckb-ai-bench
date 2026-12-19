@@ -236,6 +236,18 @@ def test_record_round_trips_and_validates_for_the_exact_current_profile():
     restored.validate_for_profile(PROFILE, checked_utc="2026-09-03T10:00:00Z")
 
 
+def test_optional_tool_qualification_cannot_authorize_required_tool_requests():
+    from ckbbench.run.provider_probe import completion_payload
+    from ckbbench.run.task_attempt import artifact_sha256
+
+    record, _ = _run()
+    legacy = completion_payload(PROFILE)
+    legacy.pop("tool_choice")
+    old = replace(record, request_payload_sha256=artifact_sha256(legacy))
+    with pytest.raises(qualification.ModelQualificationError, match="differs"):
+        old.validate_for_profile(PROFILE, checked_utc="2026-09-03T10:00:00Z")
+
+
 @pytest.mark.parametrize(
     "field",
     [
