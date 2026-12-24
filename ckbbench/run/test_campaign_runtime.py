@@ -1711,3 +1711,30 @@ def test_protocol_decision_fails_closed_without_proxy_evidence(tmp_path: Path):
 
     with pytest.raises(CampaignRuntimeError, match="proxy evidence boundary"):
         backend.protocol_violated(prepared.intent, timeout_seconds=30)
+
+
+def test_attempt_container_removal_disposes_its_anonymous_build_volumes(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from types import SimpleNamespace
+
+    from ckbbench.run import campaign_runtime
+
+    calls = []
+    states = iter((False, True, False, True))
+    monkeypatch.setattr(campaign_runtime, "_resource_absent", lambda root, kind, name: next(states))
+
+    def run(argv, **kwargs):
+        calls.append(argv)
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(campaign_runtime.subprocess, "run", run)
+    backend = object.__new__(campaign_runtime.ProductionTaskBackend)
+    backend.repository_root = tmp_path
+    assert backend._remove_docker_resource("container", "agent", 30) == "released"
+    assert backend._remove_docker_resource("volume", "ckbbench-work", 30) == "released"
+    assert calls == [
+        ["docker", "container", "rm", "-f", "-v", "agent"],
+        ["docker", "volume", "rm", "-f", "ckbbench-work"],
+    ]

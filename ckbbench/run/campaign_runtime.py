@@ -2159,8 +2159,11 @@ class ProductionTaskBackend(SingleTaskBackend):
     ) -> str:
         if _resource_absent(self.repository_root, kind, name):
             return "absent"
-        noun = "container" if kind == "container" else "volume"
-        command = ["docker", noun, "rm", "-f", name]
+        command = (
+            ["docker", "container", "rm", "-f", "-v", name]
+            if kind == "container"
+            else ["docker", "volume", "rm", "-f", name]
+        )
         completed = subprocess.run(
             command,
             cwd=self.repository_root,

@@ -58,7 +58,7 @@ def docker_rm_container(
     if not container_id:
         return
     seam = run or _default_run
-    seam(["docker", "rm", "-f", container_id])
+    seam(["docker", "rm", "-f", "-v", container_id])
 
 
 def docker_rm_volume(
@@ -92,7 +92,7 @@ def stop_agent_checked(
         return
     seam = run or _default_run
     try:
-        rm_code, rm_out = seam(["docker", "rm", "-f", container_id])
+        rm_code, rm_out = seam(["docker", "rm", "-f", "-v", container_id])
         inspect_code, inspect_out = seam(["docker", "inspect", container_id])
     except OSError as exc:
         raise PrepareError(f"agent stop OS error: {exc}") from exc

@@ -53,7 +53,7 @@ def test_docker_rm_container_and_volume_argv():
     docker_rm_container("abc123", run=seam)
     docker_rm_volume("ckbbench-work", run=seam)
     assert recorded == [
-        ["docker", "rm", "-f", "abc123"],
+        ["docker", "rm", "-f", "-v", "abc123"],
         ["docker", "volume", "rm", "-f", "ckbbench-work"],
     ]
 
@@ -80,7 +80,7 @@ def test_cleanup_agent_uses_container_id_and_clears_it():
 
     agent = Agent()
     cleanup_agent(agent, run=seam)
-    assert recorded == [["docker", "rm", "-f", "cid-9"]]
+    assert recorded == [["docker", "rm", "-f", "-v", "cid-9"]]
     assert agent.env.container_id is None
 
 
@@ -122,7 +122,7 @@ def test_stop_agent_checked_removes_and_clears():
 
     agent = Agent()
     stop_agent_checked(agent, run=seam)
-    assert ["docker", "rm", "-f", "cid-9"] in recorded
+    assert ["docker", "rm", "-f", "-v", "cid-9"] in recorded
     assert agent.env.container_id is None
 
 
@@ -209,7 +209,7 @@ def test_cleanup_cell_default_removes_all(tmp_path: Path):
     )
     assert not host.exists()
     assert not allow.exists()
-    assert ["docker", "rm", "-f", "c1"] in recorded
+    assert ["docker", "rm", "-f", "-v", "c1"] in recorded
     assert ["docker", "volume", "rm", "-f", "ckbbench-work"] in recorded
 
 

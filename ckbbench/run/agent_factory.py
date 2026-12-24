@@ -13,6 +13,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
+import json
 import os
 import subprocess
 
@@ -78,16 +79,36 @@ _DIAGNOSTIC_ANONYMOUS_WORKSPACE_DIRS = ("target", "build")
 
 def prepare_build_mounts(env: Any, workspace: Path) -> None:
     container = getattr(env, "container_id", None)
-    if not isinstance(container, str) or not container:
+    image = getattr(getattr(env, "config", None), "image", None)
+    if not isinstance(container, str) or not container or not isinstance(image, str) or not image:
         raise RuntimeError("build volume preparation requires the owned container")
     try:
-        result = subprocess.run(
-            ["docker", "exec", "--user", "0:0", container, "chmod", "1777",
-             *(str(workspace / name) for name in _DIAGNOSTIC_ANONYMOUS_WORKSPACE_DIRS)],
-            capture_output=True, timeout=30, check=False,
+        inspected = subprocess.run(
+            ["docker", "inspect", "--format", "{{json .Mounts}}", container],
+            capture_output=True, text=True, timeout=30, check=False,
         )
-        if result.returncode != 0:
-            raise RuntimeError("build volumes could not be made writable")
+        if inspected.returncode != 0:
+            raise RuntimeError("build volumes could not be identified")
+        try:
+            mounts = json.loads(inspected.stdout)
+        except json.JSONDecodeError:
+            raise RuntimeError("build volumes could not be identified") from None
+        volumes = {
+            mount.get("Destination"): mount.get("Name")
+            for mount in mounts if isinstance(mount, dict) and mount.get("Type") == "volume"
+        }
+        for name in _DIAGNOSTIC_ANONYMOUS_WORKSPACE_DIRS:
+            volume = volumes.get(str(workspace / name))
+            if not isinstance(volume, str) or not volume:
+                raise RuntimeError("build volumes could not be identified")
+            result = subprocess.run(
+                ["docker", "run", "--rm", "--user", "0:0", "--cap-drop", "ALL",
+                 "--security-opt", "no-new-privileges", "--network", "none",
+                 "--entrypoint", "chmod", "-v", f"{volume}:/volume", image, "1777", "/volume"],
+                capture_output=True, timeout=60, check=False,
+            )
+            if result.returncode != 0:
+                raise RuntimeError("build volumes could not be made writable")
     except (OSError, subprocess.TimeoutExpired):
         raise RuntimeError("build volume preparation could not complete") from None
 
@@ -384,6 +405,9 @@ def make_agent_factory(
                 ]
                 if not auto_cleanup else []
             )
+            if not auto_cleanup:
+                for directory in _DIAGNOSTIC_ANONYMOUS_WORKSPACE_DIRS:
+                    (mount_dir.resolve() / directory).mkdir(mode=0o700, exist_ok=True)
             env = DockerEnvironment(
                 image=resolve_agent_image(agent_pin=agent_pin),
                 cwd=mount_str,

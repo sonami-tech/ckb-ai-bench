@@ -106,8 +106,9 @@ def run_fleet(plan: dict, state_path: Path, *, start=start_campaign, meter=read_
                 model_qualification=entry["qualification"], authorized_by_user=True,
                 max_pairs=1, before_pair=budget_ready, on_manifest_ready=checkpoint,
             )
-        except Exception:
-            state.update(status="operator_required", reason="campaign_start_failed")
+        except Exception as error:
+            state.update(status="operator_required", reason="campaign_start_failed",
+                         startup_exception_type=type(error).__name__)
             save_state(state_path, state)
             return state
         finally:

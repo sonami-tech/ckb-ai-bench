@@ -114,6 +114,7 @@ def _make_agent(
     model_builder=_FakeModel,
     chain: str = "devnet",
     signer=None,
+    mount_dir: Path = Path("/tmp/mount"),
     **factory_kwargs,
 ):
     factory = make_agent_factory(
@@ -121,7 +122,7 @@ def _make_agent(
         **factory_kwargs,
     )
     return factory(
-        mount_dir=Path("/tmp/mount"),
+        mount_dir=mount_dir,
         pointer="do the task",
         arm_config=resolve_arm(arm),
         mcp_client=mcp_client,
@@ -362,10 +363,11 @@ def test_the_agent_falls_back_to_the_fixed_internal_network_by_default(monkeypat
     assert run_args[run_args.index("--network") + 1] == "ckbbench-net-internal"
 
 
-def test_parent_supervised_agent_isolates_both_cargo_output_roots(monkeypatch):
-    captured = _capture_docker_env(monkeypatch, auto_cleanup=False)
-    mount = str(Path("/tmp/mount").resolve())
+def test_parent_supervised_agent_isolates_both_cargo_output_roots(monkeypatch, tmp_path):
+    captured = _capture_docker_env(monkeypatch, auto_cleanup=False, mount_dir=tmp_path)
+    mount = str(tmp_path.resolve())
     assert captured["auto_cleanup"] is False
+    assert (tmp_path / "target").is_dir() and (tmp_path / "build").is_dir()
     assert captured["prepared_workspace"] == mount
     assert captured["run_args"] == [
         "--user",
@@ -387,27 +389,70 @@ def test_parent_supervised_agent_isolates_both_cargo_output_roots(monkeypatch):
     ]
 
 
-def test_build_volume_initialization_is_scoped_to_the_owned_container(monkeypatch):
+def _owned_env():
+    from types import SimpleNamespace
+
+    return SimpleNamespace(container_id="owned-container", config=SimpleNamespace(image="sha256:agent"))
+
+
+def _mounts_json() -> str:
+    import json
+
+    return json.dumps([
+        {"Type": "bind", "Destination": "/work", "Name": ""},
+        {"Type": "volume", "Destination": "/work/target", "Name": "target-volume"},
+        {"Type": "volume", "Destination": "/work/build", "Name": "build-volume"},
+    ])
+
+
+def test_build_volume_initialization_is_scoped_to_the_owned_volumes(monkeypatch):
     from types import SimpleNamespace
 
     calls = []
 
     def run(argv, **kwargs):
         calls.append(argv)
-        return SimpleNamespace(returncode=0)
+        return SimpleNamespace(returncode=0, stdout=_mounts_json() if argv[1] == "inspect" else "")
 
     monkeypatch.setattr(agent_factory_module.subprocess, "run", run)
-    agent_factory_module.prepare_build_mounts(SimpleNamespace(container_id="owned-container"), Path("/work"))
-    assert calls == [["docker", "exec", "--user", "0:0", "owned-container", "chmod", "1777",
-                      "/work/target", "/work/build"]]
+    agent_factory_module.prepare_build_mounts(_owned_env(), Path("/work"))
+    helper = ["docker", "run", "--rm", "--user", "0:0", "--cap-drop", "ALL",
+              "--security-opt", "no-new-privileges", "--network", "none", "--entrypoint", "chmod"]
+    assert calls == [
+        ["docker", "inspect", "--format", "{{json .Mounts}}", "owned-container"],
+        [*helper, "-v", "target-volume:/volume", "sha256:agent", "1777", "/volume"],
+        [*helper, "-v", "build-volume:/volume", "sha256:agent", "1777", "/volume"],
+    ]
 
 
 def test_unwritable_build_volumes_fail_before_agent_generation(monkeypatch):
     from types import SimpleNamespace
 
-    monkeypatch.setattr(agent_factory_module.subprocess, "run",
-                        lambda *args, **kwargs: SimpleNamespace(returncode=1))
+    def run(argv, **kwargs):
+        if argv[1] == "inspect":
+            return SimpleNamespace(returncode=0, stdout=_mounts_json())
+        return SimpleNamespace(returncode=1, stdout="")
+
+    monkeypatch.setattr(agent_factory_module.subprocess, "run", run)
     with pytest.raises(RuntimeError, match="could not be made writable"):
+        agent_factory_module.prepare_build_mounts(_owned_env(), Path("/work"))
+
+
+def test_missing_build_volume_fails_before_agent_generation(monkeypatch):
+    import json
+    from types import SimpleNamespace
+
+    mounts = json.dumps([{"Type": "volume", "Destination": "/work/target", "Name": "target-volume"}])
+    monkeypatch.setattr(agent_factory_module.subprocess, "run",
+                        lambda argv, **kwargs: SimpleNamespace(returncode=0, stdout=mounts))
+    with pytest.raises(RuntimeError, match="could not be identified"):
+        agent_factory_module.prepare_build_mounts(_owned_env(), Path("/work"))
+
+
+def test_build_volume_preparation_requires_the_agent_image():
+    from types import SimpleNamespace
+
+    with pytest.raises(RuntimeError, match="requires the owned container"):
         agent_factory_module.prepare_build_mounts(SimpleNamespace(container_id="owned-container"), Path("/work"))
 
 
