@@ -1,0 +1,4294 @@
+{
+  "all_outcomes": {
+    "agent_fail": 782,
+    "infra_fail": 14,
+    "pass": 950,
+    "protocol_violation": 21
+  },
+  "all_records": 1767,
+  "campaigns": {
+    "campaign-1dd2766b5e7ad8617b82a0d659a6cb52": {
+      "B": {
+        "mean_agent_seconds": 224.94723686113954,
+        "mean_input_tokens": 938354.32,
+        "mean_model_calls": 79.12,
+        "mean_output_tokens": 5717.96,
+        "mean_total_tokens": 944072.28,
+        "pass_rate": 0.44,
+        "passes": 11,
+        "token_measured_passes": 11,
+        "token_totals": {
+          "completion_tokens": 142949,
+          "prompt_tokens": 23458858,
+          "total_tokens": 23601807
+        },
+        "tokens_per_verified_pass": 2145618.8181818184
+      },
+      "C": {
+        "mean_agent_seconds": 205.85709164712577,
+        "mean_input_tokens": 986865.12,
+        "mean_model_calls": 71.08,
+        "mean_output_tokens": 5229.48,
+        "mean_total_tokens": 992094.6,
+        "pass_rate": 0.44,
+        "passes": 11,
+        "token_measured_passes": 11,
+        "token_totals": {
+          "completion_tokens": 130737,
+          "prompt_tokens": 24671628,
+          "total_tokens": 24802365
+        },
+        "tokens_per_verified_pass": 2254760.4545454546
+      },
+      "delta": {
+        "agent_time_reduction_percent": 8.486499092139622,
+        "pass_percentage_points": 0.0,
+        "tokens_per_pass_reduction_percent": -5.086720690496277,
+        "total_token_reduction_percent": -5.086720690496277
+      },
+      "matched_pairs": 25,
+      "model": "gpt-6.1-terra",
+      "outcomes": {
+        "agent_fail": 28,
+        "pass": 22
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 3,
+        "both_pass": 8,
+        "mcp_only_pass": 3,
+        "neither_pass": 11
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "campaign-298da649ae426a555df087ff7310a6f9": {
+      "B": {
+        "mean_agent_seconds": 190.12266192476577,
+        "mean_input_tokens": 173839.1,
+        "mean_model_calls": 39.25,
+        "mean_output_tokens": 4898.2,
+        "mean_total_tokens": 178737.3,
+        "pass_rate": 0.3333333333333333,
+        "passes": 4,
+        "token_measured_passes": 4,
+        "token_totals": {
+          "completion_tokens": 48982,
+          "prompt_tokens": 1738391,
+          "total_tokens": 1787373
+        },
+        "tokens_per_verified_pass": 446843.25
+      },
+      "C": {
+        "mean_agent_seconds": 189.28043170409123,
+        "mean_input_tokens": 221287.3,
+        "mean_model_calls": 37.25,
+        "mean_output_tokens": 4032.8,
+        "mean_total_tokens": 225320.1,
+        "pass_rate": 0.5,
+        "passes": 6,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 40328,
+          "prompt_tokens": 2212873,
+          "total_tokens": 2253201
+        },
+        "tokens_per_verified_pass": 375533.5
+      },
+      "delta": {
+        "agent_time_reduction_percent": 0.4429930720241123,
+        "pass_percentage_points": 16.666666666666668,
+        "tokens_per_pass_reduction_percent": 15.958560412404125,
+        "total_token_reduction_percent": -26.062159381393823
+      },
+      "matched_pairs": 12,
+      "model": "gpt-6.2-sol",
+      "outcomes": {
+        "agent_fail": 14,
+        "pass": 10
+      },
+      "paired_outcomes": {
+        "both_pass": 4,
+        "mcp_only_pass": 2,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 10
+    },
+    "campaign-2a4f7e6e83f773dd78f608b32a6347b3": {
+      "B": {
+        "mean_agent_seconds": 1050.3701935314573,
+        "mean_input_tokens": 115.2,
+        "mean_model_calls": 51.28,
+        "mean_output_tokens": 18655.68,
+        "mean_total_tokens": 18770.88,
+        "pass_rate": 0.84,
+        "passes": 21,
+        "token_measured_passes": 21,
+        "token_totals": {
+          "completion_tokens": 466392,
+          "prompt_tokens": 2880,
+          "total_tokens": 469272
+        },
+        "tokens_per_verified_pass": 22346.285714285714
+      },
+      "C": {
+        "mean_agent_seconds": 986.718568522241,
+        "mean_input_tokens": 127.44,
+        "mean_model_calls": 56.28,
+        "mean_output_tokens": 20778.64,
+        "mean_total_tokens": 20906.08,
+        "pass_rate": 0.84,
+        "passes": 21,
+        "token_measured_passes": 21,
+        "token_totals": {
+          "completion_tokens": 519466,
+          "prompt_tokens": 3186,
+          "total_tokens": 522652
+        },
+        "tokens_per_verified_pass": 24888.190476190477
+      },
+      "delta": {
+        "agent_time_reduction_percent": 6.059923006308161,
+        "pass_percentage_points": 0.0,
+        "tokens_per_pass_reduction_percent": -11.37506605976918,
+        "total_token_reduction_percent": -11.375066059769177
+      },
+      "matched_pairs": 25,
+      "model": "claude-opus-5-5",
+      "outcomes": {
+        "agent_fail": 8,
+        "pass": 42
+      },
+      "paired_outcomes": {
+        "both_pass": 21,
+        "neither_pass": 4
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "campaign-2c477989c71e2257a439da03e6602228": {
+      "B": {
+        "mean_agent_seconds": 253.39138685949146,
+        "mean_input_tokens": 186.4,
+        "mean_model_calls": 66.2,
+        "mean_output_tokens": 24405.72,
+        "mean_total_tokens": 24592.12,
+        "pass_rate": 0.44,
+        "passes": 11,
+        "token_measured_passes": 11,
+        "token_totals": {
+          "completion_tokens": 610143,
+          "prompt_tokens": 4660,
+          "total_tokens": 614803
+        },
+        "tokens_per_verified_pass": 55891.181818181816
+      },
+      "C": {
+        "mean_agent_seconds": 187.89377019090577,
+        "mean_input_tokens": 142.16,
+        "mean_model_calls": 50.64,
+        "mean_output_tokens": 18059.2,
+        "mean_total_tokens": 18201.36,
+        "pass_rate": 0.72,
+        "passes": 18,
+        "token_measured_passes": 18,
+        "token_totals": {
+          "completion_tokens": 451480,
+          "prompt_tokens": 3554,
+          "total_tokens": 455034
+        },
+        "tokens_per_verified_pass": 25279.666666666668
+      },
+      "delta": {
+        "agent_time_reduction_percent": 25.848398984810363,
+        "pass_percentage_points": 27.999999999999996,
+        "tokens_per_pass_reduction_percent": 54.769847685627205,
+        "total_token_reduction_percent": 25.987023485571797
+      },
+      "matched_pairs": 25,
+      "model": "claude-sonnet-5-5",
+      "outcomes": {
+        "agent_fail": 15,
+        "pass": 29,
+        "protocol_violation": 6
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 2,
+        "both_pass": 9,
+        "mcp_only_pass": 9,
+        "neither_pass": 5
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "campaign-2dba598dea9932b0e1b7de679c3c2df5": {
+      "B": {
+        "mean_agent_seconds": 519.0750381939858,
+        "mean_input_tokens": 667628.0833333334,
+        "mean_model_calls": 64.16,
+        "mean_output_tokens": 16911.083333333332,
+        "mean_total_tokens": 684539.1666666666,
+        "pass_rate": 0.4,
+        "passes": 10,
+        "token_measured_passes": 9,
+        "token_totals": {
+          "completion_tokens": 405866,
+          "prompt_tokens": 16023074,
+          "total_tokens": 16428940
+        },
+        "tokens_per_verified_pass": 1825437.7777777778
+      },
+      "C": {
+        "mean_agent_seconds": 546.1114339793846,
+        "mean_input_tokens": 700383.2916666666,
+        "mean_model_calls": 65.64,
+        "mean_output_tokens": 17817.458333333332,
+        "mean_total_tokens": 718200.75,
+        "pass_rate": 0.48,
+        "passes": 12,
+        "token_measured_passes": 12,
+        "token_totals": {
+          "completion_tokens": 427619,
+          "prompt_tokens": 16809199,
+          "total_tokens": 17236818
+        },
+        "tokens_per_verified_pass": 1436401.5
+      },
+      "delta": {
+        "agent_time_reduction_percent": -5.20857174705729,
+        "pass_percentage_points": 7.9999999999999964,
+        "tokens_per_pass_reduction_percent": 21.31194404508142,
+        "total_token_reduction_percent": -4.917407939891442
+      },
+      "matched_pairs": 25,
+      "model": "gpt-5.6-terra",
+      "outcomes": {
+        "agent_fail": 25,
+        "pass": 22,
+        "protocol_violation": 3
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 9,
+        "mcp_only_pass": 3,
+        "neither_pass": 12
+      },
+      "records": 50,
+      "token_complete_pairs": 24
+    },
+    "campaign-34633e048e243762ffabdf3789dc1d48": {
+      "B": {
+        "mean_agent_seconds": 486.1107640773989,
+        "mean_input_tokens": 51.63636363636363,
+        "mean_model_calls": 23,
+        "mean_output_tokens": 10199.90909090909,
+        "mean_total_tokens": 10251.545454545454,
+        "pass_rate": 0.5454545454545454,
+        "passes": 6,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 112199,
+          "prompt_tokens": 568,
+          "total_tokens": 112767
+        },
+        "tokens_per_verified_pass": 18794.5
+      },
+      "C": {
+        "mean_agent_seconds": 470.71974119489,
+        "mean_input_tokens": 64.72727272727273,
+        "mean_model_calls": 28.818181818181817,
+        "mean_output_tokens": 11956.09090909091,
+        "mean_total_tokens": 12020.818181818182,
+        "pass_rate": 0.5454545454545454,
+        "passes": 6,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 131517,
+          "prompt_tokens": 712,
+          "total_tokens": 132229
+        },
+        "tokens_per_verified_pass": 22038.166666666668
+      },
+      "delta": {
+        "agent_time_reduction_percent": 3.166155538999413,
+        "pass_percentage_points": 0.0,
+        "tokens_per_pass_reduction_percent": -17.25859515638441,
+        "total_token_reduction_percent": -17.25859515638441
+      },
+      "matched_pairs": 11,
+      "model": "claude-opus-5-5",
+      "outcomes": {
+        "agent_fail": 11,
+        "pass": 12
+      },
+      "paired_outcomes": {
+        "both_pass": 6,
+        "neither_pass": 5
+      },
+      "records": 23,
+      "token_complete_pairs": 11
+    },
+    "campaign-3654890303ad0362346f52738e757460": {
+      "B": {
+        "mean_agent_seconds": 170.54437096094867,
+        "mean_input_tokens": 99.5,
+        "mean_model_calls": 39,
+        "mean_output_tokens": 23933.5,
+        "mean_total_tokens": 24033.0,
+        "pass_rate": 0.5,
+        "passes": 6,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 287202,
+          "prompt_tokens": 1194,
+          "total_tokens": 288396
+        },
+        "tokens_per_verified_pass": 48066.0
+      },
+      "C": {
+        "mean_agent_seconds": 137.87087853175277,
+        "mean_input_tokens": 98.16666666666667,
+        "mean_model_calls": 37.833333333333336,
+        "mean_output_tokens": 24216.833333333332,
+        "mean_total_tokens": 24315.0,
+        "pass_rate": 0.5,
+        "passes": 6,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 290602,
+          "prompt_tokens": 1178,
+          "total_tokens": 291780
+        },
+        "tokens_per_verified_pass": 48630.0
+      },
+      "delta": {
+        "agent_time_reduction_percent": 19.158352893791783,
+        "pass_percentage_points": 0.0,
+        "tokens_per_pass_reduction_percent": -1.1733865934340282,
+        "total_token_reduction_percent": -1.1733865934340282
+      },
+      "matched_pairs": 12,
+      "model": "claude-haiku-5-5",
+      "outcomes": {
+        "agent_fail": 12,
+        "pass": 12
+      },
+      "paired_outcomes": {
+        "both_pass": 6,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 12
+    },
+    "campaign-4f40ccef89bdfaa1b3f51c66febdc80f": {
+      "B": {
+        "mean_agent_seconds": 134.52679384773364,
+        "mean_input_tokens": 184721.25,
+        "mean_model_calls": 19,
+        "mean_output_tokens": 5088.125,
+        "mean_total_tokens": 189809.375,
+        "pass_rate": 0.375,
+        "passes": 3,
+        "token_measured_passes": 3,
+        "token_totals": {
+          "completion_tokens": 40705,
+          "prompt_tokens": 1477770,
+          "total_tokens": 1518475
+        },
+        "tokens_per_verified_pass": 506158.3333333333
+      },
+      "C": {
+        "mean_agent_seconds": 58.265678910538554,
+        "mean_input_tokens": 32690.125,
+        "mean_model_calls": 8.875,
+        "mean_output_tokens": 1056.25,
+        "mean_total_tokens": 33746.375,
+        "pass_rate": 1,
+        "passes": 8,
+        "token_measured_passes": 8,
+        "token_totals": {
+          "completion_tokens": 8450,
+          "prompt_tokens": 261521,
+          "total_tokens": 269971
+        },
+        "tokens_per_verified_pass": 33746.375
+      },
+      "delta": {
+        "agent_time_reduction_percent": 56.688420764351584,
+        "pass_percentage_points": 62.5,
+        "tokens_per_pass_reduction_percent": 93.33284216072046,
+        "total_token_reduction_percent": 82.2209124285879
+      },
+      "matched_pairs": 8,
+      "model": "gpt-6.3-astra",
+      "outcomes": {
+        "pass": 11,
+        "protocol_violation": 5
+      },
+      "paired_outcomes": {
+        "both_pass": 3,
+        "mcp_only_pass": 5
+      },
+      "records": 16,
+      "token_complete_pairs": 8
+    },
+    "campaign-531a4bd486e5f4f61bec85155ec5246e": {
+      "B": {
+        "mean_agent_seconds": 286.22312427622575,
+        "mean_input_tokens": 428082.1,
+        "mean_model_calls": 41.583333333333336,
+        "mean_output_tokens": 8265.8,
+        "mean_total_tokens": 436347.9,
+        "pass_rate": 0.3333333333333333,
+        "passes": 4,
+        "token_measured_passes": 4,
+        "token_totals": {
+          "completion_tokens": 82658,
+          "prompt_tokens": 4280821,
+          "total_tokens": 4363479
+        },
+        "tokens_per_verified_pass": 1090869.75
+      },
+      "C": {
+        "mean_agent_seconds": 256.5154585013709,
+        "mean_input_tokens": 308217.3,
+        "mean_model_calls": 38.25,
+        "mean_output_tokens": 7966.6,
+        "mean_total_tokens": 316183.9,
+        "pass_rate": 0.4166666666666667,
+        "passes": 5,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 79666,
+          "prompt_tokens": 3082173,
+          "total_tokens": 3161839
+        },
+        "tokens_per_verified_pass": 632367.8
+      },
+      "delta": {
+        "agent_time_reduction_percent": 10.379198343941216,
+        "pass_percentage_points": 8.333333333333337,
+        "tokens_per_pass_reduction_percent": 42.03086115459705,
+        "total_token_reduction_percent": 27.538576443246317
+      },
+      "matched_pairs": 12,
+      "model": "gpt-5.6",
+      "outcomes": {
+        "agent_fail": 15,
+        "pass": 9
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 3,
+        "mcp_only_pass": 2,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 10
+    },
+    "campaign-53b00f3b66c479c97ef6df20ba1ad8b5": {
+      "B": {
+        "mean_agent_seconds": 251.38268265737375,
+        "mean_input_tokens": 509900.0833333333,
+        "mean_model_calls": 40.25,
+        "mean_output_tokens": 9070.333333333334,
+        "mean_total_tokens": 518970.4166666667,
+        "pass_rate": 0.16666666666666666,
+        "passes": 2,
+        "token_measured_passes": 2,
+        "token_totals": {
+          "completion_tokens": 108844,
+          "prompt_tokens": 6118801,
+          "total_tokens": 6227645
+        },
+        "tokens_per_verified_pass": 3113822.5
+      },
+      "C": {
+        "mean_agent_seconds": 217.25042855452435,
+        "mean_input_tokens": 470561.75,
+        "mean_model_calls": 38.166666666666664,
+        "mean_output_tokens": 7835.083333333333,
+        "mean_total_tokens": 478396.8333333333,
+        "pass_rate": 0.4166666666666667,
+        "passes": 5,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 94021,
+          "prompt_tokens": 5646741,
+          "total_tokens": 5740762
+        },
+        "tokens_per_verified_pass": 1148152.4
+      },
+      "delta": {
+        "agent_time_reduction_percent": 13.577806451119201,
+        "pass_percentage_points": 25.0,
+        "tokens_per_pass_reduction_percent": 63.12723670022938,
+        "total_token_reduction_percent": 7.818091750573458
+      },
+      "matched_pairs": 12,
+      "model": "gpt-5.6-luna",
+      "outcomes": {
+        "agent_fail": 17,
+        "pass": 7
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 1,
+        "mcp_only_pass": 4,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 12
+    },
+    "campaign-59248fce03511c3d3d2a0bc190150d2a": {
+      "B": {
+        "mean_agent_seconds": 240.0376533016873,
+        "mean_input_tokens": 463436.2727272727,
+        "mean_model_calls": 40.583333333333336,
+        "mean_output_tokens": 7575.0,
+        "mean_total_tokens": 471011.2727272727,
+        "pass_rate": 0.08333333333333333,
+        "passes": 1,
+        "token_measured_passes": 1,
+        "token_totals": {
+          "completion_tokens": 83325,
+          "prompt_tokens": 5097799,
+          "total_tokens": 5181124
+        },
+        "tokens_per_verified_pass": 5181124.0
+      },
+      "C": {
+        "mean_agent_seconds": 230.28796871976616,
+        "mean_input_tokens": 424472.45454545453,
+        "mean_model_calls": 38.25,
+        "mean_output_tokens": 7621.363636363636,
+        "mean_total_tokens": 432093.8181818182,
+        "pass_rate": 0.4166666666666667,
+        "passes": 5,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 83835,
+          "prompt_tokens": 4669197,
+          "total_tokens": 4753032
+        },
+        "tokens_per_verified_pass": 950606.4
+      },
+      "delta": {
+        "agent_time_reduction_percent": 4.061731335819808,
+        "pass_percentage_points": 33.333333333333336,
+        "tokens_per_pass_reduction_percent": 81.65250629014089,
+        "total_token_reduction_percent": 8.262531450704516
+      },
+      "matched_pairs": 12,
+      "model": "gpt-5.6-terra",
+      "outcomes": {
+        "agent_fail": 18,
+        "pass": 6
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "mcp_only_pass": 5,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 11
+    },
+    "campaign-5cc8c553b835b1ccd6fda71ed5c4dc73": {
+      "B": {
+        "mean_agent_seconds": 271.2189787857157,
+        "mean_input_tokens": 322075.1,
+        "mean_model_calls": 38.833333333333336,
+        "mean_output_tokens": 9335.8,
+        "mean_total_tokens": 331410.9,
+        "pass_rate": 0.25,
+        "passes": 3,
+        "token_measured_passes": 3,
+        "token_totals": {
+          "completion_tokens": 93358,
+          "prompt_tokens": 3220751,
+          "total_tokens": 3314109
+        },
+        "tokens_per_verified_pass": 1104703.0
+      },
+      "C": {
+        "mean_agent_seconds": 243.00197635730729,
+        "mean_input_tokens": 345109.4,
+        "mean_model_calls": 37.583333333333336,
+        "mean_output_tokens": 5410.3,
+        "mean_total_tokens": 350519.7,
+        "pass_rate": 0.5,
+        "passes": 6,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 54103,
+          "prompt_tokens": 3451094,
+          "total_tokens": 3505197
+        },
+        "tokens_per_verified_pass": 584199.5
+      },
+      "delta": {
+        "agent_time_reduction_percent": 10.403771356539938,
+        "pass_percentage_points": 25.0,
+        "tokens_per_pass_reduction_percent": 47.117053180809684,
+        "total_token_reduction_percent": -5.7658936383806285
+      },
+      "matched_pairs": 12,
+      "model": "gpt-6.1-sol",
+      "outcomes": {
+        "agent_fail": 15,
+        "pass": 9
+      },
+      "paired_outcomes": {
+        "both_pass": 3,
+        "mcp_only_pass": 3,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 10
+    },
+    "campaign-6222e1b4021af6362d55aaceaa97a499": {
+      "B": {
+        "mean_agent_seconds": 219.86797814746387,
+        "mean_input_tokens": 435548.4166666667,
+        "mean_model_calls": 38.666666666666664,
+        "mean_output_tokens": 7857.333333333333,
+        "mean_total_tokens": 443405.75,
+        "pass_rate": 0.3333333333333333,
+        "passes": 4,
+        "token_measured_passes": 4,
+        "token_totals": {
+          "completion_tokens": 94288,
+          "prompt_tokens": 5226581,
+          "total_tokens": 5320869
+        },
+        "tokens_per_verified_pass": 1330217.25
+      },
+      "C": {
+        "mean_agent_seconds": 184.23920029087458,
+        "mean_input_tokens": 458611.4166666667,
+        "mean_model_calls": 37.666666666666664,
+        "mean_output_tokens": 6327.5,
+        "mean_total_tokens": 464938.9166666667,
+        "pass_rate": 0.5,
+        "passes": 6,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 75930,
+          "prompt_tokens": 5503337,
+          "total_tokens": 5579267
+        },
+        "tokens_per_verified_pass": 929877.8333333334
+      },
+      "delta": {
+        "agent_time_reduction_percent": 16.204623409368565,
+        "pass_percentage_points": 16.666666666666668,
+        "tokens_per_pass_reduction_percent": 30.095791996883715,
+        "total_token_reduction_percent": -4.85631200467443
+      },
+      "matched_pairs": 12,
+      "model": "gpt-6.1-terra",
+      "outcomes": {
+        "agent_fail": 14,
+        "pass": 10
+      },
+      "paired_outcomes": {
+        "both_pass": 4,
+        "mcp_only_pass": 2,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 12
+    },
+    "campaign-6591ca2e9f1b81083437e604b8af6314": {
+      "B": {
+        "mean_agent_seconds": 211.75987932857657,
+        "mean_input_tokens": 442891.4285714286,
+        "mean_model_calls": 61.42857142857143,
+        "mean_output_tokens": 3120.0,
+        "mean_total_tokens": 446011.4285714286,
+        "pass_rate": 0.7142857142857143,
+        "passes": 5,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 21840,
+          "prompt_tokens": 3100240,
+          "total_tokens": 3122080
+        },
+        "tokens_per_verified_pass": 624416.0
+      },
+      "C": {
+        "mean_agent_seconds": 211.91162926304554,
+        "mean_input_tokens": 473614.5714285714,
+        "mean_model_calls": 61.42857142857143,
+        "mean_output_tokens": 2963.5714285714284,
+        "mean_total_tokens": 476578.14285714284,
+        "pass_rate": 0.7142857142857143,
+        "passes": 5,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 20745,
+          "prompt_tokens": 3315302,
+          "total_tokens": 3336047
+        },
+        "tokens_per_verified_pass": 667209.4
+      },
+      "delta": {
+        "agent_time_reduction_percent": -0.07166132458618588,
+        "pass_percentage_points": 0.0,
+        "tokens_per_pass_reduction_percent": -6.853347768154567,
+        "total_token_reduction_percent": -6.853347768154558
+      },
+      "matched_pairs": 7,
+      "model": "gpt-6.3-astra",
+      "outcomes": {
+        "agent_fail": 5,
+        "pass": 10
+      },
+      "paired_outcomes": {
+        "both_pass": 5,
+        "neither_pass": 2
+      },
+      "records": 15,
+      "token_complete_pairs": 7
+    },
+    "campaign-6b753ad98de1e13a814599468c76d918": {
+      "B": {
+        "mean_agent_seconds": 267.0907602115767,
+        "mean_input_tokens": 399325.7272727273,
+        "mean_model_calls": 40,
+        "mean_output_tokens": 8651.181818181818,
+        "mean_total_tokens": 407976.9090909091,
+        "pass_rate": 0.25,
+        "passes": 3,
+        "token_measured_passes": 3,
+        "token_totals": {
+          "completion_tokens": 95163,
+          "prompt_tokens": 4392583,
+          "total_tokens": 4487746
+        },
+        "tokens_per_verified_pass": 1495915.3333333333
+      },
+      "C": {
+        "mean_agent_seconds": 254.3445879704086,
+        "mean_input_tokens": 335271.2727272727,
+        "mean_model_calls": 37.916666666666664,
+        "mean_output_tokens": 9522.818181818182,
+        "mean_total_tokens": 344794.0909090909,
+        "pass_rate": 0.4166666666666667,
+        "passes": 5,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 104751,
+          "prompt_tokens": 3687984,
+          "total_tokens": 3792735
+        },
+        "tokens_per_verified_pass": 758547.0
+      },
+      "delta": {
+        "agent_time_reduction_percent": 4.772225078498103,
+        "pass_percentage_points": 16.666666666666668,
+        "tokens_per_pass_reduction_percent": 49.29211679983671,
+        "total_token_reduction_percent": 15.486861333061197
+      },
+      "matched_pairs": 12,
+      "model": "gpt-5.6-sol",
+      "outcomes": {
+        "agent_fail": 16,
+        "pass": 8
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 2,
+        "mcp_only_pass": 3,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 11
+    },
+    "campaign-6b9e80a5e6813aafcba36cc7bb5ec017": {
+      "B": {
+        "mean_agent_seconds": 347.178576683253,
+        "mean_input_tokens": 796469.6428571428,
+        "mean_model_calls": 69.88,
+        "mean_output_tokens": 10984.857142857143,
+        "mean_total_tokens": 807454.5,
+        "pass_rate": 0.2,
+        "passes": 5,
+        "token_measured_passes": 3,
+        "token_totals": {
+          "completion_tokens": 153788,
+          "prompt_tokens": 11150575,
+          "total_tokens": 11304363
+        },
+        "tokens_per_verified_pass": 3768121.0
+      },
+      "C": {
+        "mean_agent_seconds": 383.8945630019531,
+        "mean_input_tokens": 639998.2142857143,
+        "mean_model_calls": 63.32,
+        "mean_output_tokens": 10376.92857142857,
+        "mean_total_tokens": 650375.1428571428,
+        "pass_rate": 0.36,
+        "passes": 9,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 145277,
+          "prompt_tokens": 8959975,
+          "total_tokens": 9105252
+        },
+        "tokens_per_verified_pass": 1821050.4
+      },
+      "delta": {
+        "agent_time_reduction_percent": -10.57553339536781,
+        "pass_percentage_points": 15.999999999999998,
+        "tokens_per_pass_reduction_percent": 51.67218887079263,
+        "total_token_reduction_percent": 19.453648117987722
+      },
+      "matched_pairs": 25,
+      "model": "gpt-6-luna",
+      "outcomes": {
+        "agent_fail": 31,
+        "infra_fail": 1,
+        "pass": 14,
+        "protocol_violation": 5
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 4,
+        "mcp_only_pass": 5,
+        "neither_pass": 15
+      },
+      "records": 51,
+      "token_complete_pairs": 14
+    },
+    "campaign-7cb203d16b13f619115580b49573d212": {
+      "B": {
+        "mean_agent_seconds": 230.10414894551892,
+        "mean_input_tokens": 821653.4166666666,
+        "mean_model_calls": 64.08333333333333,
+        "mean_output_tokens": 5575.5,
+        "mean_total_tokens": 827228.9166666666,
+        "pass_rate": 0.6666666666666666,
+        "passes": 16,
+        "token_measured_passes": 16,
+        "token_totals": {
+          "completion_tokens": 133812,
+          "prompt_tokens": 19719682,
+          "total_tokens": 19853494
+        },
+        "tokens_per_verified_pass": 1240843.375
+      },
+      "C": {
+        "mean_agent_seconds": 216.76825834444026,
+        "mean_input_tokens": 945882.2916666666,
+        "mean_model_calls": 60.583333333333336,
+        "mean_output_tokens": 5246.375,
+        "mean_total_tokens": 951128.6666666666,
+        "pass_rate": 0.7083333333333334,
+        "passes": 17,
+        "token_measured_passes": 17,
+        "token_totals": {
+          "completion_tokens": 125913,
+          "prompt_tokens": 22701175,
+          "total_tokens": 22827088
+        },
+        "tokens_per_verified_pass": 1342769.8823529412
+      },
+      "delta": {
+        "agent_time_reduction_percent": 5.795588937527658,
+        "pass_percentage_points": 4.166666666666674,
+        "tokens_per_pass_reduction_percent": -8.21429274689412,
+        "total_token_reduction_percent": -14.977686043575
+      },
+      "matched_pairs": 24,
+      "model": "gpt-6.2-sol",
+      "outcomes": {
+        "agent_fail": 15,
+        "infra_fail": 1,
+        "pass": 34
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 15,
+        "mcp_only_pass": 2,
+        "neither_pass": 6
+      },
+      "records": 50,
+      "token_complete_pairs": 24
+    },
+    "campaign-7f5c4ce0ddd529f99994149e78bd3a97": {
+      "B": {
+        "mean_agent_seconds": 1034.6826738144457,
+        "mean_input_tokens": 114.8,
+        "mean_model_calls": 51.92,
+        "mean_output_tokens": 18727.8,
+        "mean_total_tokens": 18842.6,
+        "pass_rate": 0.8,
+        "passes": 20,
+        "token_measured_passes": 20,
+        "token_totals": {
+          "completion_tokens": 468195,
+          "prompt_tokens": 2870,
+          "total_tokens": 471065
+        },
+        "tokens_per_verified_pass": 23553.25
+      },
+      "C": {
+        "mean_agent_seconds": 999.7720550099016,
+        "mean_input_tokens": 130.32,
+        "mean_model_calls": 56.44,
+        "mean_output_tokens": 21610.56,
+        "mean_total_tokens": 21740.88,
+        "pass_rate": 0.84,
+        "passes": 21,
+        "token_measured_passes": 21,
+        "token_totals": {
+          "completion_tokens": 540264,
+          "prompt_tokens": 3258,
+          "total_tokens": 543522
+        },
+        "tokens_per_verified_pass": 25882.0
+      },
+      "delta": {
+        "agent_time_reduction_percent": 3.3740411130924963,
+        "pass_percentage_points": 3.9999999999999925,
+        "tokens_per_pass_reduction_percent": -9.88717056032607,
+        "total_token_reduction_percent": -15.381529088342386
+      },
+      "matched_pairs": 25,
+      "model": "claude-opus-5-5",
+      "outcomes": {
+        "agent_fail": 9,
+        "pass": 41
+      },
+      "paired_outcomes": {
+        "both_pass": 20,
+        "mcp_only_pass": 1,
+        "neither_pass": 4
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "campaign-9cbe25af20662a9d2ef68bb6e8b22670": {
+      "B": {
+        "mean_agent_seconds": 863.3852292360924,
+        "mean_input_tokens": 120.16,
+        "mean_model_calls": 57.04,
+        "mean_output_tokens": 29269.84,
+        "mean_total_tokens": 29390.0,
+        "pass_rate": 0.76,
+        "passes": 19,
+        "token_measured_passes": 19,
+        "token_totals": {
+          "completion_tokens": 731746,
+          "prompt_tokens": 3004,
+          "total_tokens": 734750
+        },
+        "tokens_per_verified_pass": 38671.05263157895
+      },
+      "C": {
+        "mean_agent_seconds": 681.09541279139,
+        "mean_input_tokens": 126.88,
+        "mean_model_calls": 60.84,
+        "mean_output_tokens": 29113.28,
+        "mean_total_tokens": 29240.16,
+        "pass_rate": 0.76,
+        "passes": 19,
+        "token_measured_passes": 19,
+        "token_totals": {
+          "completion_tokens": 727832,
+          "prompt_tokens": 3172,
+          "total_tokens": 731004
+        },
+        "tokens_per_verified_pass": 38473.89473684211
+      },
+      "delta": {
+        "agent_time_reduction_percent": 21.113381405191415,
+        "pass_percentage_points": 0.0,
+        "tokens_per_pass_reduction_percent": 0.5098332766246964,
+        "total_token_reduction_percent": 0.5098332766247028
+      },
+      "matched_pairs": 25,
+      "model": "claude-mythos-5-2",
+      "outcomes": {
+        "agent_fail": 12,
+        "pass": 38
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 18,
+        "mcp_only_pass": 1,
+        "neither_pass": 5
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "campaign-a9741223adfa8147a74c210fe4ba7bbd": {
+      "B": {
+        "mean_agent_seconds": 232.54276738416715,
+        "mean_input_tokens": 354831.2,
+        "mean_model_calls": 39.083333333333336,
+        "mean_output_tokens": 6735.3,
+        "mean_total_tokens": 361566.5,
+        "pass_rate": 0.4166666666666667,
+        "passes": 5,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 67353,
+          "prompt_tokens": 3548312,
+          "total_tokens": 3615665
+        },
+        "tokens_per_verified_pass": 723133.0
+      },
+      "C": {
+        "mean_agent_seconds": 232.9153153221123,
+        "mean_input_tokens": 296118.8,
+        "mean_model_calls": 38.083333333333336,
+        "mean_output_tokens": 7213.6,
+        "mean_total_tokens": 303332.4,
+        "pass_rate": 0.4166666666666667,
+        "passes": 5,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 72136,
+          "prompt_tokens": 2961188,
+          "total_tokens": 3033324
+        },
+        "tokens_per_verified_pass": 606664.8
+      },
+      "delta": {
+        "agent_time_reduction_percent": -0.16020620298617297,
+        "pass_percentage_points": 0.0,
+        "tokens_per_pass_reduction_percent": 16.106055179337684,
+        "total_token_reduction_percent": 16.106055179337684
+      },
+      "matched_pairs": 12,
+      "model": "gpt-6",
+      "outcomes": {
+        "agent_fail": 14,
+        "pass": 10
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 4,
+        "mcp_only_pass": 1,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 10
+    },
+    "campaign-aa86c080c6c33024b0134327e30a41fd": {
+      "B": {
+        "mean_agent_seconds": 240.1218674145639,
+        "mean_input_tokens": 299752.1111111111,
+        "mean_model_calls": 39.166666666666664,
+        "mean_output_tokens": 6543.222222222223,
+        "mean_total_tokens": 306295.3333333333,
+        "pass_rate": 0.25,
+        "passes": 3,
+        "token_measured_passes": 3,
+        "token_totals": {
+          "completion_tokens": 58889,
+          "prompt_tokens": 2697769,
+          "total_tokens": 2756658
+        },
+        "tokens_per_verified_pass": 918886.0
+      },
+      "C": {
+        "mean_agent_seconds": 243.51942272561914,
+        "mean_input_tokens": 252735.22222222222,
+        "mean_model_calls": 37.583333333333336,
+        "mean_output_tokens": 4552.777777777777,
+        "mean_total_tokens": 257288.0,
+        "pass_rate": 0.5,
+        "passes": 6,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 40975,
+          "prompt_tokens": 2274617,
+          "total_tokens": 2315592
+        },
+        "tokens_per_verified_pass": 385932.0
+      },
+      "delta": {
+        "agent_time_reduction_percent": -1.414929572069942,
+        "pass_percentage_points": 25.0,
+        "tokens_per_pass_reduction_percent": 58.00001305929136,
+        "total_token_reduction_percent": 16.000026118582714
+      },
+      "matched_pairs": 12,
+      "model": "gpt-6-sol",
+      "outcomes": {
+        "agent_fail": 15,
+        "pass": 9
+      },
+      "paired_outcomes": {
+        "both_pass": 3,
+        "mcp_only_pass": 3,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 9
+    },
+    "campaign-bf9d3aa581e677669314e401ce928a3a": {
+      "B": {
+        "mean_agent_seconds": 151.01242244511377,
+        "mean_input_tokens": 105.16666666666667,
+        "mean_model_calls": 36.833333333333336,
+        "mean_output_tokens": 13828.5,
+        "mean_total_tokens": 13933.666666666666,
+        "pass_rate": 0.5,
+        "passes": 6,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 165942,
+          "prompt_tokens": 1262,
+          "total_tokens": 167204
+        },
+        "tokens_per_verified_pass": 27867.333333333332
+      },
+      "C": {
+        "mean_agent_seconds": 126.80362860575163,
+        "mean_input_tokens": 107.33333333333333,
+        "mean_model_calls": 37,
+        "mean_output_tokens": 13532.416666666666,
+        "mean_total_tokens": 13639.75,
+        "pass_rate": 0.5,
+        "passes": 6,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 162389,
+          "prompt_tokens": 1288,
+          "total_tokens": 163677
+        },
+        "tokens_per_verified_pass": 27279.5
+      },
+      "delta": {
+        "agent_time_reduction_percent": 16.030994965437994,
+        "pass_percentage_points": 0.0,
+        "tokens_per_pass_reduction_percent": 2.1093992966675397,
+        "total_token_reduction_percent": 2.1093992966675397
+      },
+      "matched_pairs": 12,
+      "model": "claude-sonnet-5-5",
+      "outcomes": {
+        "agent_fail": 12,
+        "pass": 12
+      },
+      "paired_outcomes": {
+        "both_pass": 6,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 12
+    },
+    "campaign-ca1eddd1be004b330dc9562e86033a77": {
+      "B": {
+        "mean_agent_seconds": 270.5245822461322,
+        "mean_input_tokens": 446204.0,
+        "mean_model_calls": 62.64,
+        "mean_output_tokens": 5559.083333333333,
+        "mean_total_tokens": 451763.0833333333,
+        "pass_rate": 0.48,
+        "passes": 12,
+        "token_measured_passes": 12,
+        "token_totals": {
+          "completion_tokens": 133418,
+          "prompt_tokens": 10708896,
+          "total_tokens": 10842314
+        },
+        "tokens_per_verified_pass": 903526.1666666666
+      },
+      "C": {
+        "mean_agent_seconds": 258.0145535776764,
+        "mean_input_tokens": 495994.625,
+        "mean_model_calls": 61.68,
+        "mean_output_tokens": 4546.875,
+        "mean_total_tokens": 500541.5,
+        "pass_rate": 0.72,
+        "passes": 18,
+        "token_measured_passes": 18,
+        "token_totals": {
+          "completion_tokens": 109125,
+          "prompt_tokens": 11903871,
+          "total_tokens": 12012996
+        },
+        "tokens_per_verified_pass": 667388.6666666666
+      },
+      "delta": {
+        "agent_time_reduction_percent": 4.624359296514411,
+        "pass_percentage_points": 24.0,
+        "tokens_per_pass_reduction_percent": 26.135103631936875,
+        "total_token_reduction_percent": -10.797344552094696
+      },
+      "matched_pairs": 25,
+      "model": "gpt-6.3-astra",
+      "outcomes": {
+        "agent_fail": 20,
+        "pass": 30
+      },
+      "paired_outcomes": {
+        "both_pass": 12,
+        "mcp_only_pass": 6,
+        "neither_pass": 7
+      },
+      "records": 50,
+      "token_complete_pairs": 24
+    },
+    "campaign-ca39deaccd2dd89d8a82a1335a0f44a8": {
+      "B": {
+        "mean_agent_seconds": 176.95051201529955,
+        "mean_input_tokens": 230311.58333333334,
+        "mean_model_calls": 38.333333333333336,
+        "mean_output_tokens": 5018.333333333333,
+        "mean_total_tokens": 235329.91666666666,
+        "pass_rate": 0.4166666666666667,
+        "passes": 5,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 60220,
+          "prompt_tokens": 2763739,
+          "total_tokens": 2823959
+        },
+        "tokens_per_verified_pass": 564791.8
+      },
+      "C": {
+        "mean_agent_seconds": 162.56369953684043,
+        "mean_input_tokens": 224069.16666666666,
+        "mean_model_calls": 37.75,
+        "mean_output_tokens": 4107.25,
+        "mean_total_tokens": 228176.41666666666,
+        "pass_rate": 0.5,
+        "passes": 6,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 49287,
+          "prompt_tokens": 2688830,
+          "total_tokens": 2738117
+        },
+        "tokens_per_verified_pass": 456352.8333333333
+      },
+      "delta": {
+        "agent_time_reduction_percent": 8.130415851645122,
+        "pass_percentage_points": 8.333333333333332,
+        "tokens_per_pass_reduction_percent": 19.19981250908153,
+        "total_token_reduction_percent": 3.0397750108978214
+      },
+      "matched_pairs": 12,
+      "model": "gpt-6.2-astra",
+      "outcomes": {
+        "agent_fail": 13,
+        "pass": 11
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 4,
+        "mcp_only_pass": 2,
+        "neither_pass": 5
+      },
+      "records": 24,
+      "token_complete_pairs": 12
+    },
+    "campaign-d0264367bb75f79fbec13c9d65599598": {
+      "B": {
+        "mean_agent_seconds": 763.5166600262002,
+        "mean_input_tokens": 123.28,
+        "mean_model_calls": 59.12,
+        "mean_output_tokens": 29400.36,
+        "mean_total_tokens": 29523.64,
+        "pass_rate": 0.76,
+        "passes": 19,
+        "token_measured_passes": 19,
+        "token_totals": {
+          "completion_tokens": 735009,
+          "prompt_tokens": 3082,
+          "total_tokens": 738091
+        },
+        "tokens_per_verified_pass": 38846.89473684211
+      },
+      "C": {
+        "mean_agent_seconds": 760.6134640052728,
+        "mean_input_tokens": 123.36,
+        "mean_model_calls": 59.16,
+        "mean_output_tokens": 28411.28,
+        "mean_total_tokens": 28534.64,
+        "pass_rate": 0.8,
+        "passes": 20,
+        "token_measured_passes": 20,
+        "token_totals": {
+          "completion_tokens": 710282,
+          "prompt_tokens": 3084,
+          "total_tokens": 713366
+        },
+        "tokens_per_verified_pass": 35668.3
+      },
+      "delta": {
+        "agent_time_reduction_percent": 0.3802400357351359,
+        "pass_percentage_points": 4.0000000000000036,
+        "tokens_per_pass_reduction_percent": 8.18236504712833,
+        "total_token_reduction_percent": 3.349857944345616
+      },
+      "matched_pairs": 25,
+      "model": "claude-fable-5-2",
+      "outcomes": {
+        "agent_fail": 11,
+        "pass": 39
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 18,
+        "mcp_only_pass": 2,
+        "neither_pass": 4
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "campaign-d1f301265b3a3b8afff22b907025a95c": {
+      "B": {
+        "mean_agent_seconds": 214.6476243136373,
+        "mean_input_tokens": 232391.54545454544,
+        "mean_model_calls": 39.666666666666664,
+        "mean_output_tokens": 3870.0,
+        "mean_total_tokens": 236261.54545454544,
+        "pass_rate": 0.4166666666666667,
+        "passes": 5,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 42570,
+          "prompt_tokens": 2556307,
+          "total_tokens": 2598877
+        },
+        "tokens_per_verified_pass": 519775.4
+      },
+      "C": {
+        "mean_agent_seconds": 170.23685747167715,
+        "mean_input_tokens": 175856.63636363635,
+        "mean_model_calls": 37.416666666666664,
+        "mean_output_tokens": 3297.0,
+        "mean_total_tokens": 179153.63636363635,
+        "pass_rate": 0.6666666666666666,
+        "passes": 8,
+        "token_measured_passes": 8,
+        "token_totals": {
+          "completion_tokens": 36267,
+          "prompt_tokens": 1934423,
+          "total_tokens": 1970690
+        },
+        "tokens_per_verified_pass": 246336.25
+      },
+      "delta": {
+        "agent_time_reduction_percent": 20.69008077027134,
+        "pass_percentage_points": 24.999999999999993,
+        "tokens_per_pass_reduction_percent": 52.607174175615086,
+        "total_token_reduction_percent": 24.171478680984134
+      },
+      "matched_pairs": 12,
+      "model": "gpt-6.3-astra",
+      "outcomes": {
+        "agent_fail": 11,
+        "pass": 13
+      },
+      "paired_outcomes": {
+        "both_pass": 5,
+        "mcp_only_pass": 3,
+        "neither_pass": 4
+      },
+      "records": 24,
+      "token_complete_pairs": 11
+    },
+    "campaign-d75e232baf13e13a9836172752c0a5ff": {
+      "B": {
+        "mean_agent_seconds": 345.94599396670236,
+        "mean_input_tokens": 181.28,
+        "mean_model_calls": 69.64,
+        "mean_output_tokens": 44604.72,
+        "mean_total_tokens": 44786.0,
+        "pass_rate": 0.56,
+        "passes": 14,
+        "token_measured_passes": 14,
+        "token_totals": {
+          "completion_tokens": 1115118,
+          "prompt_tokens": 4532,
+          "total_tokens": 1119650
+        },
+        "tokens_per_verified_pass": 79975.0
+      },
+      "C": {
+        "mean_agent_seconds": 312.7921819565259,
+        "mean_input_tokens": 189.36,
+        "mean_model_calls": 71.84,
+        "mean_output_tokens": 41650.08,
+        "mean_total_tokens": 41839.44,
+        "pass_rate": 0.44,
+        "passes": 11,
+        "token_measured_passes": 11,
+        "token_totals": {
+          "completion_tokens": 1041252,
+          "prompt_tokens": 4734,
+          "total_tokens": 1045986
+        },
+        "tokens_per_verified_pass": 95089.63636363637
+      },
+      "delta": {
+        "agent_time_reduction_percent": 9.583522453902892,
+        "pass_percentage_points": -12.000000000000005,
+        "tokens_per_pass_reduction_percent": -18.899201455000146,
+        "total_token_reduction_percent": 6.579198856785597
+      },
+      "matched_pairs": 25,
+      "model": "claude-haiku-5-5",
+      "outcomes": {
+        "agent_fail": 24,
+        "pass": 25,
+        "protocol_violation": 1
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 6,
+        "both_pass": 8,
+        "mcp_only_pass": 3,
+        "neither_pass": 8
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "campaign-d8553c950e1c470755aaf109a50879cd": {
+      "B": {
+        "mean_agent_seconds": 257.31743497956387,
+        "mean_input_tokens": 277139.55555555556,
+        "mean_model_calls": 38.833333333333336,
+        "mean_output_tokens": 6096.555555555556,
+        "mean_total_tokens": 283236.1111111111,
+        "pass_rate": 0.25,
+        "passes": 3,
+        "token_measured_passes": 3,
+        "token_totals": {
+          "completion_tokens": 54869,
+          "prompt_tokens": 2494256,
+          "total_tokens": 2549125
+        },
+        "tokens_per_verified_pass": 849708.3333333334
+      },
+      "C": {
+        "mean_agent_seconds": 240.53466510101376,
+        "mean_input_tokens": 258349.77777777778,
+        "mean_model_calls": 37.5,
+        "mean_output_tokens": 5400.666666666667,
+        "mean_total_tokens": 263750.44444444444,
+        "pass_rate": 0.5,
+        "passes": 6,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 48606,
+          "prompt_tokens": 2325148,
+          "total_tokens": 2373754
+        },
+        "tokens_per_verified_pass": 395625.6666666667
+      },
+      "delta": {
+        "agent_time_reduction_percent": 6.522204715697947,
+        "pass_percentage_points": 25.0,
+        "tokens_per_pass_reduction_percent": 53.439827391752075,
+        "total_token_reduction_percent": 6.87965478350415
+      },
+      "matched_pairs": 12,
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "agent_fail": 15,
+        "pass": 9
+      },
+      "paired_outcomes": {
+        "both_pass": 3,
+        "mcp_only_pass": 3,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 9
+    },
+    "campaign-e74fc0465f26dfc6fedd1ea89cf935f4": {
+      "B": {
+        "mean_agent_seconds": 254.93153363567157,
+        "mean_input_tokens": 351678.63636363635,
+        "mean_model_calls": 38.75,
+        "mean_output_tokens": 9219.90909090909,
+        "mean_total_tokens": 360898.54545454547,
+        "pass_rate": 0.25,
+        "passes": 3,
+        "token_measured_passes": 3,
+        "token_totals": {
+          "completion_tokens": 101419,
+          "prompt_tokens": 3868465,
+          "total_tokens": 3969884
+        },
+        "tokens_per_verified_pass": 1323294.6666666667
+      },
+      "C": {
+        "mean_agent_seconds": 246.06785742860907,
+        "mean_input_tokens": 301997.8181818182,
+        "mean_model_calls": 37.666666666666664,
+        "mean_output_tokens": 8191.818181818182,
+        "mean_total_tokens": 310189.63636363635,
+        "pass_rate": 0.5,
+        "passes": 6,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 90110,
+          "prompt_tokens": 3321976,
+          "total_tokens": 3412086
+        },
+        "tokens_per_verified_pass": 568681.0
+      },
+      "delta": {
+        "agent_time_reduction_percent": 3.4768849818829306,
+        "pass_percentage_points": 25.0,
+        "tokens_per_pass_reduction_percent": 57.025369003225286,
+        "total_token_reduction_percent": 14.050738006450574
+      },
+      "matched_pairs": 12,
+      "model": "gpt-6-luna",
+      "outcomes": {
+        "agent_fail": 15,
+        "pass": 9
+      },
+      "paired_outcomes": {
+        "both_pass": 3,
+        "mcp_only_pass": 3,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 11
+    },
+    "campaign-f42e63a867c1b9cc1469f322fe117d4f": {
+      "B": {
+        "mean_agent_seconds": 254.18590505514294,
+        "mean_input_tokens": 1081235.2,
+        "mean_model_calls": 62.64,
+        "mean_output_tokens": 5042.8,
+        "mean_total_tokens": 1086278.0,
+        "pass_rate": 0.6,
+        "passes": 15,
+        "token_measured_passes": 15,
+        "token_totals": {
+          "completion_tokens": 126070,
+          "prompt_tokens": 27030880,
+          "total_tokens": 27156950
+        },
+        "tokens_per_verified_pass": 1810463.3333333333
+      },
+      "C": {
+        "mean_agent_seconds": 259.9339727780968,
+        "mean_input_tokens": 1106114.16,
+        "mean_model_calls": 63.04,
+        "mean_output_tokens": 5085.0,
+        "mean_total_tokens": 1111199.16,
+        "pass_rate": 0.64,
+        "passes": 16,
+        "token_measured_passes": 16,
+        "token_totals": {
+          "completion_tokens": 127125,
+          "prompt_tokens": 27652854,
+          "total_tokens": 27779979
+        },
+        "tokens_per_verified_pass": 1736248.6875
+      },
+      "delta": {
+        "agent_time_reduction_percent": -2.261363674632895,
+        "pass_percentage_points": 4.0000000000000036,
+        "tokens_per_pass_reduction_percent": 4.0992073391894115,
+        "total_token_reduction_percent": -2.294178838197949
+      },
+      "matched_pairs": 25,
+      "model": "gpt-6.1-sol",
+      "outcomes": {
+        "agent_fail": 19,
+        "pass": 31
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 14,
+        "mcp_only_pass": 2,
+        "neither_pass": 8
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    }
+  },
+  "captured_utc": "2026-12-24T09:37:00.735867+00:00",
+  "coverage": [
+    {
+      "campaign_ids": [
+        "campaign-2c477989c71e2257a439da03e6602228"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-sonnet-5-5",
+      "outcomes": {
+        "agent_fail": 15,
+        "pass": 29,
+        "protocol_violation": 6
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-2dba598dea9932b0e1b7de679c3c2df5"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-5.6-terra",
+      "outcomes": {
+        "agent_fail": 25,
+        "pass": 22,
+        "protocol_violation": 3
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-2a4f7e6e83f773dd78f608b32a6347b3"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-opus-5-5",
+      "outcomes": {
+        "agent_fail": 8,
+        "pass": 42
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-7cb203d16b13f619115580b49573d212"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.2-sol",
+      "outcomes": {
+        "agent_fail": 15,
+        "infra_fail": 1,
+        "pass": 34
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-f42e63a867c1b9cc1469f322fe117d4f"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.1-sol",
+      "outcomes": {
+        "agent_fail": 19,
+        "pass": 31
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-d0264367bb75f79fbec13c9d65599598"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-fable-5-2",
+      "outcomes": {
+        "agent_fail": 11,
+        "pass": 39
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-ca1eddd1be004b330dc9562e86033a77"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.3-astra",
+      "outcomes": {
+        "agent_fail": 20,
+        "pass": 30
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-6b9e80a5e6813aafcba36cc7bb5ec017"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6-luna",
+      "outcomes": {
+        "agent_fail": 31,
+        "infra_fail": 1,
+        "pass": 14,
+        "protocol_violation": 5
+      },
+      "recorded_attempts": 51
+    },
+    {
+      "campaign_ids": [
+        "campaign-9cbe25af20662a9d2ef68bb6e8b22670"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-mythos-5-2",
+      "outcomes": {
+        "agent_fail": 12,
+        "pass": 38
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-1dd2766b5e7ad8617b82a0d659a6cb52"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.1-terra",
+      "outcomes": {
+        "agent_fail": 28,
+        "pass": 22
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-d75e232baf13e13a9836172752c0a5ff"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-haiku-5-5",
+      "outcomes": {
+        "agent_fail": 24,
+        "pass": 25,
+        "protocol_violation": 1
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-7f5c4ce0ddd529f99994149e78bd3a97"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-opus-5-5",
+      "outcomes": {
+        "agent_fail": 9,
+        "pass": 41
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "arms": {
+        "B": 25,
+        "C": 25
+      },
+      "campaign_ids": [
+        "campaign-a4c41e79520b5afba09842c8a64b170e",
+        "campaign-4f40ccef89bdfaa1b3f51c66febdc80f"
+      ],
+      "compatibility_note": "Historical full coverage combines 34 core and 16 funded attempts. Core cohort uses a different suite freeze; not an identical-protocol repeat in the pooled report.",
+      "compatible_report_records": 16,
+      "coverage_kind": "split_core_and_funded_testnet",
+      "distinct_tasks": 25,
+      "model": "gpt-6.3-astra",
+      "outcomes": {
+        "agent_fail": 11,
+        "infra_fail": 1,
+        "pass": 33,
+        "protocol_violation": 5
+      },
+      "recorded_attempts": 50
+    }
+  ],
+  "evidence_audit": {
+    "checks": {
+      "intent_bindings": 1767,
+      "manifest_bindings": 1767,
+      "preflight_bindings": 1767
+    },
+    "retry_links": [
+      {
+        "arm": "B",
+        "attempt_id": "attempt-19b7f83dce64344dc4498c3c53d36afd",
+        "predecessor_attempt_id": "attempt-cd1edf92ad28cf62e676a6152473a159",
+        "task_id": "task-transaction-balancing"
+      },
+      {
+        "arm": "B",
+        "attempt_id": "attempt-26da153b2a734fc3c375ff4d0ff70551",
+        "predecessor_attempt_id": "attempt-5caf7ef60be874034cc95a77ab52b15c",
+        "task_id": "task-cell-query-indexer"
+      },
+      {
+        "arm": "C",
+        "attempt_id": "attempt-906609aeb5f9dd0b46d702f8e7aa25f5",
+        "predecessor_attempt_id": "attempt-4b85b51d0a76175b6f67cde009781f0f",
+        "task_id": "task-address-tool"
+      },
+      {
+        "arm": "C",
+        "attempt_id": "attempt-90c24fa5540aee1fa9f547253b49883a",
+        "predecessor_attempt_id": "attempt-cfe9714bf7508214cc11ac8be3da5514",
+        "task_id": "task-cell-query-indexer"
+      },
+      {
+        "arm": "B",
+        "attempt_id": "attempt-c7e8d295f2d7c0c5c2c1da93f827393d",
+        "predecessor_attempt_id": "attempt-2f3644e40cc517d3cfc5fd6a4897e502",
+        "task_id": "task-cell-query-indexer"
+      }
+    ]
+  },
+  "failure_categories": {
+    "adapter-error": 2,
+    "none": 544,
+    "treatment-violation": 20,
+    "verifier-failed": 449
+  },
+  "families": {
+    "claude-fable-5-2": {
+      "B": {
+        "mean_agent_seconds": 763.5166600262002,
+        "mean_input_tokens": 123.28,
+        "mean_model_calls": 59.12,
+        "mean_output_tokens": 29400.36,
+        "mean_total_tokens": 29523.64,
+        "pass_rate": 0.76,
+        "passes": 19,
+        "token_measured_passes": 19,
+        "token_totals": {
+          "completion_tokens": 735009,
+          "prompt_tokens": 3082,
+          "total_tokens": 738091
+        },
+        "tokens_per_verified_pass": 38846.89473684211
+      },
+      "C": {
+        "mean_agent_seconds": 760.6134640052728,
+        "mean_input_tokens": 123.36,
+        "mean_model_calls": 59.16,
+        "mean_output_tokens": 28411.28,
+        "mean_total_tokens": 28534.64,
+        "pass_rate": 0.8,
+        "passes": 20,
+        "token_measured_passes": 20,
+        "token_totals": {
+          "completion_tokens": 710282,
+          "prompt_tokens": 3084,
+          "total_tokens": 713366
+        },
+        "tokens_per_verified_pass": 35668.3
+      },
+      "delta": {
+        "agent_time_reduction_percent": 0.3802400357351359,
+        "pass_percentage_points": 4.0000000000000036,
+        "tokens_per_pass_reduction_percent": 8.18236504712833,
+        "total_token_reduction_percent": 3.349857944345616
+      },
+      "matched_pairs": 25,
+      "outcomes": {
+        "agent_fail": 11,
+        "pass": 39
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 18,
+        "mcp_only_pass": 2,
+        "neither_pass": 4
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "claude-haiku-5-5": {
+      "B": {
+        "mean_agent_seconds": 289.05898109997145,
+        "mean_input_tokens": 154.75675675675674,
+        "mean_model_calls": 59.7027027027027,
+        "mean_output_tokens": 37900.54054054054,
+        "mean_total_tokens": 38055.2972972973,
+        "pass_rate": 0.5405405405405406,
+        "passes": 20,
+        "token_measured_passes": 20,
+        "token_totals": {
+          "completion_tokens": 1402320,
+          "prompt_tokens": 5726,
+          "total_tokens": 1408046
+        },
+        "tokens_per_verified_pass": 70402.3
+      },
+      "C": {
+        "mean_agent_seconds": 256.06094841335624,
+        "mean_input_tokens": 159.78378378378378,
+        "mean_model_calls": 60.810810810810814,
+        "mean_output_tokens": 35996.05405405405,
+        "mean_total_tokens": 36155.83783783784,
+        "pass_rate": 0.4594594594594595,
+        "passes": 17,
+        "token_measured_passes": 17,
+        "token_totals": {
+          "completion_tokens": 1331854,
+          "prompt_tokens": 5912,
+          "total_tokens": 1337766
+        },
+        "tokens_per_verified_pass": 78692.11764705883
+      },
+      "delta": {
+        "agent_time_reduction_percent": 11.415674600749663,
+        "pass_percentage_points": -8.108108108108109,
+        "tokens_per_pass_reduction_percent": -11.774924465619478,
+        "total_token_reduction_percent": 4.991314204223443
+      },
+      "matched_pairs": 37,
+      "outcomes": {
+        "agent_fail": 36,
+        "pass": 37,
+        "protocol_violation": 1
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 6,
+        "both_pass": 14,
+        "mcp_only_pass": 3,
+        "neither_pass": 14
+      },
+      "records": 74,
+      "token_complete_pairs": 37
+    },
+    "claude-mythos-5-2": {
+      "B": {
+        "mean_agent_seconds": 863.3852292360924,
+        "mean_input_tokens": 120.16,
+        "mean_model_calls": 57.04,
+        "mean_output_tokens": 29269.84,
+        "mean_total_tokens": 29390.0,
+        "pass_rate": 0.76,
+        "passes": 19,
+        "token_measured_passes": 19,
+        "token_totals": {
+          "completion_tokens": 731746,
+          "prompt_tokens": 3004,
+          "total_tokens": 734750
+        },
+        "tokens_per_verified_pass": 38671.05263157895
+      },
+      "C": {
+        "mean_agent_seconds": 681.09541279139,
+        "mean_input_tokens": 126.88,
+        "mean_model_calls": 60.84,
+        "mean_output_tokens": 29113.28,
+        "mean_total_tokens": 29240.16,
+        "pass_rate": 0.76,
+        "passes": 19,
+        "token_measured_passes": 19,
+        "token_totals": {
+          "completion_tokens": 727832,
+          "prompt_tokens": 3172,
+          "total_tokens": 731004
+        },
+        "tokens_per_verified_pass": 38473.89473684211
+      },
+      "delta": {
+        "agent_time_reduction_percent": 21.113381405191415,
+        "pass_percentage_points": 0.0,
+        "tokens_per_pass_reduction_percent": 0.5098332766246964,
+        "total_token_reduction_percent": 0.5098332766247028
+      },
+      "matched_pairs": 25,
+      "outcomes": {
+        "agent_fail": 12,
+        "pass": 38
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 18,
+        "mcp_only_pass": 1,
+        "neither_pass": 5
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "claude-opus-5-5": {
+      "B": {
+        "mean_agent_seconds": 942.1891817786716,
+        "mean_input_tokens": 103.57377049180327,
+        "mean_model_calls": 46.442622950819676,
+        "mean_output_tokens": 17160.426229508197,
+        "mean_total_tokens": 17264.0,
+        "pass_rate": 0.7704918032786885,
+        "passes": 47,
+        "token_measured_passes": 47,
+        "token_totals": {
+          "completion_tokens": 1046786,
+          "prompt_tokens": 6318,
+          "total_tokens": 1053104
+        },
+        "tokens_per_verified_pass": 22406.468085106382
+      },
+      "C": {
+        "mean_agent_seconds": 899.019389204055,
+        "mean_input_tokens": 117.31147540983606,
+        "mean_model_calls": 51.39344262295082,
+        "mean_output_tokens": 19528.639344262294,
+        "mean_total_tokens": 19645.950819672133,
+        "pass_rate": 0.7868852459016393,
+        "passes": 48,
+        "token_measured_passes": 48,
+        "token_totals": {
+          "completion_tokens": 1191247,
+          "prompt_tokens": 7156,
+          "total_tokens": 1198403
+        },
+        "tokens_per_verified_pass": 24966.729166666668
+      },
+      "delta": {
+        "agent_time_reduction_percent": 4.581860353471728,
+        "pass_percentage_points": 1.6393442622950838,
+        "tokens_per_pass_reduction_percent": -11.42643754399693,
+        "total_token_reduction_percent": -13.79721281089048
+      },
+      "matched_pairs": 61,
+      "outcomes": {
+        "agent_fail": 28,
+        "pass": 95
+      },
+      "paired_outcomes": {
+        "both_pass": 47,
+        "mcp_only_pass": 1,
+        "neither_pass": 13
+      },
+      "records": 123,
+      "token_complete_pairs": 61
+    },
+    "claude-sonnet-5-5": {
+      "B": {
+        "mean_agent_seconds": 220.18739840077438,
+        "mean_input_tokens": 160.05405405405406,
+        "mean_model_calls": 56.67567567567568,
+        "mean_output_tokens": 20975.27027027027,
+        "mean_total_tokens": 21135.324324324323,
+        "pass_rate": 0.4594594594594595,
+        "passes": 17,
+        "token_measured_passes": 17,
+        "token_totals": {
+          "completion_tokens": 776085,
+          "prompt_tokens": 5922,
+          "total_tokens": 782007
+        },
+        "tokens_per_verified_pass": 46000.41176470588
+      },
+      "C": {
+        "mean_agent_seconds": 168.08075129842337,
+        "mean_input_tokens": 130.86486486486487,
+        "mean_model_calls": 46.21621621621622,
+        "mean_output_tokens": 16591.054054054053,
+        "mean_total_tokens": 16721.91891891892,
+        "pass_rate": 0.6486486486486487,
+        "passes": 24,
+        "token_measured_passes": 24,
+        "token_totals": {
+          "completion_tokens": 613869,
+          "prompt_tokens": 4842,
+          "total_tokens": 618711
+        },
+        "tokens_per_verified_pass": 25779.625
+      },
+      "delta": {
+        "agent_time_reduction_percent": 23.664681757812968,
+        "pass_percentage_points": 18.91891891891892,
+        "tokens_per_pass_reduction_percent": 43.95783861269784,
+        "total_token_reduction_percent": 20.881654512044
+      },
+      "matched_pairs": 37,
+      "outcomes": {
+        "agent_fail": 27,
+        "pass": 41,
+        "protocol_violation": 6
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 2,
+        "both_pass": 15,
+        "mcp_only_pass": 9,
+        "neither_pass": 11
+      },
+      "records": 74,
+      "token_complete_pairs": 37
+    },
+    "gpt-5.6": {
+      "B": {
+        "mean_agent_seconds": 349.50255616728776,
+        "mean_input_tokens": 528133.5,
+        "mean_model_calls": 48.67123287671233,
+        "mean_output_tokens": 11409.64705882353,
+        "mean_total_tokens": 539543.1470588235,
+        "pass_rate": 0.273972602739726,
+        "passes": 20,
+        "token_measured_passes": 19,
+        "token_totals": {
+          "completion_tokens": 775856,
+          "prompt_tokens": 35913078,
+          "total_tokens": 36688934
+        },
+        "tokens_per_verified_pass": 1930996.5263157894
+      },
+      "C": {
+        "mean_agent_seconds": 344.5694133484583,
+        "mean_input_tokens": 498460.20588235295,
+        "mean_model_calls": 47.56164383561644,
+        "mean_output_tokens": 11616.058823529413,
+        "mean_total_tokens": 510076.26470588235,
+        "pass_rate": 0.4383561643835616,
+        "passes": 32,
+        "token_measured_passes": 32,
+        "token_totals": {
+          "completion_tokens": 789892,
+          "prompt_tokens": 33895294,
+          "total_tokens": 34685186
+        },
+        "tokens_per_verified_pass": 1083912.0625
+      },
+      "delta": {
+        "agent_time_reduction_percent": 1.411475461847053,
+        "pass_percentage_points": 16.43835616438356,
+        "tokens_per_pass_reduction_percent": 43.86773628391601,
+        "total_token_reduction_percent": 5.461450583437497
+      },
+      "matched_pairs": 73,
+      "outcomes": {
+        "agent_fail": 91,
+        "pass": 52,
+        "protocol_violation": 3
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 5,
+        "both_pass": 15,
+        "mcp_only_pass": 17,
+        "neither_pass": 36
+      },
+      "records": 146,
+      "token_complete_pairs": 68
+    },
+    "gpt-6": {
+      "B": {
+        "mean_agent_seconds": 280.8003788773825,
+        "mean_input_tokens": 448290.1320754717,
+        "mean_model_calls": 49.54794520547945,
+        "mean_output_tokens": 8232.415094339623,
+        "mean_total_tokens": 456522.5471698113,
+        "pass_rate": 0.2602739726027397,
+        "passes": 19,
+        "token_measured_passes": 17,
+        "token_totals": {
+          "completion_tokens": 436318,
+          "prompt_tokens": 23759377,
+          "total_tokens": 24195695
+        },
+        "tokens_per_verified_pass": 1423276.1764705882
+      },
+      "C": {
+        "mean_agent_seconds": 289.7782356435216,
+        "mean_input_tokens": 374394.41509433964,
+        "mean_model_calls": 46.47945205479452,
+        "mean_output_tokens": 7492.528301886792,
+        "mean_total_tokens": 381886.9433962264,
+        "pass_rate": 0.4383561643835616,
+        "passes": 32,
+        "token_measured_passes": 28,
+        "token_totals": {
+          "completion_tokens": 397104,
+          "prompt_tokens": 19842904,
+          "total_tokens": 20240008
+        },
+        "tokens_per_verified_pass": 722857.4285714285
+      },
+      "delta": {
+        "agent_time_reduction_percent": -3.1972381241192953,
+        "pass_percentage_points": 17.80821917808219,
+        "tokens_per_pass_reduction_percent": 49.21172429345681,
+        "total_token_reduction_percent": 16.348722365693575
+      },
+      "matched_pairs": 73,
+      "outcomes": {
+        "agent_fail": 90,
+        "infra_fail": 1,
+        "pass": 51,
+        "protocol_violation": 5
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 2,
+        "both_pass": 17,
+        "mcp_only_pass": 15,
+        "neither_pass": 39
+      },
+      "records": 147,
+      "token_complete_pairs": 53
+    },
+    "gpt-6.1": {
+      "B": {
+        "mean_agent_seconds": 241.50502744736778,
+        "mean_input_tokens": 818570.4166666666,
+        "mean_model_calls": 60.45945945945946,
+        "mean_output_tokens": 6342.569444444444,
+        "mean_total_tokens": 824912.9861111111,
+        "pass_rate": 0.44594594594594594,
+        "passes": 33,
+        "token_measured_passes": 33,
+        "token_totals": {
+          "completion_tokens": 456665,
+          "prompt_tokens": 58937070,
+          "total_tokens": 59393735
+        },
+        "tokens_per_verified_pass": 1799810.1515151516
+      },
+      "C": {
+        "mean_agent_seconds": 226.64419905957766,
+        "mean_input_tokens": 851096.0138888889,
+        "mean_model_calls": 57.513513513513516,
+        "mean_output_tokens": 5387.430555555556,
+        "mean_total_tokens": 856483.4444444445,
+        "pass_rate": 0.527027027027027,
+        "passes": 39,
+        "token_measured_passes": 39,
+        "token_totals": {
+          "completion_tokens": 387895,
+          "prompt_tokens": 61278913,
+          "total_tokens": 61666808
+        },
+        "tokens_per_verified_pass": 1581200.2051282052
+      },
+      "delta": {
+        "agent_time_reduction_percent": 6.15342402800654,
+        "pass_percentage_points": 8.108108108108103,
+        "tokens_per_pass_reduction_percent": 12.14627810621647,
+        "total_token_reduction_percent": -3.827125874471445
+      },
+      "matched_pairs": 74,
+      "outcomes": {
+        "agent_fail": 76,
+        "pass": 72
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 4,
+        "both_pass": 29,
+        "mcp_only_pass": 10,
+        "neither_pass": 31
+      },
+      "records": 148,
+      "token_complete_pairs": 72
+    },
+    "gpt-6.2": {
+      "B": {
+        "mean_agent_seconds": 206.8203679577758,
+        "mean_input_tokens": 526561.1304347826,
+        "mean_model_calls": 51.4375,
+        "mean_output_tokens": 5282.913043478261,
+        "mean_total_tokens": 531844.0434782609,
+        "pass_rate": 0.5208333333333334,
+        "passes": 25,
+        "token_measured_passes": 25,
+        "token_totals": {
+          "completion_tokens": 243014,
+          "prompt_tokens": 24221812,
+          "total_tokens": 24464826
+        },
+        "tokens_per_verified_pass": 978593.04
+      },
+      "C": {
+        "mean_agent_seconds": 196.34516198245305,
+        "mean_input_tokens": 600062.5652173914,
+        "mean_model_calls": 49.041666666666664,
+        "mean_output_tokens": 4685.391304347826,
+        "mean_total_tokens": 604747.9565217391,
+        "pass_rate": 0.6041666666666666,
+        "passes": 29,
+        "token_measured_passes": 29,
+        "token_totals": {
+          "completion_tokens": 215528,
+          "prompt_tokens": 27602878,
+          "total_tokens": 27818406
+        },
+        "tokens_per_verified_pass": 959255.3793103448
+      },
+      "delta": {
+        "agent_time_reduction_percent": 5.064881219755569,
+        "pass_percentage_points": 8.333333333333325,
+        "tokens_per_pass_reduction_percent": 1.9760676705461981,
+        "total_token_reduction_percent": -13.707761502166418
+      },
+      "matched_pairs": 48,
+      "outcomes": {
+        "agent_fail": 42,
+        "infra_fail": 1,
+        "pass": 55
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 2,
+        "both_pass": 23,
+        "mcp_only_pass": 6,
+        "neither_pass": 17
+      },
+      "records": 98,
+      "token_complete_pairs": 46
+    },
+    "gpt-6.3": {
+      "B": {
+        "mean_agent_seconds": 228.7965298845934,
+        "mean_input_tokens": 356864.26,
+        "mean_model_calls": 50.46153846153846,
+        "mean_output_tokens": 4770.66,
+        "mean_total_tokens": 361634.92,
+        "pass_rate": 0.4807692307692308,
+        "passes": 25,
+        "token_measured_passes": 25,
+        "token_totals": {
+          "completion_tokens": 238533,
+          "prompt_tokens": 17843213,
+          "total_tokens": 18081746
+        },
+        "tokens_per_verified_pass": 723269.84
+      },
+      "C": {
+        "mean_agent_seconds": 200.82140317745507,
+        "mean_input_tokens": 348302.34,
+        "mean_model_calls": 47.92307692307692,
+        "mean_output_tokens": 3491.74,
+        "mean_total_tokens": 351794.08,
+        "pass_rate": 0.75,
+        "passes": 39,
+        "token_measured_passes": 39,
+        "token_totals": {
+          "completion_tokens": 174587,
+          "prompt_tokens": 17415117,
+          "total_tokens": 17589704
+        },
+        "tokens_per_verified_pass": 451018.0512820513
+      },
+      "delta": {
+        "agent_time_reduction_percent": 12.227076486365066,
+        "pass_percentage_points": 26.923076923076923,
+        "tokens_per_pass_reduction_percent": 37.641800288250465,
+        "total_token_reduction_percent": 2.7212084496707254
+      },
+      "matched_pairs": 52,
+      "outcomes": {
+        "agent_fail": 36,
+        "pass": 64,
+        "protocol_violation": 5
+      },
+      "paired_outcomes": {
+        "both_pass": 25,
+        "mcp_only_pass": 14,
+        "neither_pass": 13
+      },
+      "records": 105,
+      "token_complete_pairs": 50
+    }
+  },
+  "full_suite_sensitivity": {
+    "B": {
+      "mean_agent_seconds": 465.1216483513033,
+      "mean_input_tokens": 414214.99233716476,
+      "mean_model_calls": 64.22262773722628,
+      "mean_output_tokens": 18222.659003831417,
+      "mean_total_tokens": 432437.65134099615,
+      "pass_rate": 0.5547445255474452,
+      "passes": 152,
+      "token_measured_passes": 149,
+      "token_totals": {
+        "completion_tokens": 4756114,
+        "prompt_tokens": 108110113,
+        "total_tokens": 112866227
+      },
+      "tokens_per_verified_pass": 757491.456375839
+    },
+    "C": {
+      "mean_agent_seconds": 438.32810464862183,
+      "mean_input_tokens": 431864.0,
+      "mean_model_calls": 62.21167883211679,
+      "mean_output_tokens": 17382.7816091954,
+      "mean_total_tokens": 449246.7816091954,
+      "pass_rate": 0.6277372262773723,
+      "passes": 172,
+      "token_measured_passes": 168,
+      "token_totals": {
+        "completion_tokens": 4536906,
+        "prompt_tokens": 112716504,
+        "total_tokens": 117253410
+      },
+      "tokens_per_verified_pass": 697936.9642857143
+    },
+    "delta": {
+      "agent_time_reduction_percent": 5.760545396597941,
+      "pass_percentage_points": 7.299270072992703,
+      "tokens_per_pass_reduction_percent": 7.862067827808731,
+      "total_token_reduction_percent": -3.8870644626049256
+    },
+    "matched_pairs": 274,
+    "outcomes": {
+      "agent_fail": 209,
+      "infra_fail": 2,
+      "pass": 325,
+      "protocol_violation": 15
+    },
+    "paired_outcomes": {
+      "baseline_only_pass": 17,
+      "both_pass": 135,
+      "mcp_only_pass": 37,
+      "neither_pass": 85
+    },
+    "records": 551,
+    "token_complete_pairs": 261
+  },
+  "historical_diagnostics": {
+    "B": {
+      "mean_agent_seconds": 224.63452033461678,
+      "mean_input_tokens": 188257.7168674699,
+      "mean_model_calls": 37.14673913043478,
+      "mean_output_tokens": 12142.33734939759,
+      "mean_total_tokens": 200400.05421686746,
+      "pass_rate": 0.5244565217391305,
+      "passes": 193,
+      "token_measured_passes": 192,
+      "token_totals": {
+        "completion_tokens": 4031256,
+        "prompt_tokens": 62501562,
+        "total_tokens": 66532818
+      },
+      "tokens_per_verified_pass": 346525.09375
+    },
+    "C": {
+      "mean_agent_seconds": 225.80301525355216,
+      "mean_input_tokens": 199958.48192771085,
+      "mean_model_calls": 36.50271739130435,
+      "mean_output_tokens": 12064.611445783132,
+      "mean_total_tokens": 212023.093373494,
+      "pass_rate": 0.5760869565217391,
+      "passes": 212,
+      "token_measured_passes": 211,
+      "token_totals": {
+        "completion_tokens": 4005451,
+        "prompt_tokens": 66386216,
+        "total_tokens": 70391667
+      },
+      "tokens_per_verified_pass": 333609.7962085308
+    },
+    "delta": {
+      "agent_time_reduction_percent": -0.5201760251250716,
+      "pass_percentage_points": 5.163043478260865,
+      "tokens_per_pass_reduction_percent": 3.727088679698025,
+      "total_token_reduction_percent": -5.79991816970688
+    },
+    "matched_pairs": 368,
+    "outcomes": {
+      "agent_fail": 333,
+      "infra_fail": 12,
+      "pass": 406,
+      "protocol_violation": 1
+    },
+    "paired_outcomes": {
+      "baseline_only_pass": 13,
+      "both_pass": 180,
+      "mcp_only_pass": 32,
+      "neither_pass": 143
+    },
+    "records": 752,
+    "token_complete_pairs": 332
+  },
+  "historical_only_records": 752,
+  "latest_full_sweeps": {
+    "claude-fable-5-2": {
+      "B": {
+        "mean_agent_seconds": 763.5166600262002,
+        "mean_input_tokens": 123.28,
+        "mean_model_calls": 59.12,
+        "mean_output_tokens": 29400.36,
+        "mean_total_tokens": 29523.64,
+        "pass_rate": 0.76,
+        "passes": 19,
+        "token_measured_passes": 19,
+        "token_totals": {
+          "completion_tokens": 735009,
+          "prompt_tokens": 3082,
+          "total_tokens": 738091
+        },
+        "tokens_per_verified_pass": 38846.89473684211
+      },
+      "C": {
+        "mean_agent_seconds": 760.6134640052728,
+        "mean_input_tokens": 123.36,
+        "mean_model_calls": 59.16,
+        "mean_output_tokens": 28411.28,
+        "mean_total_tokens": 28534.64,
+        "pass_rate": 0.8,
+        "passes": 20,
+        "token_measured_passes": 20,
+        "token_totals": {
+          "completion_tokens": 710282,
+          "prompt_tokens": 3084,
+          "total_tokens": 713366
+        },
+        "tokens_per_verified_pass": 35668.3
+      },
+      "campaign_id": "campaign-d0264367bb75f79fbec13c9d65599598",
+      "delta": {
+        "agent_time_reduction_percent": 0.3802400357351359,
+        "pass_percentage_points": 4.0000000000000036,
+        "tokens_per_pass_reduction_percent": 8.18236504712833,
+        "total_token_reduction_percent": 3.349857944345616
+      },
+      "matched_pairs": 25,
+      "outcomes": {
+        "agent_fail": 11,
+        "pass": 39
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 18,
+        "mcp_only_pass": 2,
+        "neither_pass": 4
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "claude-haiku-5-5": {
+      "B": {
+        "mean_agent_seconds": 345.94599396670236,
+        "mean_input_tokens": 181.28,
+        "mean_model_calls": 69.64,
+        "mean_output_tokens": 44604.72,
+        "mean_total_tokens": 44786.0,
+        "pass_rate": 0.56,
+        "passes": 14,
+        "token_measured_passes": 14,
+        "token_totals": {
+          "completion_tokens": 1115118,
+          "prompt_tokens": 4532,
+          "total_tokens": 1119650
+        },
+        "tokens_per_verified_pass": 79975.0
+      },
+      "C": {
+        "mean_agent_seconds": 312.7921819565259,
+        "mean_input_tokens": 189.36,
+        "mean_model_calls": 71.84,
+        "mean_output_tokens": 41650.08,
+        "mean_total_tokens": 41839.44,
+        "pass_rate": 0.44,
+        "passes": 11,
+        "token_measured_passes": 11,
+        "token_totals": {
+          "completion_tokens": 1041252,
+          "prompt_tokens": 4734,
+          "total_tokens": 1045986
+        },
+        "tokens_per_verified_pass": 95089.63636363637
+      },
+      "campaign_id": "campaign-d75e232baf13e13a9836172752c0a5ff",
+      "delta": {
+        "agent_time_reduction_percent": 9.583522453902892,
+        "pass_percentage_points": -12.000000000000005,
+        "tokens_per_pass_reduction_percent": -18.899201455000146,
+        "total_token_reduction_percent": 6.579198856785597
+      },
+      "matched_pairs": 25,
+      "outcomes": {
+        "agent_fail": 24,
+        "pass": 25,
+        "protocol_violation": 1
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 6,
+        "both_pass": 8,
+        "mcp_only_pass": 3,
+        "neither_pass": 8
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "claude-mythos-5-2": {
+      "B": {
+        "mean_agent_seconds": 863.3852292360924,
+        "mean_input_tokens": 120.16,
+        "mean_model_calls": 57.04,
+        "mean_output_tokens": 29269.84,
+        "mean_total_tokens": 29390.0,
+        "pass_rate": 0.76,
+        "passes": 19,
+        "token_measured_passes": 19,
+        "token_totals": {
+          "completion_tokens": 731746,
+          "prompt_tokens": 3004,
+          "total_tokens": 734750
+        },
+        "tokens_per_verified_pass": 38671.05263157895
+      },
+      "C": {
+        "mean_agent_seconds": 681.09541279139,
+        "mean_input_tokens": 126.88,
+        "mean_model_calls": 60.84,
+        "mean_output_tokens": 29113.28,
+        "mean_total_tokens": 29240.16,
+        "pass_rate": 0.76,
+        "passes": 19,
+        "token_measured_passes": 19,
+        "token_totals": {
+          "completion_tokens": 727832,
+          "prompt_tokens": 3172,
+          "total_tokens": 731004
+        },
+        "tokens_per_verified_pass": 38473.89473684211
+      },
+      "campaign_id": "campaign-9cbe25af20662a9d2ef68bb6e8b22670",
+      "delta": {
+        "agent_time_reduction_percent": 21.113381405191415,
+        "pass_percentage_points": 0.0,
+        "tokens_per_pass_reduction_percent": 0.5098332766246964,
+        "total_token_reduction_percent": 0.5098332766247028
+      },
+      "matched_pairs": 25,
+      "outcomes": {
+        "agent_fail": 12,
+        "pass": 38
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 18,
+        "mcp_only_pass": 1,
+        "neither_pass": 5
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "claude-opus-5-5": {
+      "B": {
+        "mean_agent_seconds": 1034.6826738144457,
+        "mean_input_tokens": 114.8,
+        "mean_model_calls": 51.92,
+        "mean_output_tokens": 18727.8,
+        "mean_total_tokens": 18842.6,
+        "pass_rate": 0.8,
+        "passes": 20,
+        "token_measured_passes": 20,
+        "token_totals": {
+          "completion_tokens": 468195,
+          "prompt_tokens": 2870,
+          "total_tokens": 471065
+        },
+        "tokens_per_verified_pass": 23553.25
+      },
+      "C": {
+        "mean_agent_seconds": 999.7720550099016,
+        "mean_input_tokens": 130.32,
+        "mean_model_calls": 56.44,
+        "mean_output_tokens": 21610.56,
+        "mean_total_tokens": 21740.88,
+        "pass_rate": 0.84,
+        "passes": 21,
+        "token_measured_passes": 21,
+        "token_totals": {
+          "completion_tokens": 540264,
+          "prompt_tokens": 3258,
+          "total_tokens": 543522
+        },
+        "tokens_per_verified_pass": 25882.0
+      },
+      "campaign_id": "campaign-7f5c4ce0ddd529f99994149e78bd3a97",
+      "delta": {
+        "agent_time_reduction_percent": 3.3740411130924963,
+        "pass_percentage_points": 3.9999999999999925,
+        "tokens_per_pass_reduction_percent": -9.88717056032607,
+        "total_token_reduction_percent": -15.381529088342386
+      },
+      "matched_pairs": 25,
+      "outcomes": {
+        "agent_fail": 9,
+        "pass": 41
+      },
+      "paired_outcomes": {
+        "both_pass": 20,
+        "mcp_only_pass": 1,
+        "neither_pass": 4
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "claude-sonnet-5-5": {
+      "B": {
+        "mean_agent_seconds": 253.39138685949146,
+        "mean_input_tokens": 186.4,
+        "mean_model_calls": 66.2,
+        "mean_output_tokens": 24405.72,
+        "mean_total_tokens": 24592.12,
+        "pass_rate": 0.44,
+        "passes": 11,
+        "token_measured_passes": 11,
+        "token_totals": {
+          "completion_tokens": 610143,
+          "prompt_tokens": 4660,
+          "total_tokens": 614803
+        },
+        "tokens_per_verified_pass": 55891.181818181816
+      },
+      "C": {
+        "mean_agent_seconds": 187.89377019090577,
+        "mean_input_tokens": 142.16,
+        "mean_model_calls": 50.64,
+        "mean_output_tokens": 18059.2,
+        "mean_total_tokens": 18201.36,
+        "pass_rate": 0.72,
+        "passes": 18,
+        "token_measured_passes": 18,
+        "token_totals": {
+          "completion_tokens": 451480,
+          "prompt_tokens": 3554,
+          "total_tokens": 455034
+        },
+        "tokens_per_verified_pass": 25279.666666666668
+      },
+      "campaign_id": "campaign-2c477989c71e2257a439da03e6602228",
+      "delta": {
+        "agent_time_reduction_percent": 25.848398984810363,
+        "pass_percentage_points": 27.999999999999996,
+        "tokens_per_pass_reduction_percent": 54.769847685627205,
+        "total_token_reduction_percent": 25.987023485571797
+      },
+      "matched_pairs": 25,
+      "outcomes": {
+        "agent_fail": 15,
+        "pass": 29,
+        "protocol_violation": 6
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 2,
+        "both_pass": 9,
+        "mcp_only_pass": 9,
+        "neither_pass": 5
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "gpt-5.6-terra": {
+      "B": {
+        "mean_agent_seconds": 519.0750381939858,
+        "mean_input_tokens": 667628.0833333334,
+        "mean_model_calls": 64.16,
+        "mean_output_tokens": 16911.083333333332,
+        "mean_total_tokens": 684539.1666666666,
+        "pass_rate": 0.4,
+        "passes": 10,
+        "token_measured_passes": 9,
+        "token_totals": {
+          "completion_tokens": 405866,
+          "prompt_tokens": 16023074,
+          "total_tokens": 16428940
+        },
+        "tokens_per_verified_pass": 1825437.7777777778
+      },
+      "C": {
+        "mean_agent_seconds": 546.1114339793846,
+        "mean_input_tokens": 700383.2916666666,
+        "mean_model_calls": 65.64,
+        "mean_output_tokens": 17817.458333333332,
+        "mean_total_tokens": 718200.75,
+        "pass_rate": 0.48,
+        "passes": 12,
+        "token_measured_passes": 12,
+        "token_totals": {
+          "completion_tokens": 427619,
+          "prompt_tokens": 16809199,
+          "total_tokens": 17236818
+        },
+        "tokens_per_verified_pass": 1436401.5
+      },
+      "campaign_id": "campaign-2dba598dea9932b0e1b7de679c3c2df5",
+      "delta": {
+        "agent_time_reduction_percent": -5.20857174705729,
+        "pass_percentage_points": 7.9999999999999964,
+        "tokens_per_pass_reduction_percent": 21.31194404508142,
+        "total_token_reduction_percent": -4.917407939891442
+      },
+      "matched_pairs": 25,
+      "outcomes": {
+        "agent_fail": 25,
+        "pass": 22,
+        "protocol_violation": 3
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 9,
+        "mcp_only_pass": 3,
+        "neither_pass": 12
+      },
+      "records": 50,
+      "token_complete_pairs": 24
+    },
+    "gpt-6-luna": {
+      "B": {
+        "mean_agent_seconds": 347.178576683253,
+        "mean_input_tokens": 796469.6428571428,
+        "mean_model_calls": 69.88,
+        "mean_output_tokens": 10984.857142857143,
+        "mean_total_tokens": 807454.5,
+        "pass_rate": 0.2,
+        "passes": 5,
+        "token_measured_passes": 3,
+        "token_totals": {
+          "completion_tokens": 153788,
+          "prompt_tokens": 11150575,
+          "total_tokens": 11304363
+        },
+        "tokens_per_verified_pass": 3768121.0
+      },
+      "C": {
+        "mean_agent_seconds": 383.8945630019531,
+        "mean_input_tokens": 639998.2142857143,
+        "mean_model_calls": 63.32,
+        "mean_output_tokens": 10376.92857142857,
+        "mean_total_tokens": 650375.1428571428,
+        "pass_rate": 0.36,
+        "passes": 9,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 145277,
+          "prompt_tokens": 8959975,
+          "total_tokens": 9105252
+        },
+        "tokens_per_verified_pass": 1821050.4
+      },
+      "campaign_id": "campaign-6b9e80a5e6813aafcba36cc7bb5ec017",
+      "delta": {
+        "agent_time_reduction_percent": -10.57553339536781,
+        "pass_percentage_points": 15.999999999999998,
+        "tokens_per_pass_reduction_percent": 51.67218887079263,
+        "total_token_reduction_percent": 19.453648117987722
+      },
+      "matched_pairs": 25,
+      "outcomes": {
+        "agent_fail": 31,
+        "infra_fail": 1,
+        "pass": 14,
+        "protocol_violation": 5
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 4,
+        "mcp_only_pass": 5,
+        "neither_pass": 15
+      },
+      "records": 51,
+      "token_complete_pairs": 14
+    },
+    "gpt-6.1-sol": {
+      "B": {
+        "mean_agent_seconds": 254.18590505514294,
+        "mean_input_tokens": 1081235.2,
+        "mean_model_calls": 62.64,
+        "mean_output_tokens": 5042.8,
+        "mean_total_tokens": 1086278.0,
+        "pass_rate": 0.6,
+        "passes": 15,
+        "token_measured_passes": 15,
+        "token_totals": {
+          "completion_tokens": 126070,
+          "prompt_tokens": 27030880,
+          "total_tokens": 27156950
+        },
+        "tokens_per_verified_pass": 1810463.3333333333
+      },
+      "C": {
+        "mean_agent_seconds": 259.9339727780968,
+        "mean_input_tokens": 1106114.16,
+        "mean_model_calls": 63.04,
+        "mean_output_tokens": 5085.0,
+        "mean_total_tokens": 1111199.16,
+        "pass_rate": 0.64,
+        "passes": 16,
+        "token_measured_passes": 16,
+        "token_totals": {
+          "completion_tokens": 127125,
+          "prompt_tokens": 27652854,
+          "total_tokens": 27779979
+        },
+        "tokens_per_verified_pass": 1736248.6875
+      },
+      "campaign_id": "campaign-f42e63a867c1b9cc1469f322fe117d4f",
+      "delta": {
+        "agent_time_reduction_percent": -2.261363674632895,
+        "pass_percentage_points": 4.0000000000000036,
+        "tokens_per_pass_reduction_percent": 4.0992073391894115,
+        "total_token_reduction_percent": -2.294178838197949
+      },
+      "matched_pairs": 25,
+      "outcomes": {
+        "agent_fail": 19,
+        "pass": 31
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 14,
+        "mcp_only_pass": 2,
+        "neither_pass": 8
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "gpt-6.1-terra": {
+      "B": {
+        "mean_agent_seconds": 224.94723686113954,
+        "mean_input_tokens": 938354.32,
+        "mean_model_calls": 79.12,
+        "mean_output_tokens": 5717.96,
+        "mean_total_tokens": 944072.28,
+        "pass_rate": 0.44,
+        "passes": 11,
+        "token_measured_passes": 11,
+        "token_totals": {
+          "completion_tokens": 142949,
+          "prompt_tokens": 23458858,
+          "total_tokens": 23601807
+        },
+        "tokens_per_verified_pass": 2145618.8181818184
+      },
+      "C": {
+        "mean_agent_seconds": 205.85709164712577,
+        "mean_input_tokens": 986865.12,
+        "mean_model_calls": 71.08,
+        "mean_output_tokens": 5229.48,
+        "mean_total_tokens": 992094.6,
+        "pass_rate": 0.44,
+        "passes": 11,
+        "token_measured_passes": 11,
+        "token_totals": {
+          "completion_tokens": 130737,
+          "prompt_tokens": 24671628,
+          "total_tokens": 24802365
+        },
+        "tokens_per_verified_pass": 2254760.4545454546
+      },
+      "campaign_id": "campaign-1dd2766b5e7ad8617b82a0d659a6cb52",
+      "delta": {
+        "agent_time_reduction_percent": 8.486499092139622,
+        "pass_percentage_points": 0.0,
+        "tokens_per_pass_reduction_percent": -5.086720690496277,
+        "total_token_reduction_percent": -5.086720690496277
+      },
+      "matched_pairs": 25,
+      "outcomes": {
+        "agent_fail": 28,
+        "pass": 22
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 3,
+        "both_pass": 8,
+        "mcp_only_pass": 3,
+        "neither_pass": 11
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "gpt-6.2-sol": {
+      "B": {
+        "mean_agent_seconds": 230.10414894551892,
+        "mean_input_tokens": 821653.4166666666,
+        "mean_model_calls": 64.08333333333333,
+        "mean_output_tokens": 5575.5,
+        "mean_total_tokens": 827228.9166666666,
+        "pass_rate": 0.6666666666666666,
+        "passes": 16,
+        "token_measured_passes": 16,
+        "token_totals": {
+          "completion_tokens": 133812,
+          "prompt_tokens": 19719682,
+          "total_tokens": 19853494
+        },
+        "tokens_per_verified_pass": 1240843.375
+      },
+      "C": {
+        "mean_agent_seconds": 216.76825834444026,
+        "mean_input_tokens": 945882.2916666666,
+        "mean_model_calls": 60.583333333333336,
+        "mean_output_tokens": 5246.375,
+        "mean_total_tokens": 951128.6666666666,
+        "pass_rate": 0.7083333333333334,
+        "passes": 17,
+        "token_measured_passes": 17,
+        "token_totals": {
+          "completion_tokens": 125913,
+          "prompt_tokens": 22701175,
+          "total_tokens": 22827088
+        },
+        "tokens_per_verified_pass": 1342769.8823529412
+      },
+      "campaign_id": "campaign-7cb203d16b13f619115580b49573d212",
+      "delta": {
+        "agent_time_reduction_percent": 5.795588937527658,
+        "pass_percentage_points": 4.166666666666674,
+        "tokens_per_pass_reduction_percent": -8.21429274689412,
+        "total_token_reduction_percent": -14.977686043575
+      },
+      "matched_pairs": 24,
+      "outcomes": {
+        "agent_fail": 15,
+        "infra_fail": 1,
+        "pass": 34
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 15,
+        "mcp_only_pass": 2,
+        "neither_pass": 6
+      },
+      "records": 50,
+      "token_complete_pairs": 24
+    },
+    "gpt-6.3-astra": {
+      "B": {
+        "mean_agent_seconds": 270.5245822461322,
+        "mean_input_tokens": 446204.0,
+        "mean_model_calls": 62.64,
+        "mean_output_tokens": 5559.083333333333,
+        "mean_total_tokens": 451763.0833333333,
+        "pass_rate": 0.48,
+        "passes": 12,
+        "token_measured_passes": 12,
+        "token_totals": {
+          "completion_tokens": 133418,
+          "prompt_tokens": 10708896,
+          "total_tokens": 10842314
+        },
+        "tokens_per_verified_pass": 903526.1666666666
+      },
+      "C": {
+        "mean_agent_seconds": 258.0145535776764,
+        "mean_input_tokens": 495994.625,
+        "mean_model_calls": 61.68,
+        "mean_output_tokens": 4546.875,
+        "mean_total_tokens": 500541.5,
+        "pass_rate": 0.72,
+        "passes": 18,
+        "token_measured_passes": 18,
+        "token_totals": {
+          "completion_tokens": 109125,
+          "prompt_tokens": 11903871,
+          "total_tokens": 12012996
+        },
+        "tokens_per_verified_pass": 667388.6666666666
+      },
+      "campaign_id": "campaign-ca1eddd1be004b330dc9562e86033a77",
+      "delta": {
+        "agent_time_reduction_percent": 4.624359296514411,
+        "pass_percentage_points": 24.0,
+        "tokens_per_pass_reduction_percent": 26.135103631936875,
+        "total_token_reduction_percent": -10.797344552094696
+      },
+      "matched_pairs": 25,
+      "outcomes": {
+        "agent_fail": 20,
+        "pass": 30
+      },
+      "paired_outcomes": {
+        "both_pass": 12,
+        "mcp_only_pass": 6,
+        "neither_pass": 7
+      },
+      "records": 50,
+      "token_complete_pairs": 24
+    }
+  },
+  "mixed": {
+    "B": {
+      "mean_agent_seconds": 401.37918191469726,
+      "mean_input_tokens": 339026.5864978903,
+      "mean_model_calls": 53.02970297029703,
+      "mean_output_tokens": 14435.299578059072,
+      "mean_total_tokens": 353461.88607594935,
+      "pass_rate": 0.48316831683168315,
+      "passes": 244,
+      "token_measured_passes": 241,
+      "token_totals": {
+        "completion_tokens": 6842332,
+        "prompt_tokens": 160698602,
+        "total_tokens": 167540934
+      },
+      "tokens_per_verified_pass": 695190.5975103735
+    },
+    "C": {
+      "mean_agent_seconds": 375.2920344513039,
+      "mean_input_tokens": 337677.78902953584,
+      "mean_model_calls": 51.607920792079206,
+      "mean_output_tokens": 13797.658227848102,
+      "mean_total_tokens": 351475.44725738396,
+      "pass_rate": 0.592079207920792,
+      "passes": 299,
+      "token_measured_passes": 295,
+      "token_totals": {
+        "completion_tokens": 6540090,
+        "prompt_tokens": 160059272,
+        "total_tokens": 166599362
+      },
+      "tokens_per_verified_pass": 564743.6
+    },
+    "delta": {
+      "agent_time_reduction_percent": 6.499377306752674,
+      "pass_percentage_points": 10.89108910891089,
+      "tokens_per_pass_reduction_percent": 18.76420624466616,
+      "total_token_reduction_percent": 0.5619951957531748
+    },
+    "matched_pairs": 505,
+    "outcomes": {
+      "agent_fail": 449,
+      "infra_fail": 2,
+      "pass": 544,
+      "protocol_violation": 20
+    },
+    "paired_outcomes": {
+      "baseline_only_pass": 23,
+      "both_pass": 221,
+      "mcp_only_pass": 78,
+      "neither_pass": 183
+    },
+    "records": 1015,
+    "token_complete_pairs": 474
+  },
+  "models": {
+    "claude-fable-5-2": {
+      "B": {
+        "mean_agent_seconds": 763.5166600262002,
+        "mean_input_tokens": 123.28,
+        "mean_model_calls": 59.12,
+        "mean_output_tokens": 29400.36,
+        "mean_total_tokens": 29523.64,
+        "pass_rate": 0.76,
+        "passes": 19,
+        "token_measured_passes": 19,
+        "token_totals": {
+          "completion_tokens": 735009,
+          "prompt_tokens": 3082,
+          "total_tokens": 738091
+        },
+        "tokens_per_verified_pass": 38846.89473684211
+      },
+      "C": {
+        "mean_agent_seconds": 760.6134640052728,
+        "mean_input_tokens": 123.36,
+        "mean_model_calls": 59.16,
+        "mean_output_tokens": 28411.28,
+        "mean_total_tokens": 28534.64,
+        "pass_rate": 0.8,
+        "passes": 20,
+        "token_measured_passes": 20,
+        "token_totals": {
+          "completion_tokens": 710282,
+          "prompt_tokens": 3084,
+          "total_tokens": 713366
+        },
+        "tokens_per_verified_pass": 35668.3
+      },
+      "delta": {
+        "agent_time_reduction_percent": 0.3802400357351359,
+        "pass_percentage_points": 4.0000000000000036,
+        "tokens_per_pass_reduction_percent": 8.18236504712833,
+        "total_token_reduction_percent": 3.349857944345616
+      },
+      "matched_pairs": 25,
+      "outcomes": {
+        "agent_fail": 11,
+        "pass": 39
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 18,
+        "mcp_only_pass": 2,
+        "neither_pass": 4
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "claude-haiku-5-5": {
+      "B": {
+        "mean_agent_seconds": 289.05898109997145,
+        "mean_input_tokens": 154.75675675675674,
+        "mean_model_calls": 59.7027027027027,
+        "mean_output_tokens": 37900.54054054054,
+        "mean_total_tokens": 38055.2972972973,
+        "pass_rate": 0.5405405405405406,
+        "passes": 20,
+        "token_measured_passes": 20,
+        "token_totals": {
+          "completion_tokens": 1402320,
+          "prompt_tokens": 5726,
+          "total_tokens": 1408046
+        },
+        "tokens_per_verified_pass": 70402.3
+      },
+      "C": {
+        "mean_agent_seconds": 256.06094841335624,
+        "mean_input_tokens": 159.78378378378378,
+        "mean_model_calls": 60.810810810810814,
+        "mean_output_tokens": 35996.05405405405,
+        "mean_total_tokens": 36155.83783783784,
+        "pass_rate": 0.4594594594594595,
+        "passes": 17,
+        "token_measured_passes": 17,
+        "token_totals": {
+          "completion_tokens": 1331854,
+          "prompt_tokens": 5912,
+          "total_tokens": 1337766
+        },
+        "tokens_per_verified_pass": 78692.11764705883
+      },
+      "delta": {
+        "agent_time_reduction_percent": 11.415674600749663,
+        "pass_percentage_points": -8.108108108108109,
+        "tokens_per_pass_reduction_percent": -11.774924465619478,
+        "total_token_reduction_percent": 4.991314204223443
+      },
+      "matched_pairs": 37,
+      "outcomes": {
+        "agent_fail": 36,
+        "pass": 37,
+        "protocol_violation": 1
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 6,
+        "both_pass": 14,
+        "mcp_only_pass": 3,
+        "neither_pass": 14
+      },
+      "records": 74,
+      "token_complete_pairs": 37
+    },
+    "claude-mythos-5-2": {
+      "B": {
+        "mean_agent_seconds": 863.3852292360924,
+        "mean_input_tokens": 120.16,
+        "mean_model_calls": 57.04,
+        "mean_output_tokens": 29269.84,
+        "mean_total_tokens": 29390.0,
+        "pass_rate": 0.76,
+        "passes": 19,
+        "token_measured_passes": 19,
+        "token_totals": {
+          "completion_tokens": 731746,
+          "prompt_tokens": 3004,
+          "total_tokens": 734750
+        },
+        "tokens_per_verified_pass": 38671.05263157895
+      },
+      "C": {
+        "mean_agent_seconds": 681.09541279139,
+        "mean_input_tokens": 126.88,
+        "mean_model_calls": 60.84,
+        "mean_output_tokens": 29113.28,
+        "mean_total_tokens": 29240.16,
+        "pass_rate": 0.76,
+        "passes": 19,
+        "token_measured_passes": 19,
+        "token_totals": {
+          "completion_tokens": 727832,
+          "prompt_tokens": 3172,
+          "total_tokens": 731004
+        },
+        "tokens_per_verified_pass": 38473.89473684211
+      },
+      "delta": {
+        "agent_time_reduction_percent": 21.113381405191415,
+        "pass_percentage_points": 0.0,
+        "tokens_per_pass_reduction_percent": 0.5098332766246964,
+        "total_token_reduction_percent": 0.5098332766247028
+      },
+      "matched_pairs": 25,
+      "outcomes": {
+        "agent_fail": 12,
+        "pass": 38
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 18,
+        "mcp_only_pass": 1,
+        "neither_pass": 5
+      },
+      "records": 50,
+      "token_complete_pairs": 25
+    },
+    "claude-opus-5-5": {
+      "B": {
+        "mean_agent_seconds": 942.1891817786716,
+        "mean_input_tokens": 103.57377049180327,
+        "mean_model_calls": 46.442622950819676,
+        "mean_output_tokens": 17160.426229508197,
+        "mean_total_tokens": 17264.0,
+        "pass_rate": 0.7704918032786885,
+        "passes": 47,
+        "token_measured_passes": 47,
+        "token_totals": {
+          "completion_tokens": 1046786,
+          "prompt_tokens": 6318,
+          "total_tokens": 1053104
+        },
+        "tokens_per_verified_pass": 22406.468085106382
+      },
+      "C": {
+        "mean_agent_seconds": 899.019389204055,
+        "mean_input_tokens": 117.31147540983606,
+        "mean_model_calls": 51.39344262295082,
+        "mean_output_tokens": 19528.639344262294,
+        "mean_total_tokens": 19645.950819672133,
+        "pass_rate": 0.7868852459016393,
+        "passes": 48,
+        "token_measured_passes": 48,
+        "token_totals": {
+          "completion_tokens": 1191247,
+          "prompt_tokens": 7156,
+          "total_tokens": 1198403
+        },
+        "tokens_per_verified_pass": 24966.729166666668
+      },
+      "delta": {
+        "agent_time_reduction_percent": 4.581860353471728,
+        "pass_percentage_points": 1.6393442622950838,
+        "tokens_per_pass_reduction_percent": -11.42643754399693,
+        "total_token_reduction_percent": -13.79721281089048
+      },
+      "matched_pairs": 61,
+      "outcomes": {
+        "agent_fail": 28,
+        "pass": 95
+      },
+      "paired_outcomes": {
+        "both_pass": 47,
+        "mcp_only_pass": 1,
+        "neither_pass": 13
+      },
+      "records": 123,
+      "token_complete_pairs": 61
+    },
+    "claude-sonnet-5-5": {
+      "B": {
+        "mean_agent_seconds": 220.18739840077438,
+        "mean_input_tokens": 160.05405405405406,
+        "mean_model_calls": 56.67567567567568,
+        "mean_output_tokens": 20975.27027027027,
+        "mean_total_tokens": 21135.324324324323,
+        "pass_rate": 0.4594594594594595,
+        "passes": 17,
+        "token_measured_passes": 17,
+        "token_totals": {
+          "completion_tokens": 776085,
+          "prompt_tokens": 5922,
+          "total_tokens": 782007
+        },
+        "tokens_per_verified_pass": 46000.41176470588
+      },
+      "C": {
+        "mean_agent_seconds": 168.08075129842337,
+        "mean_input_tokens": 130.86486486486487,
+        "mean_model_calls": 46.21621621621622,
+        "mean_output_tokens": 16591.054054054053,
+        "mean_total_tokens": 16721.91891891892,
+        "pass_rate": 0.6486486486486487,
+        "passes": 24,
+        "token_measured_passes": 24,
+        "token_totals": {
+          "completion_tokens": 613869,
+          "prompt_tokens": 4842,
+          "total_tokens": 618711
+        },
+        "tokens_per_verified_pass": 25779.625
+      },
+      "delta": {
+        "agent_time_reduction_percent": 23.664681757812968,
+        "pass_percentage_points": 18.91891891891892,
+        "tokens_per_pass_reduction_percent": 43.95783861269784,
+        "total_token_reduction_percent": 20.881654512044
+      },
+      "matched_pairs": 37,
+      "outcomes": {
+        "agent_fail": 27,
+        "pass": 41,
+        "protocol_violation": 6
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 2,
+        "both_pass": 15,
+        "mcp_only_pass": 9,
+        "neither_pass": 11
+      },
+      "records": 74,
+      "token_complete_pairs": 37
+    },
+    "gpt-5.6": {
+      "B": {
+        "mean_agent_seconds": 286.22312427622575,
+        "mean_input_tokens": 428082.1,
+        "mean_model_calls": 41.583333333333336,
+        "mean_output_tokens": 8265.8,
+        "mean_total_tokens": 436347.9,
+        "pass_rate": 0.3333333333333333,
+        "passes": 4,
+        "token_measured_passes": 4,
+        "token_totals": {
+          "completion_tokens": 82658,
+          "prompt_tokens": 4280821,
+          "total_tokens": 4363479
+        },
+        "tokens_per_verified_pass": 1090869.75
+      },
+      "C": {
+        "mean_agent_seconds": 256.5154585013709,
+        "mean_input_tokens": 308217.3,
+        "mean_model_calls": 38.25,
+        "mean_output_tokens": 7966.6,
+        "mean_total_tokens": 316183.9,
+        "pass_rate": 0.4166666666666667,
+        "passes": 5,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 79666,
+          "prompt_tokens": 3082173,
+          "total_tokens": 3161839
+        },
+        "tokens_per_verified_pass": 632367.8
+      },
+      "delta": {
+        "agent_time_reduction_percent": 10.379198343941216,
+        "pass_percentage_points": 8.333333333333337,
+        "tokens_per_pass_reduction_percent": 42.03086115459705,
+        "total_token_reduction_percent": 27.538576443246317
+      },
+      "matched_pairs": 12,
+      "outcomes": {
+        "agent_fail": 15,
+        "pass": 9
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 3,
+        "mcp_only_pass": 2,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 10
+    },
+    "gpt-5.6-luna": {
+      "B": {
+        "mean_agent_seconds": 251.38268265737375,
+        "mean_input_tokens": 509900.0833333333,
+        "mean_model_calls": 40.25,
+        "mean_output_tokens": 9070.333333333334,
+        "mean_total_tokens": 518970.4166666667,
+        "pass_rate": 0.16666666666666666,
+        "passes": 2,
+        "token_measured_passes": 2,
+        "token_totals": {
+          "completion_tokens": 108844,
+          "prompt_tokens": 6118801,
+          "total_tokens": 6227645
+        },
+        "tokens_per_verified_pass": 3113822.5
+      },
+      "C": {
+        "mean_agent_seconds": 217.25042855452435,
+        "mean_input_tokens": 470561.75,
+        "mean_model_calls": 38.166666666666664,
+        "mean_output_tokens": 7835.083333333333,
+        "mean_total_tokens": 478396.8333333333,
+        "pass_rate": 0.4166666666666667,
+        "passes": 5,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 94021,
+          "prompt_tokens": 5646741,
+          "total_tokens": 5740762
+        },
+        "tokens_per_verified_pass": 1148152.4
+      },
+      "delta": {
+        "agent_time_reduction_percent": 13.577806451119201,
+        "pass_percentage_points": 25.0,
+        "tokens_per_pass_reduction_percent": 63.12723670022938,
+        "total_token_reduction_percent": 7.818091750573458
+      },
+      "matched_pairs": 12,
+      "outcomes": {
+        "agent_fail": 17,
+        "pass": 7
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 1,
+        "mcp_only_pass": 4,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 12
+    },
+    "gpt-5.6-sol": {
+      "B": {
+        "mean_agent_seconds": 267.0907602115767,
+        "mean_input_tokens": 399325.7272727273,
+        "mean_model_calls": 40,
+        "mean_output_tokens": 8651.181818181818,
+        "mean_total_tokens": 407976.9090909091,
+        "pass_rate": 0.25,
+        "passes": 3,
+        "token_measured_passes": 3,
+        "token_totals": {
+          "completion_tokens": 95163,
+          "prompt_tokens": 4392583,
+          "total_tokens": 4487746
+        },
+        "tokens_per_verified_pass": 1495915.3333333333
+      },
+      "C": {
+        "mean_agent_seconds": 254.3445879704086,
+        "mean_input_tokens": 335271.2727272727,
+        "mean_model_calls": 37.916666666666664,
+        "mean_output_tokens": 9522.818181818182,
+        "mean_total_tokens": 344794.0909090909,
+        "pass_rate": 0.4166666666666667,
+        "passes": 5,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 104751,
+          "prompt_tokens": 3687984,
+          "total_tokens": 3792735
+        },
+        "tokens_per_verified_pass": 758547.0
+      },
+      "delta": {
+        "agent_time_reduction_percent": 4.772225078498103,
+        "pass_percentage_points": 16.666666666666668,
+        "tokens_per_pass_reduction_percent": 49.29211679983671,
+        "total_token_reduction_percent": 15.486861333061197
+      },
+      "matched_pairs": 12,
+      "outcomes": {
+        "agent_fail": 16,
+        "pass": 8
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 2,
+        "mcp_only_pass": 3,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 11
+    },
+    "gpt-5.6-terra": {
+      "B": {
+        "mean_agent_seconds": 428.5764268775647,
+        "mean_input_tokens": 603453.5142857142,
+        "mean_model_calls": 56.513513513513516,
+        "mean_output_tokens": 13976.885714285714,
+        "mean_total_tokens": 617430.4,
+        "pass_rate": 0.2972972972972973,
+        "passes": 11,
+        "token_measured_passes": 10,
+        "token_totals": {
+          "completion_tokens": 489191,
+          "prompt_tokens": 21120873,
+          "total_tokens": 21610064
+        },
+        "tokens_per_verified_pass": 2161006.4
+      },
+      "C": {
+        "mean_agent_seconds": 443.68220200329216,
+        "mean_input_tokens": 613668.4571428571,
+        "mean_model_calls": 56.75675675675676,
+        "mean_output_tokens": 14612.971428571429,
+        "mean_total_tokens": 628281.4285714285,
+        "pass_rate": 0.4594594594594595,
+        "passes": 17,
+        "token_measured_passes": 17,
+        "token_totals": {
+          "completion_tokens": 511454,
+          "prompt_tokens": 21478396,
+          "total_tokens": 21989850
+        },
+        "tokens_per_verified_pass": 1293520.5882352942
+      },
+      "delta": {
+        "agent_time_reduction_percent": -3.5246397558031966,
+        "pass_percentage_points": 16.216216216216218,
+        "tokens_per_pass_reduction_percent": 40.14267666049974,
+        "total_token_reduction_percent": -1.757449677150412
+      },
+      "matched_pairs": 37,
+      "outcomes": {
+        "agent_fail": 43,
+        "pass": 28,
+        "protocol_violation": 3
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 2,
+        "both_pass": 9,
+        "mcp_only_pass": 8,
+        "neither_pass": 18
+      },
+      "records": 74,
+      "token_complete_pairs": 35
+    },
+    "gpt-6": {
+      "B": {
+        "mean_agent_seconds": 232.54276738416715,
+        "mean_input_tokens": 354831.2,
+        "mean_model_calls": 39.083333333333336,
+        "mean_output_tokens": 6735.3,
+        "mean_total_tokens": 361566.5,
+        "pass_rate": 0.4166666666666667,
+        "passes": 5,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 67353,
+          "prompt_tokens": 3548312,
+          "total_tokens": 3615665
+        },
+        "tokens_per_verified_pass": 723133.0
+      },
+      "C": {
+        "mean_agent_seconds": 232.9153153221123,
+        "mean_input_tokens": 296118.8,
+        "mean_model_calls": 38.083333333333336,
+        "mean_output_tokens": 7213.6,
+        "mean_total_tokens": 303332.4,
+        "pass_rate": 0.4166666666666667,
+        "passes": 5,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 72136,
+          "prompt_tokens": 2961188,
+          "total_tokens": 3033324
+        },
+        "tokens_per_verified_pass": 606664.8
+      },
+      "delta": {
+        "agent_time_reduction_percent": -0.16020620298617297,
+        "pass_percentage_points": 0.0,
+        "tokens_per_pass_reduction_percent": 16.106055179337684,
+        "total_token_reduction_percent": 16.106055179337684
+      },
+      "matched_pairs": 12,
+      "outcomes": {
+        "agent_fail": 14,
+        "pass": 10
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 4,
+        "mcp_only_pass": 1,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 10
+    },
+    "gpt-6-astra": {
+      "B": {
+        "mean_agent_seconds": 257.31743497956387,
+        "mean_input_tokens": 277139.55555555556,
+        "mean_model_calls": 38.833333333333336,
+        "mean_output_tokens": 6096.555555555556,
+        "mean_total_tokens": 283236.1111111111,
+        "pass_rate": 0.25,
+        "passes": 3,
+        "token_measured_passes": 3,
+        "token_totals": {
+          "completion_tokens": 54869,
+          "prompt_tokens": 2494256,
+          "total_tokens": 2549125
+        },
+        "tokens_per_verified_pass": 849708.3333333334
+      },
+      "C": {
+        "mean_agent_seconds": 240.53466510101376,
+        "mean_input_tokens": 258349.77777777778,
+        "mean_model_calls": 37.5,
+        "mean_output_tokens": 5400.666666666667,
+        "mean_total_tokens": 263750.44444444444,
+        "pass_rate": 0.5,
+        "passes": 6,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 48606,
+          "prompt_tokens": 2325148,
+          "total_tokens": 2373754
+        },
+        "tokens_per_verified_pass": 395625.6666666667
+      },
+      "delta": {
+        "agent_time_reduction_percent": 6.522204715697947,
+        "pass_percentage_points": 25.0,
+        "tokens_per_pass_reduction_percent": 53.439827391752075,
+        "total_token_reduction_percent": 6.87965478350415
+      },
+      "matched_pairs": 12,
+      "outcomes": {
+        "agent_fail": 15,
+        "pass": 9
+      },
+      "paired_outcomes": {
+        "both_pass": 3,
+        "mcp_only_pass": 3,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 9
+    },
+    "gpt-6-luna": {
+      "B": {
+        "mean_agent_seconds": 317.26061677592935,
+        "mean_input_tokens": 600761.6,
+        "mean_model_calls": 59.78378378378378,
+        "mean_output_tokens": 10208.28,
+        "mean_total_tokens": 610969.88,
+        "pass_rate": 0.21621621621621623,
+        "passes": 8,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 255207,
+          "prompt_tokens": 15019040,
+          "total_tokens": 15274247
+        },
+        "tokens_per_verified_pass": 2545707.8333333335
+      },
+      "C": {
+        "mean_agent_seconds": 339.1940098430307,
+        "mean_input_tokens": 491278.04,
+        "mean_model_calls": 55,
+        "mean_output_tokens": 9415.48,
+        "mean_total_tokens": 500693.52,
+        "pass_rate": 0.40540540540540543,
+        "passes": 15,
+        "token_measured_passes": 11,
+        "token_totals": {
+          "completion_tokens": 235387,
+          "prompt_tokens": 12281951,
+          "total_tokens": 12517338
+        },
+        "tokens_per_verified_pass": 1137939.8181818181
+      },
+      "delta": {
+        "agent_time_reduction_percent": -6.913367719571755,
+        "pass_percentage_points": 18.91891891891892,
+        "tokens_per_pass_reduction_percent": 55.29966937754176,
+        "total_token_reduction_percent": 18.049393858826555
+      },
+      "matched_pairs": 37,
+      "outcomes": {
+        "agent_fail": 46,
+        "infra_fail": 1,
+        "pass": 23,
+        "protocol_violation": 5
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 7,
+        "mcp_only_pass": 8,
+        "neither_pass": 21
+      },
+      "records": 75,
+      "token_complete_pairs": 25
+    },
+    "gpt-6-sol": {
+      "B": {
+        "mean_agent_seconds": 240.1218674145639,
+        "mean_input_tokens": 299752.1111111111,
+        "mean_model_calls": 39.166666666666664,
+        "mean_output_tokens": 6543.222222222223,
+        "mean_total_tokens": 306295.3333333333,
+        "pass_rate": 0.25,
+        "passes": 3,
+        "token_measured_passes": 3,
+        "token_totals": {
+          "completion_tokens": 58889,
+          "prompt_tokens": 2697769,
+          "total_tokens": 2756658
+        },
+        "tokens_per_verified_pass": 918886.0
+      },
+      "C": {
+        "mean_agent_seconds": 243.51942272561914,
+        "mean_input_tokens": 252735.22222222222,
+        "mean_model_calls": 37.583333333333336,
+        "mean_output_tokens": 4552.777777777777,
+        "mean_total_tokens": 257288.0,
+        "pass_rate": 0.5,
+        "passes": 6,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 40975,
+          "prompt_tokens": 2274617,
+          "total_tokens": 2315592
+        },
+        "tokens_per_verified_pass": 385932.0
+      },
+      "delta": {
+        "agent_time_reduction_percent": -1.414929572069942,
+        "pass_percentage_points": 25.0,
+        "tokens_per_pass_reduction_percent": 58.00001305929136,
+        "total_token_reduction_percent": 16.000026118582714
+      },
+      "matched_pairs": 12,
+      "outcomes": {
+        "agent_fail": 15,
+        "pass": 9
+      },
+      "paired_outcomes": {
+        "both_pass": 3,
+        "mcp_only_pass": 3,
+        "neither_pass": 6
+      },
+      "records": 24,
+      "token_complete_pairs": 9
+    },
+    "gpt-6.1-sol": {
+      "B": {
+        "mean_agent_seconds": 259.7101451839773,
+        "mean_input_tokens": 864332.3142857143,
+        "mean_model_calls": 54.91891891891892,
+        "mean_output_tokens": 6269.371428571429,
+        "mean_total_tokens": 870601.6857142857,
+        "pass_rate": 0.4864864864864865,
+        "passes": 18,
+        "token_measured_passes": 18,
+        "token_totals": {
+          "completion_tokens": 219428,
+          "prompt_tokens": 30251631,
+          "total_tokens": 30471059
+        },
+        "tokens_per_verified_pass": 1692836.611111111
+      },
+      "C": {
+        "mean_agent_seconds": 254.44251447946235,
+        "mean_input_tokens": 888684.2285714286,
+        "mean_model_calls": 54.78378378378378,
+        "mean_output_tokens": 5177.942857142857,
+        "mean_total_tokens": 893862.1714285715,
+        "pass_rate": 0.5945945945945946,
+        "passes": 22,
+        "token_measured_passes": 22,
+        "token_totals": {
+          "completion_tokens": 181228,
+          "prompt_tokens": 31103948,
+          "total_tokens": 31285176
+        },
+        "tokens_per_verified_pass": 1422053.4545454546
+      },
+      "delta": {
+        "agent_time_reduction_percent": 2.0282729813205447,
+        "pass_percentage_points": 10.81081081081081,
+        "tokens_per_pass_reduction_percent": 15.995823506435455,
+        "total_token_reduction_percent": -2.6717712699122185
+      },
+      "matched_pairs": 37,
+      "outcomes": {
+        "agent_fail": 34,
+        "pass": 40
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 17,
+        "mcp_only_pass": 5,
+        "neither_pass": 14
+      },
+      "records": 74,
+      "token_complete_pairs": 35
+    },
+    "gpt-6.1-terra": {
+      "B": {
+        "mean_agent_seconds": 223.29990971075824,
+        "mean_input_tokens": 775282.1351351351,
+        "mean_model_calls": 66,
+        "mean_output_tokens": 6411.810810810811,
+        "mean_total_tokens": 781693.9459459459,
+        "pass_rate": 0.40540540540540543,
+        "passes": 15,
+        "token_measured_passes": 15,
+        "token_totals": {
+          "completion_tokens": 237237,
+          "prompt_tokens": 28685439,
+          "total_tokens": 28922676
+        },
+        "tokens_per_verified_pass": 1928178.4
+      },
+      "C": {
+        "mean_agent_seconds": 198.84588363969297,
+        "mean_input_tokens": 815539.5945945946,
+        "mean_model_calls": 60.24324324324324,
+        "mean_output_tokens": 5585.594594594595,
+        "mean_total_tokens": 821125.1891891892,
+        "pass_rate": 0.4594594594594595,
+        "passes": 17,
+        "token_measured_passes": 17,
+        "token_totals": {
+          "completion_tokens": 206667,
+          "prompt_tokens": 30174965,
+          "total_tokens": 30381632
+        },
+        "tokens_per_verified_pass": 1787154.8235294118
+      },
+      "delta": {
+        "agent_time_reduction_percent": 10.951202847659331,
+        "pass_percentage_points": 5.405405405405405,
+        "tokens_per_pass_reduction_percent": 7.313824097945922,
+        "total_token_reduction_percent": -5.044332688994624
+      },
+      "matched_pairs": 37,
+      "outcomes": {
+        "agent_fail": 42,
+        "pass": 32
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 3,
+        "both_pass": 12,
+        "mcp_only_pass": 5,
+        "neither_pass": 17
+      },
+      "records": 74,
+      "token_complete_pairs": 37
+    },
+    "gpt-6.2-astra": {
+      "B": {
+        "mean_agent_seconds": 176.95051201529955,
+        "mean_input_tokens": 230311.58333333334,
+        "mean_model_calls": 38.333333333333336,
+        "mean_output_tokens": 5018.333333333333,
+        "mean_total_tokens": 235329.91666666666,
+        "pass_rate": 0.4166666666666667,
+        "passes": 5,
+        "token_measured_passes": 5,
+        "token_totals": {
+          "completion_tokens": 60220,
+          "prompt_tokens": 2763739,
+          "total_tokens": 2823959
+        },
+        "tokens_per_verified_pass": 564791.8
+      },
+      "C": {
+        "mean_agent_seconds": 162.56369953684043,
+        "mean_input_tokens": 224069.16666666666,
+        "mean_model_calls": 37.75,
+        "mean_output_tokens": 4107.25,
+        "mean_total_tokens": 228176.41666666666,
+        "pass_rate": 0.5,
+        "passes": 6,
+        "token_measured_passes": 6,
+        "token_totals": {
+          "completion_tokens": 49287,
+          "prompt_tokens": 2688830,
+          "total_tokens": 2738117
+        },
+        "tokens_per_verified_pass": 456352.8333333333
+      },
+      "delta": {
+        "agent_time_reduction_percent": 8.130415851645122,
+        "pass_percentage_points": 8.333333333333332,
+        "tokens_per_pass_reduction_percent": 19.19981250908153,
+        "total_token_reduction_percent": 3.0397750108978214
+      },
+      "matched_pairs": 12,
+      "outcomes": {
+        "agent_fail": 13,
+        "pass": 11
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 4,
+        "mcp_only_pass": 2,
+        "neither_pass": 5
+      },
+      "records": 24,
+      "token_complete_pairs": 12
+    },
+    "gpt-6.2-sol": {
+      "B": {
+        "mean_agent_seconds": 216.77698660526787,
+        "mean_input_tokens": 631119.7941176471,
+        "mean_model_calls": 55.80555555555556,
+        "mean_output_tokens": 5376.294117647059,
+        "mean_total_tokens": 636496.0882352941,
+        "pass_rate": 0.5555555555555556,
+        "passes": 20,
+        "token_measured_passes": 20,
+        "token_totals": {
+          "completion_tokens": 182794,
+          "prompt_tokens": 21458073,
+          "total_tokens": 21640867
+        },
+        "tokens_per_verified_pass": 1082043.35
+      },
+      "C": {
+        "mean_agent_seconds": 207.6056494643239,
+        "mean_input_tokens": 732766.1176470588,
+        "mean_model_calls": 52.80555555555556,
+        "mean_output_tokens": 4889.441176470588,
+        "mean_total_tokens": 737655.5588235294,
+        "pass_rate": 0.6388888888888888,
+        "passes": 23,
+        "token_measured_passes": 23,
+        "token_totals": {
+          "completion_tokens": 166241,
+          "prompt_tokens": 24914048,
+          "total_tokens": 25080289
+        },
+        "tokens_per_verified_pass": 1090447.347826087
+      },
+      "delta": {
+        "agent_time_reduction_percent": 4.230770657239633,
+        "pass_percentage_points": 8.333333333333325,
+        "tokens_per_pass_reduction_percent": -0.7766784783702818,
+        "total_token_reduction_percent": -15.89318025012584
+      },
+      "matched_pairs": 36,
+      "outcomes": {
+        "agent_fail": 29,
+        "infra_fail": 1,
+        "pass": 44
+      },
+      "paired_outcomes": {
+        "baseline_only_pass": 1,
+        "both_pass": 19,
+        "mcp_only_pass": 4,
+        "neither_pass": 12
+      },
+      "records": 74,
+      "token_complete_pairs": 34
+    },
+    "gpt-6.3-astra": {
+      "B": {
+        "mean_agent_seconds": 228.7965298845934,
+        "mean_input_tokens": 356864.26,
+        "mean_model_calls": 50.46153846153846,
+        "mean_output_tokens": 4770.66,
+        "mean_total_tokens": 361634.92,
+        "pass_rate": 0.4807692307692308,
+        "passes": 25,
+        "token_measured_passes": 25,
+        "token_totals": {
+          "completion_tokens": 238533,
+          "prompt_tokens": 17843213,
+          "total_tokens": 18081746
+        },
+        "tokens_per_verified_pass": 723269.84
+      },
+      "C": {
+        "mean_agent_seconds": 200.82140317745507,
+        "mean_input_tokens": 348302.34,
+        "mean_model_calls": 47.92307692307692,
+        "mean_output_tokens": 3491.74,
+        "mean_total_tokens": 351794.08,
+        "pass_rate": 0.75,
+        "passes": 39,
+        "token_measured_passes": 39,
+        "token_totals": {
+          "completion_tokens": 174587,
+          "prompt_tokens": 17415117,
+          "total_tokens": 17589704
+        },
+        "tokens_per_verified_pass": 451018.0512820513
+      },
+      "delta": {
+        "agent_time_reduction_percent": 12.227076486365066,
+        "pass_percentage_points": 26.923076923076923,
+        "tokens_per_pass_reduction_percent": 37.641800288250465,
+        "total_token_reduction_percent": 2.7212084496707254
+      },
+      "matched_pairs": 52,
+      "outcomes": {
+        "agent_fail": 36,
+        "pass": 64,
+        "protocol_violation": 5
+      },
+      "paired_outcomes": {
+        "both_pass": 25,
+        "mcp_only_pass": 14,
+        "neither_pass": 13
+      },
+      "records": 105,
+      "token_complete_pairs": 50
+    }
+  },
+  "selected_records": 1015,
+  "source_revisions": {
+    "f196bd7329053bf83bd854746d5b5151a2e8f91b": 1015
+  },
+  "tasks": {
+    "task-01-tip": {
+      "B": 0.9351851851851852,
+      "C": 0.9166666666666666,
+      "difference_pp": -1.85185185185186,
+      "matched_pairs": 61,
+      "models": 18
+    },
+    "task-04-send-tx": {
+      "B": 0.7727272727272727,
+      "C": 1,
+      "difference_pp": 22.72727272727273,
+      "matched_pairs": 13,
+      "models": 11
+    },
+    "task-05-hashlock": {
+      "B": 0.6363636363636364,
+      "C": 0.7272727272727273,
+      "difference_pp": 9.090909090909093,
+      "matched_pairs": 12,
+      "models": 11
+    },
+    "task-06-sudt-script": {
+      "B": 0.4648148148148148,
+      "C": 0.9814814814814815,
+      "difference_pp": 51.66666666666667,
+      "matched_pairs": 61,
+      "models": 18
+    },
+    "task-08-type-id-data-cell": {
+      "B": 0.6363636363636364,
+      "C": 0.8181818181818182,
+      "difference_pp": 18.181818181818187,
+      "matched_pairs": 13,
+      "models": 11
+    },
+    "task-09-since-lock": {
+      "B": 0.45454545454545453,
+      "C": 0.5454545454545454,
+      "difference_pp": 9.090909090909088,
+      "matched_pairs": 12,
+      "models": 11
+    },
+    "task-10-data-guard": {
+      "B": 0.5454545454545454,
+      "C": 0.5454545454545454,
+      "difference_pp": 0.0,
+      "matched_pairs": 12,
+      "models": 11
+    },
+    "task-11-token-conservation": {
+      "B": 0.6363636363636364,
+      "C": 0.5454545454545454,
+      "difference_pp": -9.090909090909093,
+      "matched_pairs": 12,
+      "models": 11
+    },
+    "task-acp-deposit": {
+      "B": 0.7727272727272727,
+      "C": 0.9090909090909091,
+      "difference_pp": 13.636363636363635,
+      "matched_pairs": 13,
+      "models": 11
+    },
+    "task-address-tool": {
+      "B": 0,
+      "C": 0,
+      "difference_pp": 0,
+      "matched_pairs": 61,
+      "models": 18
+    },
+    "task-ccc-transaction-builder-repair": {
+      "B": 0.5,
+      "C": 0.36363636363636365,
+      "difference_pp": -13.636363636363635,
+      "matched_pairs": 12,
+      "models": 11
+    },
+    "task-cell-dependency-resolver": {
+      "B": 0.7272727272727273,
+      "C": 0.5454545454545454,
+      "difference_pp": -18.181818181818187,
+      "matched_pairs": 12,
+      "models": 11
+    },
+    "task-cell-query-indexer": {
+      "B": 0.05185185185185185,
+      "C": 0.08888888888888889,
+      "difference_pp": 3.703703703703704,
+      "matched_pairs": 60,
+      "models": 18
+    },
+    "task-dao-withdrawal-planner": {
+      "B": 0,
+      "C": 0,
+      "difference_pp": 0,
+      "matched_pairs": 12,
+      "models": 11
+    },
+    "task-grouped-cell-contract-repair": {
+      "B": 0.9090909090909091,
+      "C": 0.9090909090909091,
+      "difference_pp": 0.0,
+      "matched_pairs": 12,
+      "models": 11
+    },
+    "task-javascript-state-transition": {
+      "B": 0.8,
+      "C": 0.7,
+      "difference_pp": -10.000000000000009,
+      "matched_pairs": 11,
+      "models": 10
+    },
+    "task-molecule-transaction-encoding": {
+      "B": 0.22727272727272727,
+      "C": 0.45454545454545453,
+      "difference_pp": 22.727272727272727,
+      "matched_pairs": 13,
+      "models": 11
+    },
+    "task-multi-recipient-transfer": {
+      "B": 0.8181818181818182,
+      "C": 1,
+      "difference_pp": 18.181818181818176,
+      "matched_pairs": 13,
+      "models": 11
+    },
+    "task-multisig-transaction-builder": {
+      "B": 0,
+      "C": 0,
+      "difference_pp": 0,
+      "matched_pairs": 12,
+      "models": 11
+    },
+    "task-sighash-witness-groups": {
+      "B": 0.36363636363636365,
+      "C": 0.36363636363636365,
+      "difference_pp": 0.0,
+      "matched_pairs": 13,
+      "models": 11
+    },
+    "task-spore-creation": {
+      "B": 0.6818181818181818,
+      "C": 0.8181818181818182,
+      "difference_pp": 13.636363636363647,
+      "matched_pairs": 13,
+      "models": 11
+    },
+    "task-transaction-balancing": {
+      "B": 0.5454545454545454,
+      "C": 0.8181818181818182,
+      "difference_pp": 27.27272727272728,
+      "matched_pairs": 13,
+      "models": 11
+    },
+    "task-type-id-upgrade": {
+      "B": 0.6818181818181818,
+      "C": 0.8181818181818182,
+      "difference_pp": 13.636363636363647,
+      "matched_pairs": 13,
+      "models": 11
+    },
+    "task-xudt-issuance": {
+      "B": 0.5909090909090909,
+      "C": 0.8181818181818182,
+      "difference_pp": 22.72727272727273,
+      "matched_pairs": 13,
+      "models": 11
+    },
+    "task-xudt-transfer": {
+      "B": 0.7272727272727273,
+      "C": 1,
+      "difference_pp": 27.27272727272727,
+      "matched_pairs": 13,
+      "models": 11
+    }
+  },
+  "token_statuses": {
+    "complete": 980,
+    "incomplete": 35
+  }
+}

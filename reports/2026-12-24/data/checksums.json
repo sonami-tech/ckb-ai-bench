@@ -1,0 +1,12 @@
+{
+  "data/all-attempts.json.gz": "1d56f7baf04710710314dd41f800d2992697426efb0941dfc551c611ff476a48",
+  "data/attempts.csv": "980c643dfc81f37d55c640ff1c3a0e549c7ca7ade87e2ee15b52e77b27a6d100",
+  "data/coverage.json": "aa327d0fa26a54a2f19b1a2e98711022f171e26cdc4e20794c9371aa37a928ee",
+  "data/metrics.json": "7626c7f80d9eea278d766c44b16a6538e34f4b2e5d31125b27f6035a493bb123",
+  "data/model-metrics.csv": "69b3f9c7d93d0c73a62728fdf9b749faef44d2076be188bf9bf370c554ecfecb",
+  "data/selected-attempts.json.gz": "157177ff72f9c44811faaaf14f3d7ae85c09dbd8b7bfeea471c65d7bce116157",
+  "data/selection.json": "c37f6264637bfb11eb89771b3d14871ab5a0581b93724ab47f400eae4b9c9d63",
+  "provenance/frozen-inputs.tar.gz": "f84badc767451749cfec02c7fc22f07aed0463d7a11e99ce4e8824bf93094f8c",
+  "provenance/frozen-source.bundle": "ef23eed9e8388194fe4ff782f2e577f87c1aa3acf3a3d5056384e32d15c7f95a",
+  "provenance/public-evidence.tar.gz": "3c072e43a52a179e3e1a951404689f66884ada69a70b71f8d06e425af759f27c"
+}
