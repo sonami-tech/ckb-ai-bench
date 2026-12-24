@@ -9,6 +9,9 @@ each suite version freezes its tasks, prompts, and verifiers, and scores a matri
 
 ## Status
 
+The [December 2026 campaign report](reports/2026-12-24/README.md) includes the campaign results,
+per-attempt data, historical diagnostics, token and runtime comparisons, and reproducible analysis.
+
 The current release is the immutable `6.0.0` registry in `suites/ckb-core-v3/`: 25 scored CKB
 development Tasks worth four points each. Every Task runs independently through setup, execution,
 grading, immutable evidence publication and teardown. Sixteen Tasks use hermetic local verification

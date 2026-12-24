@@ -39,5 +39,10 @@ jobs:
       - name: Run tests
         run: scripts/test.sh
 
+      - name: Validate published benchmark analysis
+        run: |
+          python reports/2026-12-24/analyze.py --check
+          python -m unittest discover -s reports/2026-12-24 -p 'test_*.py'
+
       - name: Validate container boundary
         run: bash containers/validate.sh
