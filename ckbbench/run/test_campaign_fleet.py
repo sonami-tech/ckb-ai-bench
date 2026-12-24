@@ -116,3 +116,36 @@ def test_allowance_is_rechecked_after_preparation_before_reserving_a_pair(tmp_pa
     assert state["status"] == "complete"
     assert waits == [300]
     assert calls == [None, "retained"]
+
+
+@pytest.mark.parametrize("ceiling", [125, 250])
+def test_owner_ceiling_reaches_meter_without_disabling_pair_guard(tmp_path, monkeypatch, ceiling):
+    plan = setup(tmp_path, monkeypatch)
+    plan["daily_ceiling_usd"] = ceiling
+    plan["models"] = plan["models"][:1]
+    observed = []
+
+    def meter(api_base, api_key, configured_ceiling):
+        observed.append(configured_ceiling)
+        return DailyAllowance(Decimal(ceiling - 1), Decimal(1))
+
+    def start(**kwargs):
+        kwargs["on_manifest_ready"](SimpleNamespace(campaign_id="retained"), None)
+        assert kwargs["before_pair"]()
+        return SimpleNamespace(complete=True, envelopes=[])
+
+    state = run_fleet(plan, tmp_path / "state.json", start=start, meter=meter)
+    assert state["status"] == "complete"
+    assert observed == [Decimal(ceiling)] * 3
+
+
+@pytest.mark.parametrize("ceiling,reserve", [(251, 15), (0, 15), (250, 0), (250, 250)])
+def test_invalid_owner_budget_is_rejected_before_provider_access(tmp_path, monkeypatch, ceiling, reserve):
+    plan = setup(tmp_path, monkeypatch)
+    plan.update(daily_ceiling_usd=ceiling, reserve_usd=reserve)
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("invalid budget reached a provider")
+
+    with pytest.raises(ValueError, match="daily ceiling"):
+        run_fleet(plan, tmp_path / "state.json", start=unexpected, meter=unexpected)

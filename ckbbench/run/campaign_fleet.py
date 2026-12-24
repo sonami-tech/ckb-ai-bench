@@ -33,8 +33,8 @@ def run_fleet(plan: dict, state_path: Path, *, start=start_campaign, meter=read_
     fingerprint = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
     ceiling = dollars(plan["daily_ceiling_usd"])
     reserve = dollars(plan["reserve_usd"])
-    if not Decimal(0) < reserve < ceiling <= Decimal(125):
-        raise ValueError("daily ceiling and reserve are invalid")
+    if not Decimal(0) < reserve < ceiling <= Decimal(250):
+        raise ValueError("daily ceiling must be between zero and 250 dollars, with reserve below it")
     entries = plan["models"]
     if not entries or len({entry["profile"] for entry in entries}) != len(entries):
         raise ValueError("model profiles must be nonempty and unique")
