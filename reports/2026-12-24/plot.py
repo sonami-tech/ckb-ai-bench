@@ -22,7 +22,7 @@ def save(fig,name):
     fig.savefig(ROOT/'figures'/f'{name}.png',dpi=180,bbox_inches='tight',facecolor='white',metadata={'Software':'Matplotlib'})
     fig.savefig(ROOT/'figures'/f'{name}.svg',bbox_inches='tight',facecolor='white',metadata={'Date':None})
     svg = ROOT/'figures'/f'{name}.svg'
-    svg.write_text(re.sub(r'<!--.*?-->', '', svg.read_text(), flags=re.S))
+    svg.write_text('\n'.join(line.rstrip() for line in re.sub(r'<!--.*?-->', '', svg.read_text(), flags=re.S).splitlines()).rstrip() + '\n')
     plt.close(fig)
 
 
