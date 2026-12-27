@@ -1,0 +1,16 @@
+{
+  "data/all-attempts.json.gz": "870ba696fee9cb00c63ddf50e432a1081b1c78ef601316c26bf422c7100ba0bb",
+  "data/attempts.csv": "df49830e0ab6c620d796e6a4b441ead0dab17965772cea61327ac2812c40f061",
+  "data/coverage.json": "558dc24efb89cb466e167da2b157257e0a4ba8eca627cd8661b55aa9f28c203c",
+  "data/followup-selection.json": "c4ea4db0e5903d6dcbbc89b728627182adec36040a6000d0d908e79a9d5149dc",
+  "data/metrics.json": "bb84a951cce31c719f1185d0031d42c6db30197cf37a473a03b9ef557df257ce",
+  "data/model-metrics.csv": "972c4ace9b2f4f75e88ea4c60e7e0c7551c61e7720dab132e5b01732be7f5f0f",
+  "data/selected-attempts.json.gz": "7376071e966cc7bcdfca5aac8c663f3da52f8b721aac4026c50cac064d50649b",
+  "data/selection.json": "35d7f6256685f1950124a057b9710191be62399c4df5a66cbca9b3c182a17504",
+  "data/sweep-metrics.csv": "46123100168d18ae0e7ef1ce63ac3617c81fc9bf56c9e1f95f9effb6e0b15c52",
+  "data/task-budgets.json": "ffa827e00c3a1a01eaf9ffc1d41a7f4f058aaee1e15c3ac0e932370adff6bb04",
+  "data/task-model-metrics.csv": "841ce8512ae8e929188a1fd878d076c06ae9e2cd15d780794be952a24cb503cf",
+  "provenance/frozen-inputs.tar.gz": "f84badc767451749cfec02c7fc22f07aed0463d7a11e99ce4e8824bf93094f8c",
+  "provenance/frozen-source.bundle": "ef23eed9e8388194fe4ff782f2e577f87c1aa3acf3a3d5056384e32d15c7f95a",
+  "provenance/public-evidence.tar.gz": "f905067770d9775eeab37599afa25b3d5ca26dc043f4d80f48db230f74743ac3"
+}

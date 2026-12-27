@@ -1,0 +1,198 @@
+{
+  "captured_utc": "2026-12-27T01:48:06.030704+00:00",
+  "selection_rule": "Add every completed follow-up sweep through collection stop; retain the previous release selection.",
+  "completed_campaigns": [
+    {
+      "campaign_id": "campaign-6c333fc475c41feb7c5d42fbd57bc018",
+      "profile": "claude-haiku-5.5-omni",
+      "worker": "astra",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-d9c7815c06a92018afaf87d85a61a929",
+      "profile": "claude-haiku-5.5-omni",
+      "worker": "opus",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-697d5ff2139d7a4d7113554d9fe76b72",
+      "profile": "claude-sonnet-5.5-omni",
+      "worker": "repeat",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-4207a03795d34bd0c43f0185a0b16e85",
+      "profile": "share-ai-gpt-6.2-sol",
+      "worker": "fourth",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-568257da479f25ba8d6e83102520f7fc",
+      "profile": "share-ai-gpt-6-luna",
+      "worker": "extra",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-7acf2202dddd2c895456e978c01b1586",
+      "profile": "share-ai-gpt-6.2-sol",
+      "worker": "repeat",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-e7f00c37dbdbb8b5bbfc75e35066dfe0",
+      "profile": "share-ai-gpt-6-luna",
+      "worker": "astra",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-45d25d8e91c75370b2f7987dd7aa9b85",
+      "profile": "share-ai-gpt-6-luna",
+      "worker": "opus",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-a4a0c686be4d5c11fb8bdc60f3581309",
+      "profile": "share-ai-gpt-6.2-sol",
+      "worker": "fourth",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-54f5e52f50c1292ec8d054975c7bfd0d",
+      "profile": "claude-haiku-5.5-omni",
+      "worker": "repeat",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-e058a22ac4af9ac29091a0247838fe12",
+      "profile": "claude-sonnet-5.5-omni",
+      "worker": "extra",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-3a6129c4d49af629ab0d22b44d8d50f6",
+      "profile": "claude-sonnet-5.5-omni",
+      "worker": "fourth",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-5e0df0285d7d0e8f95eaf152c9c16b4b",
+      "profile": "share-ai-gpt-6.1-sol",
+      "worker": "astra",
+      "records": 51,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-81204b8d92255945f806135d0002bc92",
+      "profile": "share-ai-gpt-6.1-terra",
+      "worker": "opus",
+      "records": 51,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-32cf303d67a3e9ed0a88e35c7838cbf3",
+      "profile": "share-ai-gpt-5.6-terra",
+      "worker": "extra",
+      "records": 51,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-ce791e5a386b236dd46a2aef8259096e",
+      "profile": "share-ai-gpt-5.6-terra",
+      "worker": "repeat",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-641cb2837f1aede9a34f4ba8398ed453",
+      "profile": "share-ai-gpt-5.6-terra",
+      "worker": "fourth",
+      "records": 51,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-e7dcd73edab173b2b091c0b4b4515aa7",
+      "profile": "claude-opus-5.5-omni",
+      "worker": "astra",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-b09be21b0163218ab6c6ce3e66f00d70",
+      "profile": "claude-opus-5.5-omni",
+      "worker": "opus",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-3d3a1c60460e3235b3e10a0d4f66997d",
+      "profile": "claude-fable-5.2-omni",
+      "worker": "extra",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-7e58379fcb76ad6a2c362d552d116478",
+      "profile": "claude-fable-5.2-omni",
+      "worker": "repeat",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-06addefa23c3bdb9c77d22248320edbb",
+      "profile": "claude-mythos-5.2-omni",
+      "worker": "fourth",
+      "records": 50,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-18e36b901f44c2c8c5ceaa83cacfde27",
+      "profile": "share-ai-gpt-6.1-terra",
+      "worker": "astra",
+      "records": 51,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-7100d8c1635156cd959e75f0a700f1e7",
+      "profile": "share-ai-gpt-6.1-terra",
+      "worker": "opus",
+      "records": 51,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-56a439541c2f94f27115eb36c9735503",
+      "profile": "share-ai-gpt-6.3-astra",
+      "worker": "extra",
+      "records": 51,
+      "slots": 50
+    },
+    {
+      "campaign_id": "campaign-380e22dacfd33159b7abb52bc305250d",
+      "profile": "share-ai-gpt-6.3-astra",
+      "worker": "repeat",
+      "records": 51,
+      "slots": 50
+    }
+  ],
+  "records": 1308,
+  "outcomes": {
+    "pass": 739,
+    "protocol_violation": 59,
+    "agent_fail": 502,
+    "infra_fail": 8
+  },
+  "source_revisions": {
+    "f196bd7329053bf83bd854746d5b5151a2e8f91b": 1308
+  }
+}

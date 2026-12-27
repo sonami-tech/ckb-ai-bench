@@ -1,0 +1,177 @@
+{
+  "task-01-tip": {
+    "chain_track": "testnet",
+    "provider_call_limit": 160,
+    "step_limit": 40,
+    "task_content_sha256": "ede29015fc480d2e0bd2c74c1cee72eea23f3c600c8e2b647bc5e1901469502f",
+    "wall_time_limit_seconds": 600
+  },
+  "task-04-send-tx": {
+    "chain_track": "testnet",
+    "provider_call_limit": 320,
+    "step_limit": 80,
+    "task_content_sha256": "c3aedf55532dd34238a3ff0f5a6aea2000abc5e217a1536e2ce46c540f973798",
+    "wall_time_limit_seconds": 1200
+  },
+  "task-05-hashlock": {
+    "chain_track": "local-hermetic",
+    "provider_call_limit": 480,
+    "step_limit": 120,
+    "task_content_sha256": "265d41af0f3221207913f23e37996e142e58dd3cfb780e931ebbed5c59366471",
+    "wall_time_limit_seconds": 2400
+  },
+  "task-06-sudt-script": {
+    "chain_track": "local-hermetic",
+    "provider_call_limit": 160,
+    "step_limit": 40,
+    "task_content_sha256": "096030438f214c5b585f88a8172b543a223703c18a0585ac9472ad84b4f52c27",
+    "wall_time_limit_seconds": 600
+  },
+  "task-08-type-id-data-cell": {
+    "chain_track": "testnet",
+    "provider_call_limit": 400,
+    "step_limit": 100,
+    "task_content_sha256": "be802521a21933a487582dee201d02ac030d74f262461601e4f17fe2fc31648e",
+    "wall_time_limit_seconds": 1800
+  },
+  "task-09-since-lock": {
+    "chain_track": "local-hermetic",
+    "provider_call_limit": 400,
+    "step_limit": 100,
+    "task_content_sha256": "9f88187793cfed43ec3e93ee358b29bf7ba3221e35ede569c8fb1a1d59b403fa",
+    "wall_time_limit_seconds": 1800
+  },
+  "task-10-data-guard": {
+    "chain_track": "local-hermetic",
+    "provider_call_limit": 400,
+    "step_limit": 100,
+    "task_content_sha256": "d26c2799219378b36672769a855c4fa2f35b255afc3a716734595c29574ed672",
+    "wall_time_limit_seconds": 1800
+  },
+  "task-11-token-conservation": {
+    "chain_track": "local-hermetic",
+    "provider_call_limit": 480,
+    "step_limit": 120,
+    "task_content_sha256": "c411885e83c4495d2a9b5d0dd2e205ecd89eb4468c0d825f21bd4ce568e6257f",
+    "wall_time_limit_seconds": 2400
+  },
+  "task-acp-deposit": {
+    "chain_track": "testnet",
+    "provider_call_limit": 400,
+    "step_limit": 100,
+    "task_content_sha256": "99105bb27ff1764e881afd6e0bc9002c59086ff83530b0d481ccd17565311445",
+    "wall_time_limit_seconds": 1800
+  },
+  "task-address-tool": {
+    "chain_track": "local-hermetic",
+    "provider_call_limit": 240,
+    "step_limit": 60,
+    "task_content_sha256": "817fcb21f5cb800f491f55ba1465c3537bd671e9a6eb70f7bb225a5ec79a3233",
+    "wall_time_limit_seconds": 900
+  },
+  "task-ccc-transaction-builder-repair": {
+    "chain_track": "local-hermetic",
+    "provider_call_limit": 400,
+    "step_limit": 100,
+    "task_content_sha256": "ab86b2391b1c4749faefaab52a2d5a7530665a159877c2b19f6c50cc56415b68",
+    "wall_time_limit_seconds": 1800
+  },
+  "task-cell-dependency-resolver": {
+    "chain_track": "local-hermetic",
+    "provider_call_limit": 320,
+    "step_limit": 80,
+    "task_content_sha256": "4a2470d8dc78e7b1e1a26f91c0be025132dc825f779d765003a2cc3ea894c5f9",
+    "wall_time_limit_seconds": 1200
+  },
+  "task-cell-query-indexer": {
+    "chain_track": "local-hermetic",
+    "provider_call_limit": 320,
+    "step_limit": 80,
+    "task_content_sha256": "a07ee3b6b164543464101ec6fb6b7672c72e32535eb939aefcb7e2cf5786de40",
+    "wall_time_limit_seconds": 1200
+  },
+  "task-dao-withdrawal-planner": {
+    "chain_track": "local-hermetic",
+    "provider_call_limit": 400,
+    "step_limit": 100,
+    "task_content_sha256": "1bc7035f09f277319b75341bb502f6a94241836789e3615de7b64419a4828928",
+    "wall_time_limit_seconds": 1800
+  },
+  "task-grouped-cell-contract-repair": {
+    "chain_track": "local-hermetic",
+    "provider_call_limit": 480,
+    "step_limit": 120,
+    "task_content_sha256": "bacf98f67b7ba14a69b93b456c4fe2cabb751308f5898ff590e6639f058c8b36",
+    "wall_time_limit_seconds": 2400
+  },
+  "task-javascript-state-transition": {
+    "chain_track": "local-hermetic",
+    "provider_call_limit": 400,
+    "step_limit": 100,
+    "task_content_sha256": "a6ffecdbfce08b307ec9d9de1e8943f0cccbaed380fe85b875d2ec19654ba419",
+    "wall_time_limit_seconds": 1800
+  },
+  "task-molecule-transaction-encoding": {
+    "chain_track": "local-hermetic",
+    "provider_call_limit": 320,
+    "step_limit": 80,
+    "task_content_sha256": "cbfd90ef977a95415dbd00ae8505dfe4e2d029aa6541a89315a2599e397e8b9e",
+    "wall_time_limit_seconds": 1200
+  },
+  "task-multi-recipient-transfer": {
+    "chain_track": "testnet",
+    "provider_call_limit": 400,
+    "step_limit": 100,
+    "task_content_sha256": "8f669587d11e74d34c69f9fbf845667b80650b89593dbb5f9d41f2200c7fa017",
+    "wall_time_limit_seconds": 1800
+  },
+  "task-multisig-transaction-builder": {
+    "chain_track": "local-hermetic",
+    "provider_call_limit": 400,
+    "step_limit": 100,
+    "task_content_sha256": "124c1cd37eefa8fbbc88684655efeec0baf5b16bb3d52fbf4115f830b00f2754",
+    "wall_time_limit_seconds": 1800
+  },
+  "task-sighash-witness-groups": {
+    "chain_track": "local-hermetic",
+    "provider_call_limit": 400,
+    "step_limit": 100,
+    "task_content_sha256": "c709a8221842abd1fac26d40fa6c9c4fe485c9a819f84ab75fdd9d415b0f53aa",
+    "wall_time_limit_seconds": 1800
+  },
+  "task-spore-creation": {
+    "chain_track": "testnet",
+    "provider_call_limit": 480,
+    "step_limit": 120,
+    "task_content_sha256": "10e77f900e4e6475a7ac3911d3d6074c00508162d0c8421b08ef87cd646408c2",
+    "wall_time_limit_seconds": 2400
+  },
+  "task-transaction-balancing": {
+    "chain_track": "local-hermetic",
+    "provider_call_limit": 400,
+    "step_limit": 100,
+    "task_content_sha256": "49675d7900495881ec2a25d70845eda3491aa6ac5caa059bfa904281a221b511",
+    "wall_time_limit_seconds": 1800
+  },
+  "task-type-id-upgrade": {
+    "chain_track": "testnet",
+    "provider_call_limit": 400,
+    "step_limit": 100,
+    "task_content_sha256": "855d6491ffb1dbd609fb938a359c40bf5dc89e7c98b2f21e947e1e87cde62fc1",
+    "wall_time_limit_seconds": 1800
+  },
+  "task-xudt-issuance": {
+    "chain_track": "testnet",
+    "provider_call_limit": 400,
+    "step_limit": 100,
+    "task_content_sha256": "45160951e123d70827563ad7b3958e5aec1fd3cfc7a3477d8cf2767b8455fe47",
+    "wall_time_limit_seconds": 1800
+  },
+  "task-xudt-transfer": {
+    "chain_track": "testnet",
+    "provider_call_limit": 480,
+    "step_limit": 120,
+    "task_content_sha256": "262354ebfc48745da114620c3063ccc7eaedd4d7aa94bf2286209def54bbc6e9",
+    "wall_time_limit_seconds": 2400
+  }
+}
