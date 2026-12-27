@@ -9,8 +9,9 @@ each suite version freezes its tasks, prompts, and verifiers, and scores a matri
 
 ## Status
 
-The [December 2026 campaign report](reports/2026-12-24/README.md) includes the campaign results,
-per-attempt data, historical diagnostics, token and runtime comparisons, and reproducible analysis.
+The [December 2026 campaign report, Version 2](reports/2026-12-27/README.md) includes model and family results,
+MCP effects, token and runtime comparisons, per-attempt data, and reproducible analysis.
+The [first publication](reports/2026-12-24/README.md) remains available with its original data.
 
 The current release is the immutable `6.0.0` registry in `suites/ckb-core-v3/`: 25 scored CKB
 development Tasks worth four points each. Every Task runs independently through setup, execution,
