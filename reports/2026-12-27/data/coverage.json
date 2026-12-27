@@ -1,0 +1,597 @@
+{
+  "completed_full_sweeps_by_family": {
+    "claude-fable-5-2": 3,
+    "claude-haiku-5-5": 4,
+    "claude-mythos-5-2": 2,
+    "claude-opus-5-5": 4,
+    "claude-sonnet-5-5": 4,
+    "gpt-5.6": 4,
+    "gpt-6": 4,
+    "gpt-6.1": 6,
+    "gpt-6.2": 4,
+    "gpt-6.3": 4
+  },
+  "completed_full_sweeps_by_model": {
+    "claude-fable-5-2": 3,
+    "claude-haiku-5-5": 4,
+    "claude-mythos-5-2": 2,
+    "claude-opus-5-5": 4,
+    "claude-sonnet-5-5": 4,
+    "gpt-5.6-terra": 4,
+    "gpt-6-luna": 4,
+    "gpt-6.1-sol": 2,
+    "gpt-6.1-terra": 4,
+    "gpt-6.2-sol": 4,
+    "gpt-6.3-astra": 4
+  },
+  "coverage_units": [
+    {
+      "campaign_ids": [
+        "campaign-2c477989c71e2257a439da03e6602228"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-sonnet-5-5",
+      "outcomes": {
+        "agent_fail": 15,
+        "pass": 29,
+        "protocol_violation": 6
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-3a6129c4d49af629ab0d22b44d8d50f6"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-sonnet-5-5",
+      "outcomes": {
+        "agent_fail": 16,
+        "pass": 28,
+        "protocol_violation": 6
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-2dba598dea9932b0e1b7de679c3c2df5"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-5.6-terra",
+      "outcomes": {
+        "agent_fail": 25,
+        "pass": 22,
+        "protocol_violation": 3
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-2a4f7e6e83f773dd78f608b32a6347b3"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-opus-5-5",
+      "outcomes": {
+        "agent_fail": 8,
+        "pass": 42
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-b09be21b0163218ab6c6ce3e66f00d70"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-opus-5-5",
+      "outcomes": {
+        "agent_fail": 9,
+        "pass": 41
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-54f5e52f50c1292ec8d054975c7bfd0d"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-haiku-5-5",
+      "outcomes": {
+        "agent_fail": 26,
+        "pass": 22,
+        "protocol_violation": 2
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-d9c7815c06a92018afaf87d85a61a929"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-haiku-5-5",
+      "outcomes": {
+        "agent_fail": 19,
+        "pass": 27,
+        "protocol_violation": 4
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-7cb203d16b13f619115580b49573d212"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.2-sol",
+      "outcomes": {
+        "agent_fail": 15,
+        "infra_fail": 1,
+        "pass": 34
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-568257da479f25ba8d6e83102520f7fc"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6-luna",
+      "outcomes": {
+        "agent_fail": 33,
+        "pass": 12,
+        "protocol_violation": 5
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-f42e63a867c1b9cc1469f322fe117d4f"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.1-sol",
+      "outcomes": {
+        "agent_fail": 19,
+        "pass": 31
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-d0264367bb75f79fbec13c9d65599598"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-fable-5-2",
+      "outcomes": {
+        "agent_fail": 11,
+        "pass": 39
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-4207a03795d34bd0c43f0185a0b16e85"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.2-sol",
+      "outcomes": {
+        "agent_fail": 23,
+        "pass": 27
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-6c333fc475c41feb7c5d42fbd57bc018"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-haiku-5-5",
+      "outcomes": {
+        "agent_fail": 26,
+        "pass": 18,
+        "protocol_violation": 6
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-697d5ff2139d7a4d7113554d9fe76b72"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-sonnet-5-5",
+      "outcomes": {
+        "agent_fail": 15,
+        "pass": 30,
+        "protocol_violation": 5
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-641cb2837f1aede9a34f4ba8398ed453"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-5.6-terra",
+      "outcomes": {
+        "agent_fail": 24,
+        "infra_fail": 1,
+        "pass": 21,
+        "protocol_violation": 5
+      },
+      "recorded_attempts": 51
+    },
+    {
+      "campaign_ids": [
+        "campaign-45d25d8e91c75370b2f7987dd7aa9b85"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6-luna",
+      "outcomes": {
+        "agent_fail": 32,
+        "pass": 12,
+        "protocol_violation": 6
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-7100d8c1635156cd959e75f0a700f1e7"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.1-terra",
+      "outcomes": {
+        "agent_fail": 25,
+        "infra_fail": 1,
+        "pass": 24,
+        "protocol_violation": 1
+      },
+      "recorded_attempts": 51
+    },
+    {
+      "campaign_ids": [
+        "campaign-a4a0c686be4d5c11fb8bdc60f3581309"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.2-sol",
+      "outcomes": {
+        "agent_fail": 19,
+        "pass": 31
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-ca1eddd1be004b330dc9562e86033a77"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.3-astra",
+      "outcomes": {
+        "agent_fail": 20,
+        "pass": 30
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-e7f00c37dbdbb8b5bbfc75e35066dfe0"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6-luna",
+      "outcomes": {
+        "agent_fail": 31,
+        "pass": 16,
+        "protocol_violation": 3
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-3d3a1c60460e3235b3e10a0d4f66997d"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-fable-5-2",
+      "outcomes": {
+        "agent_fail": 13,
+        "pass": 37
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-56a439541c2f94f27115eb36c9735503"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.3-astra",
+      "outcomes": {
+        "agent_fail": 11,
+        "infra_fail": 1,
+        "pass": 39
+      },
+      "recorded_attempts": 51
+    },
+    {
+      "campaign_ids": [
+        "campaign-81204b8d92255945f806135d0002bc92"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.1-terra",
+      "outcomes": {
+        "agent_fail": 26,
+        "infra_fail": 1,
+        "pass": 23,
+        "protocol_violation": 1
+      },
+      "recorded_attempts": 51
+    },
+    {
+      "campaign_ids": [
+        "campaign-6b9e80a5e6813aafcba36cc7bb5ec017"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6-luna",
+      "outcomes": {
+        "agent_fail": 31,
+        "infra_fail": 1,
+        "pass": 14,
+        "protocol_violation": 5
+      },
+      "recorded_attempts": 51
+    },
+    {
+      "campaign_ids": [
+        "campaign-9cbe25af20662a9d2ef68bb6e8b22670"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-mythos-5-2",
+      "outcomes": {
+        "agent_fail": 12,
+        "pass": 38
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-1dd2766b5e7ad8617b82a0d659a6cb52"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.1-terra",
+      "outcomes": {
+        "agent_fail": 28,
+        "pass": 22
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-ce791e5a386b236dd46a2aef8259096e"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-5.6-terra",
+      "outcomes": {
+        "agent_fail": 24,
+        "pass": 22,
+        "protocol_violation": 4
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-06addefa23c3bdb9c77d22248320edbb"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-mythos-5-2",
+      "outcomes": {
+        "agent_fail": 10,
+        "pass": 40
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-7acf2202dddd2c895456e978c01b1586"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.2-sol",
+      "outcomes": {
+        "agent_fail": 19,
+        "pass": 31
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-5e0df0285d7d0e8f95eaf152c9c16b4b"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.1-sol",
+      "outcomes": {
+        "agent_fail": 17,
+        "infra_fail": 1,
+        "pass": 33
+      },
+      "recorded_attempts": 51
+    },
+    {
+      "campaign_ids": [
+        "campaign-d75e232baf13e13a9836172752c0a5ff"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-haiku-5-5",
+      "outcomes": {
+        "agent_fail": 24,
+        "pass": 25,
+        "protocol_violation": 1
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-18e36b901f44c2c8c5ceaa83cacfde27"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.1-terra",
+      "outcomes": {
+        "agent_fail": 21,
+        "infra_fail": 1,
+        "pass": 29
+      },
+      "recorded_attempts": 51
+    },
+    {
+      "campaign_ids": [
+        "campaign-7e58379fcb76ad6a2c362d552d116478"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-fable-5-2",
+      "outcomes": {
+        "agent_fail": 10,
+        "pass": 40
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-7f5c4ce0ddd529f99994149e78bd3a97"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-opus-5-5",
+      "outcomes": {
+        "agent_fail": 9,
+        "pass": 41
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-32cf303d67a3e9ed0a88e35c7838cbf3"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-5.6-terra",
+      "outcomes": {
+        "agent_fail": 20,
+        "infra_fail": 1,
+        "pass": 27,
+        "protocol_violation": 3
+      },
+      "recorded_attempts": 51
+    },
+    {
+      "campaign_ids": [
+        "campaign-e058a22ac4af9ac29091a0247838fe12"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-sonnet-5-5",
+      "outcomes": {
+        "agent_fail": 13,
+        "pass": 29,
+        "protocol_violation": 8
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-e7dcd73edab173b2b091c0b4b4515aa7"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "claude-opus-5-5",
+      "outcomes": {
+        "agent_fail": 9,
+        "pass": 41
+      },
+      "recorded_attempts": 50
+    },
+    {
+      "campaign_ids": [
+        "campaign-380e22dacfd33159b7abb52bc305250d"
+      ],
+      "distinct_slots": 50,
+      "kind": "single_campaign",
+      "model": "gpt-6.3-astra",
+      "outcomes": {
+        "agent_fail": 11,
+        "infra_fail": 1,
+        "pass": 39
+      },
+      "recorded_attempts": 51
+    },
+    {
+      "arms": {
+        "B": 25,
+        "C": 25
+      },
+      "campaign_ids": [
+        "campaign-a4c41e79520b5afba09842c8a64b170e",
+        "campaign-4f40ccef89bdfaa1b3f51c66febdc80f"
+      ],
+      "compatibility_note": "Historical full coverage combines 34 core and 16 funded attempts. Core cohort uses a different suite freeze; not an identical-protocol repeat in the pooled report.",
+      "compatible_report_records": 16,
+      "coverage_kind": "split_core_and_funded_testnet",
+      "distinct_tasks": 25,
+      "model": "gpt-6.3-astra",
+      "outcomes": {
+        "agent_fail": 11,
+        "infra_fail": 1,
+        "pass": 33,
+        "protocol_violation": 5
+      },
+      "recorded_attempts": 50
+    }
+  ],
+  "historical_split_runs": [
+    {
+      "arms": {
+        "B": 25,
+        "C": 25
+      },
+      "campaign_ids": [
+        "campaign-a4c41e79520b5afba09842c8a64b170e",
+        "campaign-4f40ccef89bdfaa1b3f51c66febdc80f"
+      ],
+      "compatibility_note": "Historical full coverage combines 34 core and 16 funded attempts. Core cohort uses a different suite freeze; not an identical-protocol repeat in the pooled report.",
+      "compatible_report_records": 16,
+      "coverage_kind": "split_core_and_funded_testnet",
+      "distinct_tasks": 25,
+      "model": "gpt-6.3-astra",
+      "outcomes": {
+        "agent_fail": 11,
+        "infra_fail": 1,
+        "pass": 33,
+        "protocol_violation": 5
+      },
+      "recorded_attempts": 50
+    }
+  ]
+}
